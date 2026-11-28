@@ -3,26 +3,61 @@
   "title": "Persistent dry cough",
   "patient": { "age": 61, "sex": "male" },
   "record": {
-    "conditions": ["Hypertension"],
-    "medications": ["Lisinopril 10 mg daily (started 2026-09-02)"],
+    "conditions": [
+      "Hypertension (diagnosed 2019)",
+      "Type 2 diabetes mellitus (diagnosed 2021)",
+      "Hyperlipidaemia",
+      "Osteoarthritis of the right knee",
+      "Seasonal allergic rhinitis",
+      "Former smoker, 20 pack-years, quit 2015"
+    ],
+    "medications": [
+      "Metformin 1000 mg twice daily (started 2021-04-12)",
+      "Atorvastatin 20 mg daily (started 2021-04-12)",
+      "Amlodipine 5 mg daily (started 2019-06-03, stopped 2026-09-02)",
+      "Lisinopril 10 mg daily (started 2026-09-02)",
+      "Cetirizine 10 mg as needed (started 2023-04-18)",
+      "Ibuprofen 400 mg as needed for knee pain (started 2024-11-05)",
+      "Amoxicillin 500 mg three times daily (started 2026-10-01, stopped 2026-10-08)"
+    ],
     "labs": {
+      "HbA1c": "7.1 % (above target, 2026-08-20)",
+      "LDL cholesterol": "2.4 mmol/L (on target, 2026-08-20)",
+      "Creatinine": "88 umol/L (normal, 2026-08-20)",
+      "Urine albumin-to-creatinine ratio": "6.2 mg/mmol (elevated, 2026-08-20)",
+      "Potassium": "4.6 mmol/L (normal, 2026-09-30)",
       "CRP": "3 mg/L (normal, 2026-10-01)",
-      "WBC": "6.8 x10^9/L (normal, 2026-10-01)"
+      "WBC": "6.8 x10^9/L (normal, 2026-10-01)",
+      "Eosinophils": "0.2 x10^9/L (normal, 2026-10-01)"
     },
     "encounters": [
-      "2026-09-02: GP visit, hypertension follow-up, lisinopril started",
-      "2026-10-01: GP visit, dry cough",
-      "2026-10-20: GP visit, cough persists"
+      "2024-11-05: GP visit, right knee pain, osteoarthritis, ibuprofen as needed",
+      "2025-02-14: Diabetes review, HbA1c 6.9 %, no changes",
+      "2025-04-22: GP visit, seasonal rhinitis, sneezing and itchy eyes, cetirizine continued",
+      "2025-08-19: Diabetes review, stable",
+      "2026-02-10: Diabetes review, mild ankle swelling noted",
+      "2026-05-06: GP visit, rhinitis flare in pollen season",
+      "2026-08-20: Diabetes and blood pressure review, blood and urine tests taken",
+      "2026-09-02: Follow-up, results discussed, antihypertensive changed",
+      "2026-09-30: Nurse visit, blood pressure and potassium check",
+      "2026-10-01: GP visit, cough",
+      "2026-10-20: GP visit, cough persists, chest X-ray requested",
+      "2026-10-24: Chest X-ray"
     ],
     "notes": [
-      "2026-10-01: Dry cough for 3 weeks, afebrile, chest clear on auscultation. CRP and WBC normal. Current meds: lisinopril 10 mg. Dx: acute bronchitis. Plan: amoxicillin 500 mg TID for 7 days.",
-      "2026-10-20: Cough persists despite completed antibiotic course. No fever, no sputum. Patient attributes it to renovation dust. Plan: review in 4 weeks."
+      "2026-09-02: Diabetes follow-up. Urine ACR elevated at 6.2 mg/mmol, mild ankle oedema on amlodipine. Plan: stop amlodipine, start lisinopril 10 mg daily for blood pressure and renal protection. Recheck potassium and creatinine in 4 weeks.",
+      "2026-10-01: Non-productive cough for about 3 weeks. Afebrile, chest clear on auscultation. History of seasonal rhinitis, ex-smoker. CRP and WBC normal. Impression: acute bronchitis, possibly post-viral. Plan: amoxicillin 500 mg TID for 7 days.",
+      "2026-10-20: Cough persists after the antibiotic course. No fever, no weight loss, no haemoptysis. Patient thinks it is dust from a home renovation or his hay fever. Given smoking history, chest X-ray requested. Continue cetirizine. Review in 4 weeks.",
+      "2026-10-24: Chest X-ray reviewed: no acute findings, no masses. Patient reassured. Consider spirometry if the cough continues."
     ]
   },
-  "narrative": "I've had this dry, tickly cough for about seven weeks now. No fever, I feel fine otherwise. The antibiotics did nothing. It's worse at night. We redid our bathroom in September, there was dust everywhere for a couple of weeks, so maybe that's it?",
+  "narrative": "Honestly I thought it was just a cold at first. It's this dry, tickly cough and it's been going on for almost two months now. No fever, I feel fine otherwise, I still walk the dog every morning. The antibiotics didn't change a thing. It's worst in the evening when I lie down. We had the bathroom redone in September and there was dust everywhere, and I always get hay fever, so maybe it's that? My wife says it's because I smoked for years, but I quit ages ago. The X-ray was fine, so I really don't know what it is.",
   "hidden_answers": {
-    "medication_timing": "Yes, now that you mention it, the cough started maybe two or three weeks after I began the new blood pressure tablets.",
-    "dust_exposure_ongoing": "No, the renovation finished at the end of September."
+    "medication_timing": "Now that you ask, it started a week or two after the new blood pressure pill. I didn't think of that.",
+    "dust_exposure_ongoing": "No, the bathroom was finished at the end of September. The house is clean now.",
+    "allergy_pattern": "My hay fever is always in spring, with a runny nose and itchy eyes. This is different, my nose and eyes are fine.",
+    "reflux_symptoms": "No heartburn, no sour taste in my mouth.",
+    "breathing": "No wheezing and no shortness of breath, I can climb stairs fine."
   },
   "ground_truth": "ACE inhibitor induced cough (lisinopril)",
   "ground_truth_aliases": [
