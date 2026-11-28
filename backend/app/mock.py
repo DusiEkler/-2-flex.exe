@@ -1,7 +1,7 @@
 """Hard-coded analyses for `case_001`, used while the real engine is in progress.
 
-They let the frontend build the full UI against realistic data. Enabled with
-`USE_MOCK=true`.
+They let the frontend build the full UI, including the graph animation between
+revisions, against realistic data. Enabled with `USE_MOCK=true`.
 """
 
 from app.models import Analysis, BaselineResult, Fact, Hypothesis, Question, Step
@@ -14,18 +14,21 @@ _FACTS = [
          source="record.labs"),
     Fact(id="f4", text="Started lisinopril (ACE inhibitor) on 2026-09-02", kind="medication",
          source="record.medications"),
-    Fact(id="f5", text="No improvement on antibiotics", kind="history",
-         source="narrative", quote="The antibiotics did nothing"),
+    Fact(id="f5", text="No improvement after a full course of antibiotics", kind="history",
+         source="record.notes", quote="Cough persists despite completed antibiotic course"),
     Fact(id="f6", text="Bathroom renovation with dust in September", kind="exposure",
          source="narrative", quote="We redid our bathroom in September, there was dust everywhere"),
+    Fact(id="f7", text="Initial diagnosis: acute bronchitis", kind="history",
+         source="record.notes", quote="Dx: acute bronchitis"),
 ]
 
-_INITIAL = Analysis(
+_REVISION_0 = Analysis(
     case_id="case_001",
+    revision=0,
     facts=_FACTS,
     hypotheses=[
         Hypothesis(id="h1", name="Acute bronchitis", is_obvious=True,
-                   explains=["f1"], contradicts=["f2", "f3", "f5"], status="rejected",
+                   explains=["f1", "f7"], contradicts=["f2", "f3", "f5"], status="rejected",
                    reasoning="Seven weeks without fever, normal inflammatory markers and no "
                              "response to antibiotics do not fit an infection."),
         Hypothesis(id="h2", name="Irritation from renovation dust", is_obvious=False,
@@ -38,11 +41,12 @@ _INITIAL = Analysis(
                              "antibiotics."),
     ],
     trail=[
-        Step(order=1, text="The first explanation was acute bronchitis.", hypothesis_ids=["h1"]),
+        Step(order=1, text="The GP's first explanation was acute bronchitis.",
+             fact_ids=["f7"], hypothesis_ids=["h1"]),
         Step(order=2, text="Bronchitis does not explain seven weeks without fever and normal "
                            "inflammatory markers.", fact_ids=["f2", "f3"], hypothesis_ids=["h1"]),
-        Step(order=3, text="Antibiotics had no effect, which further argues against an "
-                           "infection.", fact_ids=["f5"], hypothesis_ids=["h1"]),
+        Step(order=3, text="A full course of antibiotics had no effect, which further argues "
+                           "against an infection.", fact_ids=["f5"], hypothesis_ids=["h1"]),
         Step(order=4, text="The record shows an ACE inhibitor started shortly before the "
                            "cough began.", fact_ids=["f4", "f1"], hypothesis_ids=["h3"]),
         Step(order=5, text="Renovation dust is the patient's own explanation and remains "
@@ -57,29 +61,35 @@ _INITIAL = Analysis(
                "renovation dust.",
 )
 
-_AFTER_ANSWER = _INITIAL.model_copy(deep=True)
-_AFTER_ANSWER.facts.append(
-    Fact(id="f7", text="Cough began 2-3 weeks after starting lisinopril; renovation ended "
-                       "in September", kind="history", source="answer",
+# Revision 1: the patient answered. One new fact appears, one hypothesis changes status.
+_REVISION_1 = _REVISION_0.model_copy(deep=True)
+_REVISION_1.revision = 1
+_REVISION_1.facts.append(
+    Fact(id="f8", text="Cough began 2-3 weeks after starting lisinopril; renovation ended "
+                       "in September", kind="history", source="answer.patient",
          quote="the cough started maybe two or three weeks after I began the new blood "
-               "pressure tablets"),
+               "pressure tablets", added_in=1),
 )
-_AFTER_ANSWER.hypotheses[1].status = "rejected"
-_AFTER_ANSWER.hypotheses[1].contradicts = ["f7"]
-_AFTER_ANSWER.hypotheses[1].reasoning = "The exposure ended weeks ago, but the cough persists."
-_AFTER_ANSWER.hypotheses[2].explains.append("f7")
-_AFTER_ANSWER.trail.append(
+_REVISION_1.hypotheses[1].status = "rejected"
+_REVISION_1.hypotheses[1].contradicts = ["f8"]
+_REVISION_1.hypotheses[1].reasoning = "The exposure ended weeks ago, but the cough persists."
+_REVISION_1.hypotheses[2].explains.append("f8")
+_REVISION_1.trail.append(
     Step(order=6, text="The patient confirmed the timing: the cough followed the new "
                        "medication, and the dust exposure has ended.",
-         fact_ids=["f7"], hypothesis_ids=["h2", "h3"]),
+         fact_ids=["f8"], hypothesis_ids=["h2", "h3"]),
 )
-_AFTER_ANSWER.next_question = None
-_AFTER_ANSWER.conclusion = ("Hidden cause: ACE inhibitor induced cough (lisinopril). Suggest "
-                            "the doctor reviews the antihypertensive medication.")
+_REVISION_1.next_question = None
+_REVISION_1.conclusion = ("Hidden cause: ACE inhibitor induced cough (lisinopril). Suggest "
+                          "the doctor reviews the antihypertensive medication.")
 
 
-def mock_analysis(answered: bool) -> Analysis:
-    return (_AFTER_ANSWER if answered else _INITIAL).model_copy(deep=True)
+def mock_analysis(case_id: str, revision: int) -> Analysis:
+    """Revision 0 before any answer; the revision-1 content for every later revision."""
+    analysis = (_REVISION_0 if revision == 0 else _REVISION_1).model_copy(deep=True)
+    analysis.case_id = case_id
+    analysis.revision = revision
+    return analysis
 
 
 def mock_baseline(case_id: str) -> BaselineResult:

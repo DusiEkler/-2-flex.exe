@@ -21,12 +21,18 @@ class PatientInfo(BaseModel):
 
 
 class MedicalRecord(BaseModel):
-    """Structured part of the case, as it would appear in a medical record."""
+    """Structured part of the case, as it would appear in a medical record.
+
+    Dates follow one format: "(started YYYY-MM-DD)" for medications,
+    "(..., YYYY-MM-DD)" at the end of lab values and "YYYY-MM-DD: " at the
+    start of encounters and notes.
+    """
 
     conditions: list[str] = []  # Known diagnoses, e.g. "Hypertension"
-    medications: list[str] = []  # Current medications, e.g. "Lisinopril 10 mg daily"
-    labs: dict[str, str] = {}  # Lab results, e.g. {"CRP": "3 mg/L (normal)"}
-    encounters: list[str] = []  # Previous visits, e.g. "2026-09: GP, diagnosed bronchitis"
+    medications: list[str] = []  # e.g. "Lisinopril 10 mg daily (started 2026-09-02)"
+    labs: dict[str, str] = {}  # e.g. {"CRP": "3 mg/L (normal, 2026-10-01)"}
+    encounters: list[str] = []  # e.g. "2026-09-15: GP visit, routine BP check"
+    notes: list[str] = []  # Clinical notes, e.g. "2026-10-01: Dry cough 3 weeks, ..."
 
 
 class CasePublic(BaseModel):
@@ -50,6 +56,8 @@ class Case(CasePublic):
     hidden_answers: dict[str, str] = {}
     # The real hidden cause, used only to score the benchmark.
     ground_truth: str | None = None
+    # Other acceptable names for the hidden cause, given to the benchmark judge.
+    ground_truth_aliases: list[str] = []
 
     def to_public(self) -> CasePublic:
         return CasePublic.model_validate(self.model_dump(include=set(CasePublic.model_fields)))
@@ -71,19 +79,29 @@ HypothesisStatus = Literal["leading", "alternative", "rejected"]
 
 
 class Fact(BaseModel):
-    """A single piece of evidence extracted from the case."""
+    """A single piece of evidence extracted from the case.
 
-    id: str  # Stable identifier, e.g. "f1"
+    IDs are assigned by code, not by the model, and stay stable across revisions.
+    """
+
+    id: str  # e.g. "f1"
     text: str  # Normalized statement, e.g. "Worked with roof insulation in the 1980s"
     kind: FactKind
-    source: str  # Where it came from: "narrative", "record.medications", "answer", ...
+    # Where it came from: "narrative", "record.conditions", "record.medications",
+    # "record.labs", "record.encounters", "record.notes", "answer.patient", "answer.doctor"
+    source: str
     quote: str | None = None  # Exact source wording, highlighted in the UI
+    added_in: int = 0  # Revision in which the fact first appeared (0 = initial analysis)
 
 
 class Hypothesis(BaseModel):
-    """A candidate explanation for the patient's symptoms."""
+    """A candidate explanation for the patient's symptoms.
 
-    id: str  # Stable identifier, e.g. "h1"
+    IDs are assigned by code and stay stable across revisions. Hypotheses are
+    never removed; they only change status.
+    """
+
+    id: str  # e.g. "h1"
     name: str  # e.g. "Acute bronchitis"
     is_obvious: bool  # True for the first, intuitive explanation
     explains: list[str] = []  # IDs of facts this hypothesis accounts for
@@ -112,6 +130,7 @@ class Analysis(BaseModel):
     """Complete result of one reasoning run."""
 
     case_id: str
+    revision: int  # 0 = initial analysis, +1 after each added answer or piece of information
     facts: list[Fact]
     hypotheses: list[Hypothesis]
     trail: list[Step]
@@ -125,10 +144,20 @@ class Analysis(BaseModel):
 
 
 class AnswerRequest(BaseModel):
-    """The patient's answer to the engine's follow-up question."""
+    """New information for the case: an answer to the engine's question or a free addition."""
 
-    question: str
+    question: str | None = None  # None = information the engine did not ask for
     answer: str
+    source: Literal["patient", "doctor"] = "patient"
+
+
+class CustomCaseRequest(BaseModel):
+    """A case typed in live, e.g. by a judge. It has no ground truth."""
+
+    title: str = "Custom case"
+    age: int
+    sex: Literal["male", "female", "other"]
+    description: str  # Free text; stored as the case narrative, the record stays empty
 
 
 class BaselineResult(BaseModel):
