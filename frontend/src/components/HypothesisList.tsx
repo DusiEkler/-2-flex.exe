@@ -1,6 +1,7 @@
 // Centre column, first version: hypotheses as cards. The graph replaces it in the next step.
 
 import type { Analysis, HypothesisStatus } from "../types";
+import { RefText } from "./RefText";
 
 const STYLE: Record<HypothesisStatus, string> = {
   leading: "border-emerald-400 bg-emerald-50 ring-2 ring-emerald-200",
@@ -24,7 +25,9 @@ export function HypothesisList({ analysis }: { analysis: Analysis }) {
             )}
             <span className="ml-auto text-xs uppercase tracking-wide text-slate-500">{h.status}</span>
           </div>
-          <p className="mt-1 text-sm text-slate-600">{h.reasoning}</p>
+          <p className="mt-1 text-sm text-slate-600">
+            <RefText text={h.reasoning} analysis={analysis} />
+          </p>
           <div className="mt-2 flex flex-wrap gap-1 text-xs">
             {h.explains.map((id) => (
               <span key={id} className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">

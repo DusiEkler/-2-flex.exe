@@ -8,7 +8,12 @@ interface Props {
   analysis: Analysis | null;
 }
 
-function Section({ title, lines, marks, open = false }: {
+function Section({
+  title,
+  lines,
+  marks,
+  open = false,
+}: {
   title: string;
   lines: string[];
   marks: QuoteMark[];
@@ -33,8 +38,10 @@ function Section({ title, lines, marks, open = false }: {
 
 export function PatientCard({ caseData, analysis }: Props) {
   const { patient, record, narrative } = caseData;
+  // Highlight only facts the hypotheses rely on: the evidence, not every extracted fact.
+  const linked = new Set(analysis?.hypotheses.flatMap((h) => [...h.explains, ...h.contradicts]) ?? []);
   const marks: QuoteMark[] = (analysis?.facts ?? [])
-    .filter((f) => f.quote)
+    .filter((f) => f.quote && linked.has(f.id))
     .map((f) => ({ quote: f.quote as string, isNew: f.added_in > 0 && f.added_in === analysis?.revision }));
 
   // Same "name: value" format the engine uses, so lab quotes match.
