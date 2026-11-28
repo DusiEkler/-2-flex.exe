@@ -37,6 +37,12 @@ one. Every step lists the fact IDs and hypothesis IDs it relies on.
 Finally, the conclusion: one or two sentences naming the leading hypothesis and the
 next practical step for the doctor. This is decision support, not a final diagnosis.
 
+A discriminating fact is one that one hypothesis predicts and another predicts the
+opposite of (e.g. dry skin is expected in anticholinergic toxicity, sweating in a
+sympathomimetic one). Put it in `explains` of the first and `contradicts` of the second.
+If the case lists new facts, check each new fact against every hypothesis and update
+the statuses: a hypothesis contradicted by a new discriminating symptom is "rejected".
+
 Use only the fact and hypothesis IDs listed. Ignore facts that are just noise."""
 
 
@@ -69,13 +75,21 @@ def evaluate(
     facts: list[Fact],
     hypotheses: list[Hypothesis],
     feedback: list[str] | None = None,
+    new_fact_ids: list[str] | None = None,
 ) -> tuple[list[Hypothesis], list[Step], str]:
     """Fill explains/contradicts and statuses, and build the trail and the conclusion.
 
     `feedback` lists problems found by the guards in a previous attempt; the model
-    sees them and is asked to fix them.
+    sees them and is asked to fix them. `new_fact_ids` are the facts added in this
+    revision; the model must check each of them against every hypothesis.
     """
     user = f"## Facts\n{render_facts(facts)}\n\n## Hypotheses\n{render_hypotheses(hypotheses)}"
+    new_facts = [f for f in facts if f.id in set(new_fact_ids or [])]
+    if new_facts:
+        user += (
+            "\n\n## New facts in this revision, check each against every hypothesis\n"
+            f"{render_facts(new_facts)}"
+        )
     if feedback:
         problems = "\n".join(f"- {p}" for p in feedback)
         user += f"\n\n## Your previous answer had these problems, fix them\n{problems}"
