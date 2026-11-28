@@ -8,14 +8,23 @@ import json
 import re
 from typing import TypeVar
 
-from openai import OpenAI
+from openai import APIError, OpenAI
 from pydantic import BaseModel, ValidationError
 
 from app.config import settings
 
 T = TypeVar("T", bound=BaseModel)
 
-_client = OpenAI(base_url=settings.llm_base_url, api_key=settings.llm_api_key)
+# A stuck request must fail instead of blocking a run or the UI: wait at most this long per
+# attempt (reasoning models on long cases can take a minute), with two automatic retries.
+REQUEST_TIMEOUT_S = 180
+
+_client = OpenAI(
+    base_url=settings.llm_base_url,
+    api_key=settings.llm_api_key,
+    timeout=REQUEST_TIMEOUT_S,
+    max_retries=2,
+)
 
 # Reasoning models may put their chain of thought in <think> tags before the answer.
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
@@ -56,11 +65,14 @@ def complete_json(
     ]
 
     for attempt in range(retries + 1):
-        reply = _client.chat.completions.create(
-            model=model or settings.llm_model,
-            messages=messages,
-            temperature=0,
-        )
+        try:
+            reply = _client.chat.completions.create(
+                model=model or settings.llm_model,
+                messages=messages,
+                temperature=0,
+            )
+        except APIError as err:  # Timeouts, connection errors and HTTP errors from the API.
+            raise LLMError(f"Model API error: {err}") from err
         text = reply.choices[0].message.content or ""
         try:
             return schema.model_validate_json(_extract_json(text))
