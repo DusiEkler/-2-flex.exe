@@ -1,6 +1,7 @@
 // Centre column: facts (left) linked to hypotheses (right).
 // Green edge = the fact is explained by the hypothesis, red dashed = it contradicts it.
-// Hover a node to focus its links; a selected trail step highlights its facts and hypotheses.
+// Click nodes to pin the focus on them (several at once), hover to preview, Reset to clear.
+// A selected trail step highlights its facts and hypotheses. Full-screen mode for exploring.
 // Between revisions node positions are kept, new facts pop in and new links animate.
 
 import {
@@ -41,16 +42,16 @@ const sourceLabel = (source: string) =>
         ? `answer · ${source.slice(7)}`
         : source.replace("record.", "");
 
-type FactNodeData = { fact: Fact; isNew: boolean; dim: boolean };
-type HypNodeData = { hypothesis: Hypothesis; changed: boolean; dim: boolean };
+type FactNodeData = { fact: Fact; isNew: boolean; dim: boolean; pinned: boolean };
+type HypNodeData = { hypothesis: Hypothesis; changed: boolean; dim: boolean; pinned: boolean };
 type OthersNodeData = { count: number };
 
 function FactNode({ data }: NodeProps<Node<FactNodeData>>) {
-  const { fact, isNew, dim } = data;
+  const { fact, isNew, dim, pinned } = data;
   return (
     <div
       title={fact.quote ? `${fact.text}\n“${fact.quote}”` : fact.text}
-      className={`w-[300px] rounded-full border bg-white px-3 py-1.5 text-xs shadow-sm transition-opacity duration-300 ${
+      className={`w-[300px] cursor-pointer rounded-full border bg-white px-3 py-1.5 text-xs shadow-sm transition-opacity duration-300 ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
         isNew ? "pop-in border-emerald-400 ring-2 ring-emerald-200" : "border-slate-200"
       } ${dim ? "opacity-20" : "opacity-100"}`}
     >
@@ -66,7 +67,7 @@ function FactNode({ data }: NodeProps<Node<FactNodeData>>) {
 }
 
 function HypothesisNode({ data }: NodeProps<Node<HypNodeData>>) {
-  const { hypothesis: h, changed, dim } = data;
+  const { hypothesis: h, changed, dim, pinned } = data;
   const style =
     h.status === "leading"
       ? "border-emerald-400 bg-emerald-50 ring-4 ring-emerald-100"
@@ -76,7 +77,7 @@ function HypothesisNode({ data }: NodeProps<Node<HypNodeData>>) {
   return (
     <div
       title={h.reasoning}
-      className={`w-[280px] rounded-xl border p-3 shadow-sm transition-all duration-500 ${style} ${
+      className={`w-[280px] cursor-pointer rounded-xl border p-3 shadow-sm transition-all duration-500 ${style} ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
         changed ? "flash" : ""
       } ${dim ? "opacity-20" : "opacity-100"}`}
     >
@@ -125,7 +126,13 @@ interface Props {
   selectedStep: number | null;
 }
 
-function Graph({ analysis, previous, selectedStep }: Props) {
+interface GraphProps extends Props {
+  pinned: Set<string>;
+  onTogglePin: (id: string) => void;
+  fullscreen: boolean;
+}
+
+function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscreen }: GraphProps) {
   const { fitView } = useReactFlow();
   const [hovered, setHovered] = useState<string | null>(null);
   // Facts shown on the graph, in a stable order: a fresh analysis (revision 0) starts a new
@@ -149,15 +156,25 @@ function Graph({ analysis, previous, selectedStep }: Props) {
       ]) ?? [],
     );
 
-    // What is in focus: the hovered node and its neighbours, or the selected trail step.
-    let focus: Set<string> | null = null;
-    if (hovered) {
-      focus = new Set([hovered]);
-      for (const h of analysis.hypotheses) {
-        const ids = [...h.explains, ...h.contradicts];
-        if (h.id === hovered) ids.forEach((id) => focus!.add(id));
-        if (ids.includes(hovered)) focus.add(h.id);
+    // What is in focus: pinned nodes and their neighbours; otherwise the hovered node
+    // and its neighbours; otherwise the selected trail step.
+    const withNeighbours = (ids: Iterable<string>) => {
+      const result = new Set<string>();
+      for (const id of ids) {
+        result.add(id);
+        for (const h of analysis.hypotheses) {
+          const linkedIds = [...h.explains, ...h.contradicts];
+          if (h.id === id) linkedIds.forEach((f) => result.add(f));
+          if (linkedIds.includes(id)) result.add(h.id);
+        }
       }
+      return result;
+    };
+    let focus: Set<string> | null = null;
+    if (pinned.size > 0) {
+      focus = withNeighbours(pinned);
+    } else if (hovered) {
+      focus = withNeighbours([hovered]);
     } else if (selectedStep !== null) {
       const step = analysis.trail.find((s) => s.order === selectedStep);
       if (step) focus = new Set([...step.fact_ids, ...step.hypothesis_ids]);
@@ -176,7 +193,7 @@ function Graph({ analysis, previous, selectedStep }: Props) {
           id,
           type: "fact",
           position: { x: FACT_X, y: i * FACT_ROW },
-          data: { fact, isNew, dim: dim(id) },
+          data: { fact, isNew, dim: dim(id), pinned: pinned.has(id) },
         };
       }),
       ...analysis.hypotheses.map((h, i) => {
@@ -185,7 +202,12 @@ function Graph({ analysis, previous, selectedStep }: Props) {
           id: h.id,
           type: "hypothesis",
           position: { x: HYP_X, y: hypOffset + i * gap },
-          data: { hypothesis: h, changed: !!before && before.status !== h.status, dim: dim(h.id) },
+          data: {
+            hypothesis: h,
+            changed: !!before && before.status !== h.status,
+            dim: dim(h.id),
+            pinned: pinned.has(h.id),
+          },
         };
       }),
     ];
@@ -226,14 +248,14 @@ function Graph({ analysis, previous, selectedStep }: Props) {
     });
 
     return { nodes, edges };
-  }, [analysis, previous, hovered, selectedStep, shownFacts]);
+  }, [analysis, previous, hovered, selectedStep, shownFacts, pinned]);
 
   // Re-fit when the set of nodes changes (new revision or new case).
   const nodeCount = nodes.length;
   useEffect(() => {
     const timer = setTimeout(() => fitView({ padding: 0.12, duration: 500 }), 50);
     return () => clearTimeout(timer);
-  }, [nodeCount, analysis.case_id, fitView]);
+  }, [nodeCount, analysis.case_id, fullscreen, fitView]);
 
   return (
     <ReactFlow
@@ -242,6 +264,8 @@ function Graph({ analysis, previous, selectedStep }: Props) {
       nodeTypes={nodeTypes}
       onNodeMouseEnter={(_, node) => node.type !== "others" && setHovered(node.id)}
       onNodeMouseLeave={() => setHovered(null)}
+      onNodeClick={(_, node) => node.type !== "others" && onTogglePin(node.id)}
+      className="light" // Force the light theme; otherwise it follows the OS dark mode.
       nodesDraggable={false}
       nodesConnectable={false}
       elementsSelectable={false}
@@ -254,20 +278,71 @@ function Graph({ analysis, previous, selectedStep }: Props) {
 }
 
 export function HypothesisGraph(props: Props) {
+  const [pinned, setPinned] = useState<Set<string>>(new Set());
+  const [fullscreen, setFullscreen] = useState(false);
+
+  const togglePin = (id: string) =>
+    setPinned((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  // A new case or a fresh analysis clears the pinned nodes.
+  const { case_id: caseId, revision } = props.analysis;
+  useEffect(() => {
+    if (revision === 0) setPinned(new Set());
+  }, [caseId, revision]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFullscreen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen]);
+
   return (
-    <div className="relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex gap-3 rounded-lg bg-white/90 px-2 py-1 text-[10px] text-slate-500 shadow-sm">
-        <span className="flex items-center gap-1">
-          <span className="h-0.5 w-4 bg-emerald-500" /> explains
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="h-0.5 w-4 border-t-2 border-dashed border-red-500" /> contradicts
-        </span>
-        <span>hover a node to focus</span>
+    <>
+      {fullscreen && (
+        <div className="fixed inset-0 z-40 bg-slate-900/40" onClick={() => setFullscreen(false)} />
+      )}
+      <div
+        className={
+          fullscreen
+            ? "fixed inset-4 z-50 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl"
+            : "relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white"
+        }
+      >
+        <div className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-lg bg-white/90 px-2 py-1 text-[10px] text-slate-500 shadow-sm">
+          <span className="flex items-center gap-1">
+            <span className="h-0.5 w-4 bg-emerald-500" /> explains
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="h-0.5 w-4 border-t-2 border-dashed border-red-500" /> contradicts
+          </span>
+          <span>{pinned.size > 0 ? `${pinned.size} pinned` : "click nodes to pin the focus"}</span>
+        </div>
+        <div className="absolute right-3 top-3 z-10 flex gap-2">
+          {pinned.size > 0 && (
+            <button
+              onClick={() => setPinned(new Set())}
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
+            >
+              Reset focus
+            </button>
+          )}
+          <button
+            onClick={() => setFullscreen(!fullscreen)}
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
+          >
+            {fullscreen ? "Close (Esc)" : "⤢ Full screen"}
+          </button>
+        </div>
+        <ReactFlowProvider>
+          <Graph {...props} pinned={pinned} onTogglePin={togglePin} fullscreen={fullscreen} />
+        </ReactFlowProvider>
       </div>
-      <ReactFlowProvider>
-        <Graph {...props} />
-      </ReactFlowProvider>
-    </div>
+    </>
   );
 }
