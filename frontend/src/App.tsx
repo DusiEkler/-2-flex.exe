@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { AskPatient } from "./components/AskPatient";
 import { BaselineCompare } from "./components/BaselineCompare";
+import { EvidenceMatrix } from "./components/EvidenceMatrix";
 import { EvidenceTrail } from "./components/EvidenceTrail";
 import { HypothesisGraph } from "./components/HypothesisGraph";
 import { HypothesisList } from "./components/HypothesisList";
@@ -20,7 +21,7 @@ export default function App() {
   const [caseData, setCaseData] = useState<CasePublic | null>(null);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [previous, setPrevious] = useState<Analysis | null>(null); // Drives the graph animation.
-  const [view, setView] = useState<"graph" | "cards">("graph");
+  const [view, setView] = useState<"matrix" | "graph" | "cards">("matrix");
   const [baseline, setBaseline] = useState<BaselineResult | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [baselineLoading, setBaselineLoading] = useState(false);
@@ -132,7 +133,7 @@ export default function App() {
                 </div>
               )}
               <div className="flex gap-1 self-end rounded-lg bg-slate-200 p-0.5 text-xs">
-                {(["graph", "cards"] as const).map((v) => (
+                {(["matrix", "graph", "cards"] as const).map((v) => (
                   <button
                     key={v}
                     onClick={() => setView(v)}
@@ -143,11 +144,13 @@ export default function App() {
                 ))}
               </div>
               <div className="min-h-0 flex-1">
-                {view === "graph" ? (
-                  <HypothesisGraph analysis={analysis} previous={previous} selectedStep={selectedStep} />
-                ) : (
-                  <HypothesisList analysis={analysis} />
+                {view === "matrix" && (
+                  <EvidenceMatrix analysis={analysis} previous={previous} selectedStep={selectedStep} />
                 )}
+                {view === "graph" && (
+                  <HypothesisGraph analysis={analysis} previous={previous} selectedStep={selectedStep} />
+                )}
+                {view === "cards" && <HypothesisList analysis={analysis} />}
               </div>
             </div>
           ) : busy ? (
