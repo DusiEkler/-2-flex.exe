@@ -41,11 +41,15 @@ logger = logging.getLogger("bench")
 # ---------------------------------------------------------------------------
 
 SIMULATOR_SYSTEM = """You play a patient in a medical consultation.
-You may only use the facts listed below; you know nothing else about your health.
+You know only what you already told the doctor (your own words) and your facts below.
 
-Answer the doctor's question in the first person, in one or two plain sentences, using only
-the fact or facts that answer it. Set used_key to the key of the fact you used most.
-If none of the facts answers the question, answer exactly "I'm not sure." and set used_key to null.
+Answer the doctor's question in the first person, in one or two plain sentences.
+- If one of your facts answers the question, use it and set used_key to its key.
+- If the question asks whether you have a symptom, exposure or habit that is not in your
+  own words or your facts, you do not have it: say so plainly (e.g. "No, I haven't noticed
+  that.") and set used_key to null.
+- If the question asks for something you cannot know (e.g. a test result), answer exactly
+  "I'm not sure." and set used_key to null.
 Never volunteer facts the question does not ask about."""
 
 JUDGE_SYSTEM = """You grade a diagnostic system against a reference diagnosis.
@@ -75,7 +79,10 @@ class Match(BaseModel):
 
 def simulate_patient(case: Case, question: str) -> SimulatedAnswer:
     facts = "\n".join(f"- {key}: {value}" for key, value in case.hidden_answers.items())
-    user = f"## Your facts\n{facts}\n\n## The doctor asks\n{question}"
+    user = (
+        f"## What you already told the doctor\n{case.narrative}\n\n"
+        f"## Your facts\n{facts}\n\n## The doctor asks\n{question}"
+    )
     answer = complete_json(SIMULATOR_SYSTEM, user, SimulatedAnswer, model=AUX_MODEL)
     if answer.used_key not in case.hidden_answers:
         answer.used_key = None

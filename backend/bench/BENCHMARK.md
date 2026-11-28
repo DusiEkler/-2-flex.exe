@@ -29,7 +29,7 @@ Both use the same model: `deepseek-v4.1-flash` on the PERUN platform, temperatur
 | Role | Sees | Model |
 |---|---|---|
 | Engine and baseline | `CasePublic` only (never `ground_truth`, `ground_truth_aliases`, `hidden_answers`) | `deepseek-v4.1-flash` |
-| **Patient simulator** | the question + `hidden_answers`; answers only from them, otherwise "I'm not sure" | `gpt-oss-120b` |
+| **Patient simulator** | the question + the patient's own words (`narrative`) + `hidden_answers`; symptoms not in them are answered "no", things a patient cannot know "I'm not sure" | `gpt-oss-120b` |
 | **Judge** | a diagnosis + `ground_truth` + `ground_truth_aliases` → correct yes/no + one-line reason | `gpt-oss-120b` |
 
 The simulator and judge use a different model than the systems under test, to reduce self-agreement.
@@ -100,4 +100,10 @@ whether the pipeline helps a smaller model more.
 - Ties are reported as ties.
 
 ## Change log
-- (none yet)
+- **2026-11-28 21:45, before the first full run.** A trial run on 2 cases (setting A, 1 run)
+  showed the patient simulator answering "I'm not sure" to questions about symptoms the patient
+  does not have (e.g. "Do you have a stiff neck?"). A real patient would say no. The simulator
+  now also sees the patient's own words and answers "no" for symptoms, exposures and habits that
+  are not in them or in `hidden_answers`; "I'm not sure" is kept for things a patient cannot know.
+  Only the simulator changed; cases, engine, baseline and metrics are unchanged. The baseline
+  asks no questions, so it is not affected.
