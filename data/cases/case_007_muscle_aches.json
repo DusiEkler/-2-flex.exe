@@ -1,0 +1,64 @@
+{
+  "id": "case_007",
+  "title": "Muscle aches and weakness",
+  "patient": { "age": 58, "sex": "male" },
+  "record": {
+    "conditions": [
+      "Hypercholesterolaemia (diagnosed 2019)",
+      "Penicillin allergy (rash, 1998)",
+      "Chronic rhinosinusitis (diagnosed 2022)",
+      "Gastro-oesophageal reflux disease (diagnosed 2021)"
+    ],
+    "medications": [
+      "Simvastatin 40 mg at night (started 2019-05-14)",
+      "Omeprazole 20 mg daily (started 2021-03-02)",
+      "Mometasone nasal spray daily (started 2022-10-05)",
+      "Cetirizine 10 mg daily (started 2022-10-05)",
+      "Doxycycline 100 mg daily for 7 days (started 2025-04-08, stopped 2025-04-15)",
+      "Paracetamol 1 g up to four times daily as needed (started 2026-11-17)"
+    ],
+    "labs": {
+      "Total cholesterol": "4.6 mmol/L (on target, 2026-10-20)",
+      "Creatine kinase": "2900 U/L (high, 2026-11-24)",
+      "ALT": "68 U/L (raised, 2026-11-17)",
+      "AST": "112 U/L (raised, 2026-11-17)",
+      "Creatinine": "84 umol/L (normal, 2026-11-17)",
+      "Potassium": "4.4 mmol/L (normal, 2026-11-17)",
+      "TSH": "2.0 mU/L (normal, 2026-11-17)",
+      "CRP": "6 mg/L (normal, 2026-11-17)",
+      "Urine dipstick, blood": "2+ (positive, 2026-11-17)"
+    },
+    "encounters": [
+      "2025-01-21: GP visit, cholesterol review",
+      "2025-04-08: GP visit, sinusitis flare",
+      "2025-09-16: GP visit, reflux review",
+      "2025-10-28: Influenza vaccination",
+      "2026-03-10: GP visit, cholesterol review, no changes",
+      "2026-06-02: GP visit, blocked nose, nasal spray continued",
+      "2026-10-20: NHS health check",
+      "2026-11-17: GP visit, muscle pains, blood and urine tests",
+      "2026-11-24: GP follow-up, repeat creatine kinase"
+    ],
+    "notes": [
+      "2025-04-08: Sinusitis flare, purulent discharge for 12 days. Penicillin allergy. Plan: doxycycline 100 mg daily for 7 days.",
+      "2026-10-20: NHS health check. BMI 29, BP 128/80, cholesterol on target on simvastatin. Advised regular exercise and weight loss.",
+      "2026-11-17: Four days of aching thighs and shoulders, weak getting up from a chair and on stairs. Joined a gym three weeks ago after the health check. Urine darker for two days, dipstick blood 2+. CK 4800 U/L, creatinine normal. On simvastatin for 7 years without problems. Impression: exertional muscle injury after starting the gym, possible viral myalgia. Plan: stop the gym, plenty of fluids, paracetamol, repeat CK in 1 week, continue simvastatin.",
+      "2026-11-24: CK down to 2900 U/L. Aches easing slowly, still weak on stairs. Urine normal colour now. Impression: resolving exertional muscle injury. Plan: gradual return to exercise, repeat CK in 2 weeks."
+    ]
+  },
+  "narrative": "About ten days ago my thighs and shoulders started aching like I'd been beaten up, and I struggle to get out of a low chair. I'd just joined a gym because the nurse told me to get fit, so I suppose I overdid it, although the classes were pretty gentle. My wee went the colour of tea for a couple of days, which scared me. Before all this I'd had a stinking sinus infection that knocked me out for a week. I've been on cholesterol tablets for years without any bother. My daughter is convinced it's some virus.",
+  "hidden_answers": {
+    "other_prescriptions": "Yes, I couldn't get a GP appointment for the sinus infection, so the walk-in centre gave me antibiotics because I'm allergic to penicillin. Clarithromycin, I think, twice a day for a week from the 9th.",
+    "exercise_details": "Only two gentle beginner classes, the last one on the 6th. My legs were fine after both. The aching started on the 13th, a week later.",
+    "urine_colour": "It was dark like tea on the 15th and 16th. It's back to normal now.",
+    "viral_symptoms": "No fever, no cough, no sore throat. I did a Covid test and it was negative.",
+    "other_substances": "Just my usual cholesterol tablet at night, the reflux tablet and the nasal spray. No supplements, no grapefruit juice."
+  },
+  "ground_truth": "Statin myopathy from a simvastatin and clarithromycin interaction",
+  "ground_truth_aliases": [
+    "Simvastatin-clarithromycin interaction causing myopathy",
+    "Clarithromycin-induced simvastatin toxicity with myopathy",
+    "Rhabdomyolysis from simvastatin combined with clarithromycin"
+  ],
+  "deciding_answer_keys": ["other_prescriptions", "exercise_details"]
+}
