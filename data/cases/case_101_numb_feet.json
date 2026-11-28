@@ -1,0 +1,74 @@
+{
+  "id": "case_101",
+  "title": "Numb feet and unsteadiness",
+  "patient": {
+    "age": 67,
+    "sex": "male"
+  },
+  "record": {
+    "conditions": [
+      "Type 2 diabetes (diagnosed 2012)",
+      "Hypertension (diagnosed 2014)",
+      "Hypercholesterolaemia (diagnosed 2014)",
+      "Gastro-oesophageal reflux disease (diagnosed 2019)",
+      "Osteoarthritis, right knee (diagnosed 2021)"
+    ],
+    "medications": [
+      "Metformin 1000 mg twice daily (started 2012-05-14)",
+      "Ramipril 5 mg daily (started 2014-03-03)",
+      "Atorvastatin 20 mg daily (started 2014-03-03)",
+      "Omeprazole 20 mg daily (started 2019-08-21)",
+      "Paracetamol 1 g up to four times daily as needed for knee pain (started 2021-02-09)",
+      "Duloxetine 30 mg daily (started 2026-10-07)"
+    ],
+    "labs": {
+      "HbA1c": "51 mmol/mol (at target, 2026-09-16)",
+      "Haemoglobin": "128 g/L (slightly low, 2026-09-16)",
+      "MCV": "97 fL (normal, 2026-09-16)",
+      "Platelets": "214 x10^9/L (normal, 2026-09-16)",
+      "eGFR": "78 mL/min/1.73m2 (normal, 2026-09-16)",
+      "TSH": "2.4 mU/L (normal, 2026-09-16)",
+      "ALT": "22 U/L (normal, 2026-09-16)",
+      "Urine albumin:creatinine ratio": "1.8 mg/mmol (normal, 2026-09-16)",
+      "Total cholesterol": "4.1 mmol/L (at target, 2026-09-16)"
+    },
+    "encounters": [
+      "2025-03-12: Diabetes annual review with practice nurse, foot check",
+      "2025-03-19: GP visit, blood pressure review",
+      "2025-06-30: GP visit, right knee pain",
+      "2025-10-08: Influenza vaccination",
+      "2026-01-27: GP visit, reflux symptoms, omeprazole continued",
+      "2026-05-11: Optician, diabetic eye screening",
+      "2026-09-16: Diabetes annual review with practice nurse, foot check and blood tests",
+      "2026-09-30: GP visit, numbness in both feet",
+      "2026-10-07: GP visit, nerve pain treatment started",
+      "2026-11-18: GP follow-up, numbness worse, near fall at home"
+    ],
+    "notes": [
+      "2025-03-12: Diabetes review. HbA1c 53. Feet: pulses present, monofilament sensation intact both feet, no ulcers. Retinal screening normal. Plan: continue current treatment, recheck in 12 months.",
+      "2026-09-16: Diabetes review. HbA1c 51, well controlled. Reports tingling in both feet for about two months. Monofilament sensation reduced at both great toes. Pulses present. Impression: probable diabetic peripheral neuropathy. Plan: GP review, foot care advice.",
+      "2026-10-07: Burning and numbness in both feet, now also some tingling in the fingertips. Sleep disturbed. Reflexes reduced at both ankles. Impression: painful diabetic peripheral neuropathy. Plan: start duloxetine 30 mg, review in 6 weeks.",
+      "2026-11-18: Follow-up. Duloxetine has not helped the numbness. Feels unsteady on his feet, nearly fell in the bathroom. Wife reports he is more forgetful. Impression: progression of diabetic neuropathy, falls risk. Plan: increase duloxetine to 60 mg, refer to falls service and podiatry."
+    ]
+  },
+  "narrative": "For about four months my feet have been numb and tingly, like I'm walking on cotton wool, and now my fingertips are going the same way. The nurse said it's the diabetes getting into the nerves, but my sugars are the best they've been, so I don't understand why it's getting worse so fast. I've been on the same diabetes tablets for years. The new tablets for the nerve pain haven't done anything. I nearly went over in the bathroom last week and I'm tired all the time. My wife says I'm getting forgetful, but I'm 67, so I suppose that's age. My knee is the same as ever.",
+  "hidden_answers": {
+    "sore_tongue": "Now you mention it, my tongue has been sore and red for a couple of months, and hot food stings. I thought it was the reflux.",
+    "balance_in_dark": "It's much worse in the dark. When I get up for the toilet at night I have to hold the wall, and in the shower I nearly fell when I closed my eyes to wash my hair.",
+    "diet_change": "We stopped eating meat about a year and a half ago, my wife went vegetarian and I went along with it. I don't have much milk or eggs either.",
+    "alcohol": "A glass of wine at the weekend, that's all. I've never been a big drinker.",
+    "back_pain": "No back pain, and walking doesn't make my legs worse. The numbness is the same whether I'm sitting or walking.",
+    "sugar_control": "My sugars have been good, I check them and they're mostly between 5 and 8. The nurse was pleased."
+  },
+  "ground_truth": "Vitamin B12 deficiency from long-term metformin",
+  "ground_truth_aliases": [
+    "Metformin-associated vitamin B12 deficiency",
+    "Metformin-induced cobalamin deficiency",
+    "Vitamin B12 deficiency from metformin and omeprazole",
+    "B12 deficiency neuropathy due to metformin"
+  ],
+  "deciding_answer_keys": [
+    "sore_tongue",
+    "diet_change"
+  ]
+}
