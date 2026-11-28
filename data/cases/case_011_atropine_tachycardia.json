@@ -1,0 +1,69 @@
+{
+  "id": "case_011",
+  "title": "Racing heart and blurred vision",
+  "patient": { "age": 68, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Hypertension (diagnosed 2015)",
+      "Hypothyroidism (diagnosed 2018)",
+      "Generalised anxiety disorder (diagnosed 2020)",
+      "Osteopenia (diagnosed 2025)",
+      "Cataract surgery, left eye (2023)"
+    ],
+    "medications": [
+      "Amlodipine 5 mg daily (started 2015-05-20)",
+      "Levothyroxine 75 mcg daily (started 2018-09-03)",
+      "Sertraline 50 mg daily (started 2020-02-17)",
+      "Alendronate 70 mg weekly (started 2025-03-12)",
+      "Colecalciferol 800 IU daily (started 2025-03-12)",
+      "Prednisolone acetate 1% eye drops, right eye four times daily (started 2026-10-13)",
+      "Atropine 1% eye drops, right eye twice daily (started 2026-10-13)",
+      "Pseudoephedrine 60 mg up to three times daily, over the counter (started 2026-10-14)",
+      "Bisoprolol 2.5 mg daily (started 2026-10-18)"
+    ],
+    "labs": {
+      "Creatinine": "74 umol/L (normal, 2026-06-09)",
+      "Vitamin D (25-OH)": "52 nmol/L (insufficient, 2026-06-09)",
+      "CRP": "9 mg/L (mildly raised, 2026-10-16)",
+      "WBC": "7.9 x10^9/L (normal, 2026-10-16)",
+      "TSH": "1.9 mU/L (normal, 2026-10-18)",
+      "Troponin T": "<6 ng/L (normal, 2026-10-18)",
+      "Sodium": "139 mmol/L (normal, 2026-10-18)",
+      "Potassium": "4.1 mmol/L (normal, 2026-10-18)",
+      "Glucose": "6.1 mmol/L (normal, 2026-10-18)"
+    },
+    "encounters": [
+      "2025-01-14: GP visit, hypertension and thyroid review, no changes",
+      "2025-03-05: DEXA scan, osteopenia",
+      "2025-06-18: GP visit, anxiety review, sertraline continued",
+      "2025-11-04: Influenza vaccination",
+      "2026-02-11: GP visit, blood pressure review",
+      "2026-06-09: GP visit, annual blood tests",
+      "2026-10-13: Ophthalmology clinic, right eye",
+      "2026-10-16: GP visit, palpitations and fever",
+      "2026-10-18: Emergency department, palpitations, ECG and blood tests",
+      "2026-10-21: GP follow-up, palpitations persist, Holter monitor requested"
+    ],
+    "notes": [
+      "2025-06-18: Anxiety review. Generalised anxiety stable on sertraline 50 mg. Occasional palpitations with sweating during stressful periods, settle within an hour. Plan: continue current treatment.",
+      "2026-10-16: Palpitations and feeling hot since yesterday. HR 116 regular, temperature 37.9 C, BP 148/86. Face flushed. Both pupils large, reports blurred vision and cannot read. Recent head cold, taking over-the-counter pseudoephedrine. Chest clear, throat mildly red. Daughter says she was muddled this morning. Impression: viral illness with fever and sinus tachycardia. Plan: fluids, paracetamol, rest, return if worse.",
+      "2026-10-18: Emergency department discharge summary. Palpitations, HR 124. ECG: sinus tachycardia, no arrhythmia captured. Troponin and TSH normal. Temperature 38.0 C. Intermittently confused, oriented on reassessment. Impression: viral illness with an anxiety component; paroxysmal arrhythmia not excluded. Started bisoprolol 2.5 mg. GP follow-up and Holter monitoring.",
+      "2026-10-21: Follow-up. Still tachycardic at 108 despite bisoprolol, temperature 37.8 C. Blurred vision persists. Daughter reports she is forgetful and restless at night. Impression: post-viral syndrome with exacerbation of anxiety. Plan: 24-hour Holter, consider increasing sertraline at next review."
+    ]
+  },
+  "narrative": "For about a week my heart has been racing like I've just run up the stairs, even when I'm lying in bed. I feel hot all the time and I can't read my magazine, the letters just swim. My daughter says I'm muddled and I keep losing my glasses. It all started with a silly head cold, so I think the cold has gone to my heart. The hospital gave me a heart tablet but it hasn't helped much. I've had my nerves before, but this doesn't feel like my usual panic. At least my sore eye is better since the eye clinic sorted it out. The cat keeps me company at night because I can't sleep.",
+  "hidden_answers": {
+    "sweating_skin": "No, I'm not sweaty at all, that's the strange thing. My skin feels hot and dry, and my mouth is so dry I keep sipping water.",
+    "urination": "Now that you ask, it's hard to pass water. I go and only a little comes out.",
+    "eye_drops_use": "I put both drops from the eye clinic in my right eye since the 13th, and an extra drop of the one that stings when the eye hurt. The racing started a couple of days later.",
+    "cold_tablets_stopped": "I stopped the cold tablets on the 16th when the doctor saw me, and nothing changed. My nose has been clear for days.",
+    "anxiety_pattern": "My panic comes in waves, I sweat and shake and it passes within the hour. This doesn't go away, day or night.",
+    "infection_symptoms": "The cold was mild. No cough, no sore throat now, no pain when I pass water."
+  },
+  "ground_truth": "Anticholinergic toxicity from atropine eye drops",
+  "ground_truth_aliases": [
+    "Anticholinergic toxidrome from ophthalmic atropine",
+    "Atropine eye drop toxicity",
+    "Systemic atropine toxicity from eye drops"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "case_004",
+  "title": "Low mood and tiredness",
+  "patient": { "age": 33, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Polycystic ovary syndrome (diagnosed 2017)",
+      "Vitamin D deficiency (2024, treated)",
+      "Anxiety episode during university (2013, resolved)",
+      "Normal vaginal delivery (2026-04-20)",
+      "Iron deficiency anaemia after delivery (2026)"
+    ],
+    "medications": [
+      "Colecalciferol 1000 IU daily (started 2024-02-05)",
+      "Folic acid 400 mcg daily (started 2025-07-01, stopped 2026-04-20)",
+      "Pregnancy multivitamin daily (started 2025-09-15, stopped 2026-06-01)",
+      "Desogestrel 75 mcg daily (started 2026-06-01)",
+      "Ferrous fumarate 210 mg daily (started 2026-08-12)",
+      "Sertraline 50 mg daily (started 2026-10-14)"
+    ],
+    "labs": {
+      "TSH": "2.4 mU/L (normal, 2023-11-08)",
+      "Haemoglobin": "126 g/L (normal, 2026-10-14)",
+      "Ferritin": "38 ug/L (normal, 2026-10-14)",
+      "Vitamin D (25-OH)": "68 nmol/L (normal, 2026-10-14)",
+      "Vitamin B12": "390 ng/L (normal, 2026-10-14)",
+      "Fasting glucose": "4.9 mmol/L (normal, 2026-10-14)",
+      "CRP": "<3 mg/L (normal, 2026-10-14)"
+    },
+    "encounters": [
+      "2025-01-20: GP visit, PCOS review",
+      "2025-06-02: GP visit, pre-conception advice, folic acid started",
+      "2025-09-15: Antenatal booking appointment",
+      "2025-12-03: Antenatal clinic, 20-week scan normal",
+      "2026-03-10: Antenatal clinic, 34 weeks, routine",
+      "2026-04-20: Hospital, normal vaginal delivery, baby girl",
+      "2026-06-01: GP, 6-week postnatal check",
+      "2026-06-30: GP visit, palpitations and poor sleep",
+      "2026-08-12: GP visit, tiredness, blood tests",
+      "2026-10-14: GP visit, low mood",
+      "2026-11-18: GP follow-up, low mood"
+    ],
+    "notes": [
+      "2026-06-01: Six-week postnatal check. Recovering well, breastfeeding. Mood fine. BP 118/74. Contraception discussed, desogestrel started.",
+      "2026-06-30: Ten weeks after delivery. Palpitations, feels on edge and irritable, sleeping badly even when the baby sleeps. HR 102, otherwise well. Past anxiety episode at university. Impression: postnatal anxiety and sleep deprivation. Plan: reassurance, self-referral to perinatal mental health service, review if worse.",
+      "2026-08-12: Very tired, palpitations have settled. Hb 104 g/L, ferritin 14 ug/L. Impression: postnatal iron deficiency anaemia explaining the fatigue. Plan: ferrous fumarate, repeat bloods in 8 weeks.",
+      "2026-10-14: Low mood, exhausted, slowed thinking and poor memory. Weight up since the summer. EPDS score 14. Hb and ferritin now normal on iron. Impression: postnatal depression. Plan: sertraline 50 mg daily (compatible with breastfeeding), referral for talking therapy, review in 4 to 6 weeks.",
+      "2026-11-18: No improvement after 5 weeks of sertraline, more tired, weight up further. Impression: postnatal depression with poor response so far. Plan: consider increasing sertraline to 100 mg if no change at next review."
+    ]
+  },
+  "narrative": "Since my daughter was born in April I've just been running on empty. I'm exhausted all the time, my head feels foggy and slow, and I forget words in the middle of a sentence. I've put on weight even though I'm hardly eating. I cry sometimes and feel like I'm failing as a mum. The doctor says it's postnatal depression, but the tablets haven't done anything yet. Back in the summer it was the opposite, I was wired and couldn't switch off, but that settled. My partner works nights, so maybe it's just the sleep. The baby is doing brilliantly though, she's crawling already.",
+  "hidden_answers": {
+    "cold_intolerance": "Yes, I'm always freezing, even when everyone else in the room is warm. I wear a jumper indoors.",
+    "bowel_skin": "Now you ask, I've been constipated for weeks, and my skin is really dry and flaky.",
+    "family_history": "My mum and my sister both take thyroid tablets.",
+    "summer_episode": "In June and July my heart was racing, I felt hot and shaky and dropped below my pre-pregnancy weight really fast. It went away on its own by August.",
+    "mood_quality": "I'm not really sad, I adore being with her. I just have no energy and my brain is slow.",
+    "sleep": "The baby sleeps through most nights now, and I still wake up exhausted."
+  },
+  "ground_truth": "Postpartum thyroiditis (hypothyroid phase)",
+  "ground_truth_aliases": [
+    "Postpartum thyroiditis",
+    "Hypothyroidism due to postpartum thyroiditis",
+    "Postpartum hypothyroidism"
+  ]
+}

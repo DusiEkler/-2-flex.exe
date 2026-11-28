@@ -1,0 +1,69 @@
+{
+  "id": "case_003",
+  "title": "Fatigue and abdominal pain",
+  "patient": { "age": 39, "sex": "male" },
+  "record": {
+    "conditions": [
+      "Atopic eczema (since childhood)",
+      "Gilbert's syndrome (diagnosed 2017)",
+      "Right knee ACL reconstruction (2019)",
+      "Mechanical low back pain (2026)"
+    ],
+    "medications": [
+      "Emollient cream twice daily (started 2010-03-01)",
+      "Hydrocortisone 1% cream as needed for eczema flares (started 2018-11-14)",
+      "Ibuprofen 400 mg as needed for back pain (started 2026-08-04, stopped 2026-10-06)",
+      "Ferrous sulfate 200 mg twice daily (started 2026-10-06)",
+      "Omeprazole 20 mg daily (started 2026-10-06)",
+      "Lactulose 15 ml twice daily as needed (started 2026-10-20)"
+    ],
+    "labs": {
+      "Haemoglobin": "116 g/L (low, 2026-11-03)",
+      "MCV": "79 fL (low, 2026-11-03)",
+      "WBC": "7.2 x10^9/L (normal, 2026-09-29)",
+      "Platelets": "265 x10^9/L (normal, 2026-09-29)",
+      "CRP": "<3 mg/L (normal, 2026-09-29)",
+      "ALT": "28 U/L (normal, 2026-09-29)",
+      "Bilirubin": "26 umol/L (slightly raised, 2026-09-29)",
+      "Creatinine": "97 umol/L (normal, 2026-09-29)",
+      "Urate": "0.48 mmol/L (raised, 2026-09-29)",
+      "Lipase": "32 U/L (normal, 2026-09-29)",
+      "Coeliac serology (tTG-IgA)": "<1 U/mL (negative, 2026-09-29)",
+      "H. pylori stool antigen": "not detected (negative, 2026-10-02)"
+    },
+    "encounters": [
+      "2025-02-11: GP visit, eczema review",
+      "2025-06-05: Occupational health check, BP 124/80, no concerns",
+      "2025-10-15: Influenza vaccination",
+      "2026-03-09: GP visit, eczema flare, hydrocortisone cream",
+      "2026-08-04: GP visit, low back pain",
+      "2026-09-29: GP visit, abdominal pain, blood and stool tests",
+      "2026-10-06: GP visit, results, anaemia",
+      "2026-10-20: GP visit, constipation",
+      "2026-11-03: Repeat blood tests",
+      "2026-11-10: GP follow-up, referral to gastroenterology"
+    ],
+    "notes": [
+      "2026-08-04: Low back pain after heavy lifting while renovating at home. No red flags, normal neurology. Plan: ibuprofen 400 mg as needed, stay active.",
+      "2026-09-29: Two to three weeks of crampy central abdominal pain that comes and goes, constipation, tiredness and poor sleep. Has been taking ibuprofen for his back most days. Abdomen soft, mild diffuse tenderness, no guarding. BP 146/92. Impression: NSAID-related gastritis, possible irritable bowel. Plan: blood tests, H. pylori stool test, reduce ibuprofen.",
+      "2026-10-06: Hb 118 g/L, MCV 79 fL: microcytic anaemia, most likely iron deficiency from NSAID-related gastrointestinal blood loss. H. pylori negative, coeliac serology negative. Plan: stop ibuprofen, start ferrous sulfate and omeprazole, repeat bloods in 4 weeks.",
+      "2026-10-20: Constipation worse, probably partly due to the iron tablets. Abdominal cramps continue. Irritable and getting headaches. Plan: add lactulose, continue iron.",
+      "2026-11-10: Repeat Hb 116 g/L despite 5 weeks of oral iron. Ongoing cramps and fatigue. BP 148/94. Impression: possible occult gastrointestinal bleeding or poor iron absorption. Plan: refer for gastroscopy and colonoscopy, recheck BP in 4 weeks."
+    ]
+  },
+  "narrative": "Since about September I get these cramping pains in my stomach that come in waves, and I'm constipated most of the time. I'm knackered every day and short-tempered with my son, which isn't like me. We bought a flat in June and we've been renovating it ourselves, so I suppose I'm just worn out, and my back has been killing me from it. The doctor thinks the ibuprofen damaged my stomach, but I stopped it weeks ago and nothing changed. The iron tablets just made me more blocked up. Now they want to put a camera down. My wife says I need a proper holiday.",
+  "hidden_answers": {
+    "renovation_work": "I've been stripping the old paint off the window frames and doors myself, sanding and using a heat gun, most evenings since July. No mask, just the windows open.",
+    "household_symptoms": "Now that you mention it, my four-year-old has been grumpy and off his food for weeks, and he's always at the windowsills. My wife works away during the week and she's fine.",
+    "stool_bleeding": "No black or bloody stools, ever. Just constipated.",
+    "ibuprofen_amount": "Only for a few weeks in August and September, and I stopped completely in early October.",
+    "other_symptoms": "I get a funny metallic taste sometimes, and my wrists feel a bit weak when I grip the sander.",
+    "stress": "Work is fine and we're happy with the flat. I've never had stomach trouble before."
+  },
+  "ground_truth": "Lead poisoning from stripping old lead-based paint",
+  "ground_truth_aliases": [
+    "Lead poisoning",
+    "Lead toxicity",
+    "Plumbism from old paint dust"
+  ]
+}
