@@ -1,0 +1,76 @@
+{
+  "id": "case_102",
+  "title": "Cough and breathlessness after a chest infection",
+  "patient": {
+    "age": 46,
+    "sex": "female"
+  },
+  "record": {
+    "conditions": [
+      "Childhood asthma (resolved by 1995)",
+      "Allergic rhinitis (diagnosed 2008)",
+      "Migraine without aura (diagnosed 2011)",
+      "Hypothyroidism (diagnosed 2017)",
+      "Irritable bowel syndrome (diagnosed 2020)"
+    ],
+    "medications": [
+      "Levothyroxine 100 mcg daily (started 2017-06-12)",
+      "Sumatriptan 50 mg as needed for migraine (started 2011-04-04)",
+      "Cetirizine 10 mg as needed (started 2008-05-19)",
+      "Mebeverine 135 mg as needed (started 2020-09-28)",
+      "Doxycycline 100 mg daily (started 2026-10-06, stopped 2026-10-13)",
+      "Salbutamol inhaler 100 mcg as needed (started 2026-10-27)",
+      "Clarithromycin 500 mg twice daily (started 2026-10-27, stopped 2026-11-03)",
+      "Beclometasone inhaler 200 mcg twice daily (started 2026-11-10)"
+    ],
+    "labs": {
+      "CRP": "14 mg/L (mildly raised, 2026-10-27)",
+      "WBC": "10.4 x10^9/L (normal, 2026-10-27)",
+      "Eosinophils": "0.3 x10^9/L (normal, 2026-10-27)",
+      "Haemoglobin": "131 g/L (normal, 2026-10-27)",
+      "TSH": "1.6 mU/L (normal, 2026-10-27)",
+      "Ferritin": "48 ug/L (normal, 2026-10-27)",
+      "SARS-CoV-2 antigen": "negative (no infection detected, 2026-10-06)"
+    },
+    "encounters": [
+      "2025-02-18: GP visit, migraine review",
+      "2025-05-07: GP visit, hay fever",
+      "2025-07-22: Thyroid blood test and review",
+      "2025-11-12: Influenza vaccination",
+      "2026-03-03: GP visit, irritable bowel symptoms",
+      "2026-10-06: GP visit, cough and feeling feverish",
+      "2026-10-20: Chest X-ray",
+      "2026-10-27: GP visit, cough persists, blood tests",
+      "2026-11-10: Practice nurse, spirometry",
+      "2026-11-10: GP visit, possible asthma"
+    ],
+    "notes": [
+      "2025-07-22: Thyroid review. TSH in range on levothyroxine 100 mcg. Plan: continue, annual test.",
+      "2026-10-06: Dry cough for two weeks, feels feverish in the evenings, aching. Temperature 37.6 C. Chest: fine crackles at both bases. Antigen test negative. Impression: lower respiratory tract infection. Plan: doxycycline 7 days, chest X-ray if not settling.",
+      "2026-10-20: Chest X-ray report: no consolidation, no effusion, heart size normal. No acute abnormality.",
+      "2026-10-27: Cough not settled after doxycycline. Breathless on stairs, tired, night sweats. SpO2 95% at rest. Chest: fine crackles at both bases. Childhood asthma. Impression: persistent post-infective cough, possible atypical infection or asthma relapse. Plan: clarithromycin 7 days, salbutamol as needed, spirometry.",
+      "2026-11-10: Spirometry: FEV1 79% predicted, FVC 76% predicted, FEV1/FVC 0.81, no significant reversibility. SpO2 95% at rest, 91% after walking up and down the corridor. Salbutamol helps a little. Impression: possible late-onset asthma, post-viral component. Plan: beclometasone inhaler, review in 4 weeks, consider respiratory referral if no better."
+    ]
+  },
+  "narrative": "I've had this dry cough for about ten weeks and I just can't shake it. It started like a chest infection, but two lots of antibiotics did nothing. Now I get out of breath going up the stairs at home, which is not me at all, I used to run. Some evenings I feel shivery and achy like I'm coming down with flu, and I wake up sweaty. I had asthma as a child, so maybe it's come back, but the blue inhaler barely touches it. The X-ray was clear. We've got a bit of damp in the bathroom of our flat, and I've been stressed at work with the year-end accounts, so I don't know what to think.",
+  "hidden_answers": {
+    "new_bedding": "We treated ourselves to a new goose-down duvet and feather pillows at the end of August, they were in the sale. Before that we always had the cheap synthetic ones.",
+    "away_better": "We spent a week at my mother's at half term and by the end of the week I could breathe much better. It came back within a couple of days of getting home.",
+    "birds_pets": "No birds, no. We have a dog, we've had him for six years.",
+    "night_pattern": "It's worst at night and first thing in the morning, I cough in bed and wake up sweaty.",
+    "damp_mould": "There's a little patch of black mould on the bathroom ceiling. It's been there for years, long before any of this.",
+    "wheeze": "I don't really wheeze. It's more that I can't get a full breath in, like my chest won't open.",
+    "smoking_work": "I've never smoked. I work in an office, nothing dusty."
+  },
+  "ground_truth": "Hypersensitivity pneumonitis from new feather bedding",
+  "ground_truth_aliases": [
+    "Feather duvet lung",
+    "Hypersensitivity pneumonitis from a down duvet and feather pillows",
+    "Extrinsic allergic alveolitis from feather bedding",
+    "Bird fancier's lung from feather bedding"
+  ],
+  "deciding_answer_keys": [
+    "new_bedding",
+    "away_better"
+  ]
+}
