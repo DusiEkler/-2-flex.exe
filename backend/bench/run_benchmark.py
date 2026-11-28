@@ -41,15 +41,19 @@ logger = logging.getLogger("bench")
 # ---------------------------------------------------------------------------
 
 SIMULATOR_SYSTEM = """You play a patient in a medical consultation.
-You know only what you already told the doctor (your own words) and your facts below.
+You know only what you already told the doctor (your own words), your own medical history
+(conditions, medicines, past visits) and your facts below. You do not know test results.
 
 Answer the doctor's question in the first person, in one or two plain sentences.
-- If one of your facts answers the question, use it and set used_key to its key.
+- If your facts answer the question, use them and list every key you used in used_keys
+  (a question about two things can use two keys).
+- If the question asks about your medicines, conditions or past visits, answer from your
+  medical history and leave used_keys empty.
 - If the question asks whether you have a symptom, exposure or habit that is not in your
-  own words or your facts, you do not have it: say so plainly (e.g. "No, I haven't noticed
-  that.") and set used_key to null.
+  own words, your history or your facts, you do not have it: say so plainly (e.g. "No, I
+  haven't noticed that.") and leave used_keys empty.
 - If the question asks for something you cannot know (e.g. a test result), answer exactly
-  "I'm not sure." and set used_key to null.
+  "I'm not sure." and leave used_keys empty.
 Never volunteer facts the question does not ask about."""
 
 JUDGE_SYSTEM = """You grade a diagnostic system against a reference diagnosis.
@@ -65,7 +69,7 @@ Return the ID of the candidate that names the same underlying cause as the refer
 
 class SimulatedAnswer(BaseModel):
     answer: str
-    used_key: str | None = None
+    used_keys: list[str] = []
 
 
 class Verdict(BaseModel):
@@ -77,15 +81,26 @@ class Match(BaseModel):
     matching_id: str | None = None
 
 
+def _history(case: Case) -> str:
+    """What the patient knows about their own record: not lab values or doctors' notes."""
+    lines = [
+        *(f"- condition: {c}" for c in case.record.conditions),
+        *(f"- medicine: {m}" for m in case.record.medications),
+        *(f"- visit: {e}" for e in case.record.encounters),
+    ]
+    return "\n".join(lines) or "- (nothing recorded)"
+
+
 def simulate_patient(case: Case, question: str) -> SimulatedAnswer:
     facts = "\n".join(f"- {key}: {value}" for key, value in case.hidden_answers.items())
     user = (
         f"## What you already told the doctor\n{case.narrative}\n\n"
+        f"## Your medical history\n{_history(case)}\n\n"
         f"## Your facts\n{facts}\n\n## The doctor asks\n{question}"
     )
     answer = complete_json(SIMULATOR_SYSTEM, user, SimulatedAnswer, model=AUX_MODEL)
-    if answer.used_key not in case.hidden_answers:
-        answer.used_key = None
+    # Keep only real keys, in order, without duplicates.
+    answer.used_keys = [k for k in dict.fromkeys(answer.used_keys) if k in case.hidden_answers]
     return answer
 
 
@@ -134,6 +149,7 @@ class RunResult:
     obvious_challenged: bool | None = None
     control_kept: bool | None = None
     question_hit: bool | None = None
+    deciding_reached: bool | None = None
     questions: list[dict] = field(default_factory=list)
     quoted_evidence: float | None = None
     trail_cited: float | None = None
@@ -188,6 +204,7 @@ def run_engine(case: Case, setting: str, result: RunResult) -> None:
 
     # No question asked counts as a miss when the case has a deciding answer.
     result.question_hit = False if deciding else None
+    result.deciding_reached = False if deciding else None
     answers: list[AnswerRequest] = []
     for index in range(MAX_QUESTIONS):
         if analysis.next_question is None:
@@ -195,10 +212,13 @@ def run_engine(case: Case, setting: str, result: RunResult) -> None:
         question = analysis.next_question.text
         reply = simulate_patient(case, question)
         result.questions.append(
-            {"question": question, "answer": reply.answer, "used_key": reply.used_key}
+            {"question": question, "answer": reply.answer, "used_keys": reply.used_keys}
         )
+        hit = bool(deciding.intersection(reply.used_keys))
         if index == 0 and deciding:
-            result.question_hit = reply.used_key in deciding
+            result.question_hit = hit
+        if hit:
+            result.deciding_reached = True
         answers.append(AnswerRequest(question=question, answer=reply.answer, source="patient"))
         previous = analysis
         start = time.perf_counter()
@@ -292,6 +312,7 @@ def summarize(results: list[RunResult]) -> dict:
                     "obvious_challenged": _share([r.obvious_challenged for r in eng]),
                     "control_kept": _share([r.control_kept for r in eng]),
                     "question_hit": _share([r.question_hit for r in eng]),
+                    "deciding_reached": _share([r.deciding_reached for r in eng]),
                 },
                 "explainability": {
                     "quoted_evidence": _mean([r.quoted_evidence for r in eng]),
@@ -392,6 +413,7 @@ def main() -> None:
             "summary": summarize(results),
             "runs": [asdict(r) for r in results],
         }
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:

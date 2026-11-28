@@ -2,6 +2,11 @@
 
 Criterion: hypothesis testing. This is the "order a test" moment: instead of
 guessing, the system asks for the one piece of information that decides.
+
+Before that, the basics: if nothing is known about the patient's medicines yet (e.g. a
+first contact without a record), the engine first takes a medication history, the way a
+doctor would. A cause the hypotheses have not considered yet, such as a new drug, can
+only be found this way.
 """
 
 from pydantic import BaseModel
@@ -19,6 +24,13 @@ Rules:
   (e.g. timing of a medication, an exposure, a symptom one cause predicts and the other does not).
 - Do not repeat a question that was already asked.
 - If no question to the patient would help, return null."""
+
+
+MEDICATION_HISTORY_QUESTION = (
+    "Are you taking any medicines at the moment, including over-the-counter drugs, eye or "
+    "nose drops, creams or supplements, and have you started or stopped anything in the last "
+    "few weeks?"
+)
 
 
 class ProposedQuestion(BaseModel):
@@ -48,6 +60,11 @@ def next_question(
     if pair is None:
         return None
     first, second = pair
+
+    # Take a medication history first if no medicine is known yet and it was not asked.
+    knows_medicines = any(f.kind == "medication" for f in facts)
+    if not knows_medicines and MEDICATION_HISTORY_QUESTION not in asked:
+        return Question(text=MEDICATION_HISTORY_QUESTION, distinguishes=[first.id, second.id])
 
     already = "\n".join(f"- {q}" for q in asked) or "- (none)"
     user = (
