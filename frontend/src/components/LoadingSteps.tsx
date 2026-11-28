@@ -31,7 +31,7 @@ export function LoadingSteps({ kind }: { kind: "analyze" | "answer" }) {
   const active = current === -1 ? steps.length - 1 : current;
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-slate-200 bg-white p-8">
+    <div className="flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-slate-200 bg-white/90 p-8 backdrop-blur-sm">
       <ol className="space-y-2 text-sm">
         {steps.map((s, i) => (
           <li key={s.label} className="flex items-center gap-3">
