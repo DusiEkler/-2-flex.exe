@@ -66,9 +66,17 @@ class Evaluation(BaseModel):
     conclusion: str
 
 
-def _known(ids: list[str], valid: set[str], limit: int | None = None) -> list[str]:
-    """Keep only IDs that exist, in order and without duplicates, up to `limit`."""
-    return list(dict.fromkeys(i for i in ids if i in valid))[:limit]
+def _known(
+    ids: list[str], valid: set[str], limit: int | None = None, keep: set[str] | None = None
+) -> list[str]:
+    """Keep only IDs that exist, without duplicates, up to `limit`.
+
+    IDs in `keep` (facts added in this revision) go first, so the limit never drops them.
+    """
+    unique = list(dict.fromkeys(i for i in ids if i in valid))
+    if keep:
+        unique = [i for i in unique if i in keep] + [i for i in unique if i not in keep]
+    return unique[:limit]
 
 
 def evaluate(
@@ -105,8 +113,9 @@ def evaluate(
         updated = hypothesis.model_copy(deep=True)
         assessment = assessments.get(hypothesis.id)
         if assessment is not None:
-            updated.explains = _known(assessment.explains, fact_ids, MAX_LINKS)
-            updated.contradicts = _known(assessment.contradicts, fact_ids, MAX_LINKS)
+            new_ids = {f.id for f in new_facts}
+            updated.explains = _known(assessment.explains, fact_ids, MAX_LINKS, new_ids)
+            updated.contradicts = _known(assessment.contradicts, fact_ids, MAX_LINKS, new_ids)
             updated.status = assessment.status
             updated.reasoning = assessment.reasoning
         evaluated.append(updated)
