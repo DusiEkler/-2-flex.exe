@@ -68,7 +68,10 @@ export function EvidenceMatrix({ analysis, previous, selectedStep, fullscreen, o
     const byId = new Map(analysis.facts.map((f) => [f.id, f]));
     const links = (id: string) =>
       analysis.hypotheses.filter((h) => h.explains.includes(id) || h.contradicts.includes(id)).length;
-    const linked = analysis.facts.filter((f) => links(f.id) > 0);
+    // Linked facts, plus facts added in this revision even if not linked yet:
+    // new information is always visible.
+    const isNew = (f: Fact) => analysis.revision > 0 && f.added_in === analysis.revision;
+    const linked = analysis.facts.filter((f) => links(f.id) > 0 || isNew(f));
     let order: string[];
     if (analysis.revision === 0) {
       order = [...linked].sort((a, b) => links(b.id) - links(a.id)).map((f) => f.id);

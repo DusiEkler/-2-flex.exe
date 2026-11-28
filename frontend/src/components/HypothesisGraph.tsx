@@ -143,7 +143,10 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
   const shownFacts = useMemo(() => {
     const linked = new Set(analysis.hypotheses.flatMap((h) => [...h.explains, ...h.contradicts]));
     const order = analysis.revision === 0 ? [] : [...factOrder.current];
-    for (const f of analysis.facts) if (linked.has(f.id) && !order.includes(f.id)) order.push(f.id);
+    // New information is always shown, even before it is linked to a hypothesis.
+    const isNew = (f: Fact) => analysis.revision > 0 && f.added_in === analysis.revision;
+    for (const f of analysis.facts)
+      if ((linked.has(f.id) || isNew(f)) && !order.includes(f.id)) order.push(f.id);
     factOrder.current = order;
     return order;
   }, [analysis]);
