@@ -1,0 +1,66 @@
+{
+  "id": "case_010",
+  "title": "Dizziness and confusion",
+  "patient": { "age": 79, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Hypertension (diagnosed 2015)",
+      "Osteoarthritis of both knees (diagnosed 2018)",
+      "Osteoporosis (diagnosed 2021)",
+      "Bereavement, husband died August 2026",
+      "Memory concerns, referred to memory service (2026)"
+    ],
+    "medications": [
+      "Amlodipine 5 mg daily (started 2015-04-20)",
+      "Paracetamol 1 g twice daily (started 2018-09-11)",
+      "Alendronate 70 mg weekly (started 2021-06-14)",
+      "Calcium and vitamin D one tablet twice daily (started 2021-06-14)",
+      "Indapamide 2.5 mg daily (started 2022-03-01, stopped 2026-11-12)",
+      "Nitrofurantoin 100 mg modified release twice daily for 3 days (started 2026-11-12, stopped 2026-11-15)"
+    ],
+    "labs": {
+      "Sodium": "127 mmol/L (low, 2026-11-19)",
+      "Serum osmolality": "262 mOsm/kg (low, 2026-11-19)",
+      "Urine sodium": "52 mmol/L (raised, 2026-11-19)",
+      "Potassium": "3.9 mmol/L (normal, 2026-11-19)",
+      "Creatinine": "71 umol/L (normal, 2026-11-19)",
+      "Glucose": "5.6 mmol/L (normal, 2026-11-19)",
+      "Cortisol (9 am)": "410 nmol/L (normal, 2026-11-19)",
+      "TSH": "2.3 mU/L (normal, 2026-11-12)",
+      "Vitamin B12": "380 ng/L (normal, 2026-11-12)",
+      "Urine dipstick": "leucocytes 2+, nitrites positive (abnormal, 2026-11-12)"
+    },
+    "encounters": [
+      "2025-03-11: GP visit, blood pressure review",
+      "2025-07-22: GP visit, knee pain, physiotherapy",
+      "2025-10-07: Influenza vaccination",
+      "2026-02-17: GP visit, blood pressure review",
+      "2026-06-10: GP visit, annual blood tests, sodium 141",
+      "2026-08-25: GP visit, bereavement",
+      "2026-10-06: GP visit, low mood and memory concerns, referral",
+      "2026-11-12: GP visit, confusion and falls, blood and urine tests",
+      "2026-11-19: GP follow-up, repeat blood tests"
+    ],
+    "notes": [
+      "2026-06-10: Annual review. BP 136/78 on amlodipine and indapamide. Sodium 141, potassium 4.1, creatinine 68. No changes.",
+      "2026-10-06: Low mood, poor sleep and weight loss since her husband died in August. Daughter worried about her memory. MMSE 26/30. Plan: referral to the older adults mental health and memory service.",
+      "2026-11-12: Daughter reports a week of confusion, nausea, unsteadiness and two falls at home. Temperature 37.2 C, BP 132/74, no focal neurology. Urine dipstick leucocytes 2+, nitrites positive. Sodium 124 (was 141 in June). Impression: urinary tract infection with delirium on a background of cognitive decline; low sodium most likely from indapamide and poor intake. Plan: nitrofurantoin for 3 days, stop indapamide, encourage plenty of fluids, repeat bloods in 1 week.",
+      "2026-11-19: Still muddled and nauseous after finishing the antibiotics. Sodium only 127 a week after stopping indapamide. Serum osmolality low, urine sodium raised, cortisol and TSH normal. Impression: slow recovery from thiazide-related hyponatraemia, possible progression of dementia. Plan: continue good fluid intake, repeat sodium in 1 week, memory service follow-up."
+    ]
+  },
+  "narrative": "I don't know what's wrong with me. I feel sick and wobbly all the time and I keep losing track of what I'm doing. I've fallen twice in the kitchen. Since my husband died in August I haven't been myself, and my daughter thinks I'm going the same way as my sister, who had dementia. They said it was a water infection, but the antibiotics didn't help. They stopped my water tablet too. I'm drinking lots of water like the doctor said, but I only feel worse. The lady at the memory and mood clinic is lovely, at least.",
+  "hidden_answers": {
+    "other_prescriptions": "The doctor at the memory and mood clinic started me on a small tablet for my mood about three weeks before all this began. Citalopram, it says on the box. I didn't think to mention it.",
+    "fluid_intake": "I'm drinking two or three litres a day now, like I was told.",
+    "urinary_symptoms": "No burning and I'm not going more often. I didn't notice anything wrong with my waterworks.",
+    "memory_timeline": "My memory has been a bit off since the summer, but this muddle came on suddenly over about a week.",
+    "alcohol": "Just a small sherry at Christmas."
+  },
+  "ground_truth": "Hyponatraemia from citalopram-induced SIADH, potentiated by a thiazide diuretic",
+  "ground_truth_aliases": [
+    "Citalopram-induced SIADH with hyponatraemia",
+    "SSRI-induced hyponatraemia (citalopram)",
+    "Hyponatraemia from citalopram combined with indapamide"
+  ],
+  "deciding_answer_keys": ["other_prescriptions"]
+}
