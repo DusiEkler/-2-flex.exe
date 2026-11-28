@@ -4,6 +4,8 @@ Criterion: overcoming bias. The first intuitive guess is named explicitly so the
 next step can challenge it instead of silently adopting it.
 """
 
+import re
+
 from pydantic import BaseModel, Field
 
 from app.engine.ids import next_ids
@@ -22,13 +24,23 @@ Given the facts of a case, propose the hypotheses worth testing. Do not judge th
    timing of events relative to when symptoms began.
 
 Each hypothesis is one specific cause (e.g. "ACE inhibitor induced cough"),
-not a category (e.g. "medication problem")."""
+not a category (e.g. "medication problem").
+
+Never merge two independent causes into one hypothesis (e.g. "combined X and Y toxicity",
+"additive X and Y toxicity"):
+propose X and Y as separate hypotheses so they can be tested against each other. A single
+mechanism that needs two drugs, such as a drug interaction, is one cause and is allowed."""
 
 UPDATE_SYSTEM = """You are an experienced diagnostician known for catching what others miss.
 New facts were added to a case that already has hypotheses. Propose new hypotheses only
 if the new facts point to a cause that none of the existing hypotheses covers.
 Usually the right answer is an empty list. Never repeat an existing hypothesis.
-Each hypothesis is one specific cause, not a category. Set is_obvious=false."""
+Each hypothesis is one specific cause, not a category. Set is_obvious=false.
+
+Never merge two independent causes into one hypothesis (e.g. "combined X and Y toxicity",
+"additive X and Y toxicity"):
+propose X and Y as separate hypotheses so they can be tested against each other. A single
+mechanism that needs two drugs, such as a drug interaction, is one cause and is allowed."""
 
 
 class ProposedHypothesis(BaseModel):
@@ -42,6 +54,17 @@ class ProposedHypotheses(BaseModel):
     hypotheses: list[ProposedHypothesis] = Field(max_length=5)
 
 
+# Names that hedge between two independent causes instead of committing to one.
+# "X combined with Y" usually names one interaction and is kept; "combined X and Y" is a hedge.
+_MERGED = re.compile(
+    r"\b(additive|mixed|dual|concurrent|overlapping)\b|\bcombined\b(?!\s+with)", re.IGNORECASE
+)
+
+
+def _is_merged(name: str) -> bool:
+    return bool(_MERGED.search(name))
+
+
 def _new_hypotheses(
     proposed: list[ProposedHypothesis], existing: list[Hypothesis]
 ) -> list[Hypothesis]:
@@ -50,7 +73,7 @@ def _new_hypotheses(
     unique = []
     for item in proposed:
         key = item.name.strip().lower()
-        if key and key not in known:
+        if key and key not in known and not _is_merged(key):
             known.add(key)
             unique.append(item)
 
