@@ -34,11 +34,14 @@ def _extract_json(text: str) -> str:
     return match.group(0)
 
 
-def complete_json(system: str, user: str, schema: type[T], retries: int = 1) -> T:
+def complete_json(
+    system: str, user: str, schema: type[T], retries: int = 1, model: str | None = None
+) -> T:
     """Call the model with temperature 0 and validate its JSON reply against `schema`.
 
     On invalid output the model gets the validation error and one more attempt.
     The schema must describe a JSON object; wrap lists in a model field.
+    `model` overrides the configured model (the benchmark uses it for the judge and simulator).
     """
     schema_hint = json.dumps(schema.model_json_schema(), indent=2)
     messages = [
@@ -54,7 +57,7 @@ def complete_json(system: str, user: str, schema: type[T], retries: int = 1) -> 
 
     for attempt in range(retries + 1):
         reply = _client.chat.completions.create(
-            model=settings.llm_model,
+            model=model or settings.llm_model,
             messages=messages,
             temperature=0,
         )
