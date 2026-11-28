@@ -5,7 +5,10 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { AskPatient } from "./components/AskPatient";
 import { BaselineCompare } from "./components/BaselineCompare";
+import { EvidenceMatrix } from "./components/EvidenceMatrix";
 import { EvidenceTrail } from "./components/EvidenceTrail";
+import { useFullscreen } from "./components/Fullscreen";
+import { HypothesisGraph } from "./components/HypothesisGraph";
 import { HypothesisList } from "./components/HypothesisList";
 import { LoadingSteps } from "./components/LoadingSteps";
 import { PatientCard } from "./components/PatientCard";
@@ -18,6 +21,9 @@ export default function App() {
   const [caseId, setCaseId] = useState<string>("");
   const [caseData, setCaseData] = useState<CasePublic | null>(null);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [previous, setPrevious] = useState<Analysis | null>(null); // Drives the graph animation.
+  const [view, setView] = useState<"matrix" | "graph" | "cards">("matrix");
+  const [fullscreen, setFullscreen] = useFullscreen();
   const [baseline, setBaseline] = useState<BaselineResult | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [baselineLoading, setBaselineLoading] = useState(false);
@@ -37,9 +43,13 @@ export default function App() {
   useEffect(() => {
     if (!caseId) return;
     setAnalysis(null);
+    setPrevious(null);
     setBaseline(null);
     setSelectedStep(null);
-    api.getCase(caseId).then(setCaseData).catch((e: Error) => setError(e.message));
+    api
+      .getCase(caseId)
+      .then(setCaseData)
+      .catch((e: Error) => setError(e.message));
   }, [caseId]);
 
   const run = async (kind: Exclude<Busy, null>, call: () => Promise<Analysis>) => {
@@ -47,6 +57,7 @@ export default function App() {
     setError(null);
     try {
       const next = await call();
+      setPrevious(kind === "answer" ? analysis : null);
       setAnalysis(next);
       setSelectedStep(null);
     } catch (e) {
@@ -99,7 +110,9 @@ export default function App() {
           {analysis ? "Restart analysis" : "Analyze"}
         </button>
         {analysis && <span className="text-xs text-slate-500">Revision {analysis.revision}</span>}
-        <span className="ml-auto text-xs text-slate-400">Research prototype on synthetic data. Not medical advice.</span>
+        <span className="ml-auto text-xs text-slate-400">
+          Research prototype on synthetic data. Not medical advice.
+        </span>
       </header>
 
       {error && (
@@ -108,13 +121,64 @@ export default function App() {
         </div>
       )}
 
-      <main className="grid min-h-0 flex-1 grid-cols-[minmax(280px,1fr)_2fr_minmax(300px,1fr)] gap-4 p-4">
-        <section className="min-h-0">{caseData && <PatientCard caseData={caseData} analysis={analysis} />}</section>
+      <main className="grid min-h-0 flex-1 grid-cols-[minmax(260px,1fr)_minmax(0,2fr)_minmax(280px,1fr)] gap-4 p-4">
         <section className="min-h-0">
-          {busy ? (
+          {caseData && <PatientCard caseData={caseData} analysis={analysis} />}
+        </section>
+        <section className="min-h-0 min-w-0">
+          {analysis ? (
+            <div className="relative flex h-full flex-col gap-2">
+              {/* Keep the graph mounted while the engine runs, so it can animate to the next revision. */}
+              {busy && (
+                <div className="absolute inset-0 z-20">
+                  <LoadingSteps kind={busy} />
+                </div>
+              )}
+              <div className="flex items-center justify-end gap-2">
+                {view !== "cards" && (
+                  <button
+                    onClick={() => setFullscreen(true)}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
+                  >
+                    ⤢ Full screen
+                  </button>
+                )}
+                <div className="flex gap-1 rounded-lg bg-slate-200 p-0.5 text-xs">
+                  {(["matrix", "graph", "cards"] as const).map((v) => (
+                    <button
+                      key={v}
+                      onClick={() => setView(v)}
+                      className={`rounded-md px-3 py-1 capitalize ${view === v ? "bg-white shadow-sm" : "text-slate-600"}`}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="min-h-0 flex-1">
+                {view === "matrix" && (
+                  <EvidenceMatrix
+                    analysis={analysis}
+                    previous={previous}
+                    selectedStep={selectedStep}
+                    fullscreen={fullscreen}
+                    onExitFullscreen={() => setFullscreen(false)}
+                  />
+                )}
+                {view === "graph" && (
+                  <HypothesisGraph
+                    analysis={analysis}
+                    previous={previous}
+                    selectedStep={selectedStep}
+                    fullscreen={fullscreen}
+                    onExitFullscreen={() => setFullscreen(false)}
+                  />
+                )}
+                {view === "cards" && <HypothesisList analysis={analysis} />}
+              </div>
+            </div>
+          ) : busy ? (
             <LoadingSteps kind={busy} />
-          ) : analysis ? (
-            <HypothesisList analysis={analysis} />
           ) : (
             <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-slate-300 text-sm text-slate-500">
               Select a case and press Analyze.
@@ -131,7 +195,12 @@ export default function App() {
       {analysis && (
         <footer className="grid h-48 shrink-0 grid-cols-2 gap-4 px-4 pb-4">
           <AskPatient question={analysis.next_question} busy={busy !== null} onSubmit={answer} />
-          <BaselineCompare analysis={analysis} baseline={baseline} loading={baselineLoading} onRun={runBaseline} />
+          <BaselineCompare
+            analysis={analysis}
+            baseline={baseline}
+            loading={baselineLoading}
+            onRun={runBaseline}
+          />
         </footer>
       )}
     </div>

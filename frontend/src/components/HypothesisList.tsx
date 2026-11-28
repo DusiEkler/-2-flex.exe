@@ -1,4 +1,4 @@
-// Centre column, first version: hypotheses as cards. The graph replaces it in the next step.
+// Centre column, "Cards" view: each hypothesis with its reasoning and linked facts.
 
 import type { Analysis, HypothesisStatus } from "../types";
 import { RefText } from "./RefText";
