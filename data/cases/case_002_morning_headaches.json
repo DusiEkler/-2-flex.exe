@@ -1,0 +1,63 @@
+{
+  "id": "case_002",
+  "title": "Morning headaches",
+  "patient": { "age": 44, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Migraine without aura (diagnosed 2008)",
+      "Mild intermittent asthma (diagnosed 2001)",
+      "Gastro-oesophageal reflux disease (diagnosed 2022)",
+      "Mechanical lower back pain (2024)"
+    ],
+    "medications": [
+      "Salbutamol inhaler 100 mcg as needed (started 2001-05-10)",
+      "Sumatriptan 50 mg as needed for migraine (started 2015-09-21)",
+      "Omeprazole 20 mg daily (started 2022-04-06)",
+      "Desogestrel 75 mcg daily (started 2023-01-17)",
+      "Ibuprofen 400 mg as needed (started 2024-03-12)",
+      "Amitriptyline 10 mg at night (started 2026-11-12)"
+    ],
+    "labs": {
+      "Haemoglobin": "138 g/L (normal, 2026-10-28)",
+      "WBC": "6.4 x10^9/L (normal, 2026-10-28)",
+      "Ferritin": "45 ug/L (normal, 2026-10-28)",
+      "TSH": "2.1 mU/L (normal, 2026-10-28)",
+      "CRP": "<3 mg/L (normal, 2026-10-28)",
+      "ESR": "8 mm/h (normal, 2026-10-28)",
+      "Vitamin B12": "410 ng/L (normal, 2026-10-28)"
+    },
+    "encounters": [
+      "2025-03-10: Asthma review, well controlled, inhaler technique checked",
+      "2025-05-14: GP visit, migraine review",
+      "2025-09-02: GP visit, lower back pain, physiotherapy referral",
+      "2025-11-20: Influenza vaccination",
+      "2026-02-18: GP visit, reflux review, omeprazole continued",
+      "2026-06-03: Contraception review, desogestrel continued",
+      "2026-10-28: GP visit, headaches, blood tests taken",
+      "2026-11-03: Optician, eye test, new reading glasses",
+      "2026-11-12: GP visit, headaches persist, amitriptyline started",
+      "2026-11-24: Telephone review, headaches"
+    ],
+    "notes": [
+      "2025-05-14: Migraine review. Two to three attacks a month, one-sided throbbing with light sensitivity, settle with sumatriptan. No red flags. Plan: continue sumatriptan as needed.",
+      "2026-10-28: Headaches for about two weeks, most days, present on waking, dull and on both sides, with nausea. Different from her usual migraine, no aura. Started a new teaching job in September and finds it stressful. BP 122/78, SpO2 98% on air, neurological examination and fundoscopy normal. Impression: tension-type headache on a background of migraine, related to work stress. Plan: sleep hygiene, headache diary, limit painkillers, blood tests.",
+      "2026-11-12: Headache diary shows a headache on most days, often with nausea and tiredness, poor concentration at times. Taking ibuprofen frequently. Blood tests normal. New reading glasses from the optician have not helped. Impression: chronic migraine with possible medication overuse, ongoing work stress. Plan: amitriptyline 10 mg at night, reduce ibuprofen, review in 6 weeks.",
+      "2026-11-24: Telephone review. No improvement on amitriptyline, feels groggy in the mornings. Advised that amitriptyline takes several weeks to work. Continue and review as planned."
+    ]
+  },
+  "narrative": "I've woken up with a headache nearly every day for about six weeks now. It's a dull, heavy ache all over, not like my usual migraines, and I often feel sick with it. By lunchtime it's usually a bit better. I started at a new school in September and it's been a lot, so I suppose it's stress, or maybe my eyes, but the new glasses didn't change anything. The new tablets just make me groggy. We moved into a lovely old rented house in August and my daughter has started football, so life is busy. I'm worried I'm taking too many painkillers.",
+  "hidden_answers": {
+    "household_symptoms": "Actually yes, my husband has been getting headaches in the mornings too, and my daughter says she feels sick before school. Even the dog has been sleeping much more than usual.",
+    "away_from_home": "At school it wears off by midday. We spent a weekend at my sister's in early November and I was completely fine there, then it came back on Monday morning.",
+    "home_heating": "The house has an old gas boiler in the kitchen. We put the heating on in the middle of October when it got cold. The landlord never mentioned a service, and I don't think there's a carbon monoxide alarm.",
+    "painkiller_use": "Ibuprofen two or three days a week at most, often I just put up with it.",
+    "work_stress": "The new school is busy, but honestly I like it. The headache is already there when I wake up, before I even think about work.",
+    "usual_migraine": "My migraines are on one side, throbbing, and light hurts. This is a dull ache all over and light doesn't bother me."
+  },
+  "ground_truth": "Carbon monoxide poisoning from a faulty gas boiler",
+  "ground_truth_aliases": [
+    "Carbon monoxide poisoning",
+    "Chronic carbon monoxide exposure",
+    "CO poisoning from the home heating boiler"
+  ]
+}
