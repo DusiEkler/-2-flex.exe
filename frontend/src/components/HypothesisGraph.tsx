@@ -1,6 +1,7 @@
 // Centre column: facts (left) linked to hypotheses (right).
 // Green edge = the fact is explained by the hypothesis, red dashed = it contradicts it.
-// Click nodes to pin the focus on them (several at once), hover to preview, Reset to clear.
+// Click nodes to pin the focus on them (several at once), Reset to clear. Hover does not
+// change the focus, so moving the mouse across the graph does not make it flicker.
 // A selected trail step highlights its facts and hypotheses. Full-screen mode for exploring.
 // Between revisions node positions are kept, new facts pop in and new links animate.
 
@@ -18,6 +19,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Analysis, Fact, FactKind, Hypothesis } from "../types";
+import { FullscreenButton, FullscreenFrame, useFullscreen } from "./Fullscreen";
 
 const FACT_X = 0;
 const HYP_X = 470;
@@ -51,7 +53,7 @@ function FactNode({ data }: NodeProps<Node<FactNodeData>>) {
   return (
     <div
       title={fact.quote ? `${fact.text}\n“${fact.quote}”` : fact.text}
-      className={`w-[300px] cursor-pointer rounded-full border bg-white px-3 py-1.5 text-xs shadow-sm transition-opacity duration-300 ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
+      className={`w-[300px] cursor-pointer rounded-full border bg-white px-3 py-1.5 text-xs shadow-sm transition-opacity duration-300 hover:shadow-md ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
         isNew ? "pop-in border-emerald-400 ring-2 ring-emerald-200" : "border-slate-200"
       } ${dim ? "opacity-20" : "opacity-100"}`}
     >
@@ -77,7 +79,7 @@ function HypothesisNode({ data }: NodeProps<Node<HypNodeData>>) {
   return (
     <div
       title={h.reasoning}
-      className={`w-[280px] cursor-pointer rounded-xl border p-3 shadow-sm transition-all duration-500 ${style} ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
+      className={`w-[280px] cursor-pointer rounded-xl border p-3 shadow-sm transition-all duration-500 hover:shadow-md ${style} ${pinned ? "outline outline-2 outline-sky-500" : ""} ${
         changed ? "flash" : ""
       } ${dim ? "opacity-20" : "opacity-100"}`}
     >
@@ -134,7 +136,6 @@ interface GraphProps extends Props {
 
 function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscreen }: GraphProps) {
   const { fitView } = useReactFlow();
-  const [hovered, setHovered] = useState<string | null>(null);
   // Facts shown on the graph, in a stable order: a fresh analysis (revision 0) starts a new
   // order, later revisions only append, so existing nodes keep their positions.
   const factOrder = useRef<string[]>([]);
@@ -156,8 +157,7 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
       ]) ?? [],
     );
 
-    // What is in focus: pinned nodes and their neighbours; otherwise the hovered node
-    // and its neighbours; otherwise the selected trail step.
+    // What is in focus: pinned nodes and their neighbours, otherwise the selected trail step.
     const withNeighbours = (ids: Iterable<string>) => {
       const result = new Set<string>();
       for (const id of ids) {
@@ -173,8 +173,6 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
     let focus: Set<string> | null = null;
     if (pinned.size > 0) {
       focus = withNeighbours(pinned);
-    } else if (hovered) {
-      focus = withNeighbours([hovered]);
     } else if (selectedStep !== null) {
       const step = analysis.trail.find((s) => s.order === selectedStep);
       if (step) focus = new Set([...step.fact_ids, ...step.hypothesis_ids]);
@@ -248,7 +246,7 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
     });
 
     return { nodes, edges };
-  }, [analysis, previous, hovered, selectedStep, shownFacts, pinned]);
+  }, [analysis, previous, selectedStep, shownFacts, pinned]);
 
   // Re-fit when the set of nodes changes (new revision or new case).
   const nodeCount = nodes.length;
@@ -262,8 +260,6 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
-      onNodeMouseEnter={(_, node) => node.type !== "others" && setHovered(node.id)}
-      onNodeMouseLeave={() => setHovered(null)}
       onNodeClick={(_, node) => node.type !== "others" && onTogglePin(node.id)}
       className="light" // Force the light theme; otherwise it follows the OS dark mode.
       nodesDraggable={false}
@@ -279,7 +275,7 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
 
 export function HypothesisGraph(props: Props) {
   const [pinned, setPinned] = useState<Set<string>>(new Set());
-  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreen, setFullscreen] = useFullscreen();
 
   const togglePin = (id: string) =>
     setPinned((current) => {
@@ -295,54 +291,31 @@ export function HypothesisGraph(props: Props) {
     if (revision === 0) setPinned(new Set());
   }, [caseId, revision]);
 
-  useEffect(() => {
-    if (!fullscreen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFullscreen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [fullscreen]);
-
   return (
-    <>
-      {fullscreen && (
-        <div className="fixed inset-0 z-40 bg-slate-900/40" onClick={() => setFullscreen(false)} />
-      )}
-      <div
-        className={
-          fullscreen
-            ? "fixed inset-4 z-50 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl"
-            : "relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white"
-        }
-      >
-        <div className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-lg bg-white/90 px-2 py-1 text-[10px] text-slate-500 shadow-sm">
-          <span className="flex items-center gap-1">
-            <span className="h-0.5 w-4 bg-emerald-500" /> explains
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="h-0.5 w-4 border-t-2 border-dashed border-red-500" /> contradicts
-          </span>
-          <span>{pinned.size > 0 ? `${pinned.size} pinned` : "click nodes to pin the focus"}</span>
-        </div>
-        <div className="absolute right-3 top-3 z-10 flex gap-2">
-          {pinned.size > 0 && (
-            <button
-              onClick={() => setPinned(new Set())}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
-            >
-              Reset focus
-            </button>
-          )}
+    <FullscreenFrame fullscreen={fullscreen} onClose={() => setFullscreen(false)}>
+      <div className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-lg bg-white/90 px-2 py-1 text-[10px] text-slate-500 shadow-sm">
+        <span className="flex items-center gap-1">
+          <span className="h-0.5 w-4 bg-emerald-500" /> explains
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="h-0.5 w-4 border-t-2 border-dashed border-red-500" /> contradicts
+        </span>
+        <span>{pinned.size > 0 ? `${pinned.size} pinned` : "click nodes to pin the focus"}</span>
+      </div>
+      <div className="absolute right-3 top-3 z-10 flex gap-2">
+        {pinned.size > 0 && (
           <button
-            onClick={() => setFullscreen(!fullscreen)}
+            onClick={() => setPinned(new Set())}
             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
           >
-            {fullscreen ? "Close (Esc)" : "⤢ Full screen"}
+            Reset focus
           </button>
-        </div>
-        <ReactFlowProvider>
-          <Graph {...props} pinned={pinned} onTogglePin={togglePin} fullscreen={fullscreen} />
-        </ReactFlowProvider>
+        )}
+        <FullscreenButton fullscreen={fullscreen} onToggle={() => setFullscreen(!fullscreen)} />
       </div>
-    </>
+      <ReactFlowProvider>
+        <Graph {...props} pinned={pinned} onTogglePin={togglePin} fullscreen={fullscreen} />
+      </ReactFlowProvider>
+    </FullscreenFrame>
   );
 }

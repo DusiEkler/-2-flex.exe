@@ -119,11 +119,11 @@ export default function App() {
         </div>
       )}
 
-      <main className="grid min-h-0 flex-1 grid-cols-[minmax(280px,1fr)_2fr_minmax(300px,1fr)] gap-4 p-4">
+      <main className="grid min-h-0 flex-1 grid-cols-[minmax(260px,1fr)_minmax(0,2fr)_minmax(280px,1fr)] gap-4 p-4">
         <section className="min-h-0">
           {caseData && <PatientCard caseData={caseData} analysis={analysis} />}
         </section>
-        <section className="min-h-0">
+        <section className="min-h-0 min-w-0">
           {analysis ? (
             <div className="relative flex h-full flex-col gap-2">
               {/* Keep the graph mounted while the engine runs, so it can animate to the next revision. */}
