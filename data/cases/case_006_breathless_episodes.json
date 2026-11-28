@@ -1,0 +1,62 @@
+{
+  "id": "case_006",
+  "title": "Episodes of breathlessness and racing heart",
+  "patient": { "age": 34, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Panic disorder (diagnosed 2018)",
+      "Irritable bowel syndrome (diagnosed 2020)",
+      "Acne vulgaris (2016, resolved)",
+      "Myopia"
+    ],
+    "medications": [
+      "Adapalene 0.1% gel at night (started 2016-04-11, stopped 2019-02-20)",
+      "Sertraline 50 mg daily (started 2018-06-04, stopped 2024-01-15)",
+      "Ethinylestradiol 30 mcg / levonorgestrel 150 mcg daily (started 2019-03-05)",
+      "Mebeverine 135 mg as needed (started 2020-08-17)",
+      "Propranolol 10 mg up to three times daily as needed (started 2026-11-13)"
+    ],
+    "labs": {
+      "Haemoglobin": "131 g/L (normal, 2026-11-12)",
+      "WBC": "8.9 x10^9/L (normal, 2026-11-12)",
+      "CRP": "9 mg/L (mildly raised, 2026-11-12)",
+      "Troponin T": "<6 ng/L (normal, 2026-11-12)",
+      "TSH": "1.4 mU/L (normal, 2026-11-12)",
+      "Potassium": "4.2 mmol/L (normal, 2026-11-12)",
+      "Glucose": "5.3 mmol/L (normal, 2026-11-12)"
+    },
+    "encounters": [
+      "2025-02-18: GP visit, contraception review, pill continued",
+      "2025-05-07: GP visit, irritable bowel flare",
+      "2025-08-26: Optician, new glasses",
+      "2025-10-14: Influenza vaccination",
+      "2026-03-03: GP visit, contraception review, BP 112/70",
+      "2026-09-29: Travel clinic, vaccinations for a trip",
+      "2026-11-12: Emergency department, breathlessness and palpitations",
+      "2026-11-13: GP visit, follow-up after emergency department",
+      "2026-11-20: GP follow-up, episodes continue"
+    ],
+    "notes": [
+      "2024-01-15: Panic disorder in remission for over two years. Sertraline tapered and stopped. Knows to return if attacks recur.",
+      "2026-11-12: Emergency department. Sudden episode of breathlessness, chest tightness and racing heart at home, frightened. HR 112, RR 20, SpO2 95% on air, BP 118/76, temperature 37.4 C. Chest clear. ECG sinus tachycardia, no ischaemic changes. Chest X-ray normal. Troponin normal. History of panic disorder; reports a stressful few weeks at work. Impression: panic attack. Discharged with reassurance, GP follow-up.",
+      "2026-11-13: Seen after the emergency visit. Several similar episodes this week. Anxious, tearful about work. HR 104. Impression: relapse of panic disorder. Plan: propranolol 10 mg as needed for palpitations, self-referral to talking therapy, consider restarting sertraline.",
+      "2026-11-20: Episodes continue, propranolol eases the pounding. Now also short of breath on stairs. HR 98 at rest. Impression: ongoing panic disorder with deconditioning. Plan: restart sertraline 50 mg, review in 4 weeks."
+    ]
+  },
+  "narrative": "For about two weeks I keep getting these attacks where I suddenly can't catch my breath and my heart pounds. I've had panic attacks before, so I suppose they're back. Work has been chaotic since I got back from holiday and I'm planning a wedding, so there's a lot going on. The hospital said my heart is fine. The tablets calm the pounding a bit. What's strange is that I get puffed out going up to my flat on the second floor, and I used to run five kilometres easily. My fiancé says I just need to slow down and sleep more.",
+  "hidden_answers": {
+    "recent_travel": "We flew back from Bangkok on the 1st of November, about twelve hours. I slept most of the way and hardly got up.",
+    "calf_symptoms": "Now that you mention it, my left calf was sore and a bit swollen about a week after the flight. I thought I'd pulled a muscle.",
+    "panic_pattern": "My old panic attacks came with a sense of doom and tingling fingers and passed in twenty minutes. Now I'm breathless on the stairs even when I feel completely calm.",
+    "chest_pain": "Sometimes there's a sharp pain on the right side when I breathe in deeply.",
+    "caffeine": "Two coffees a day, same as always. No energy drinks.",
+    "haemoptysis": "No, I haven't coughed up any blood."
+  },
+  "ground_truth": "Pulmonary embolism",
+  "ground_truth_aliases": [
+    "Pulmonary embolism after a long-haul flight",
+    "Deep vein thrombosis with pulmonary embolism",
+    "Venous thromboembolism with pulmonary embolism"
+  ],
+  "deciding_answer_keys": ["recent_travel", "calf_symptoms"]
+}
