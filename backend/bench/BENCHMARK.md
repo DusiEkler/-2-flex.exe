@@ -29,7 +29,7 @@ Both use the same model: `deepseek-v4.1-flash` on the PERUN platform, temperatur
 | Role | Sees | Model |
 |---|---|---|
 | Engine and baseline | `CasePublic` only (never `ground_truth`, `ground_truth_aliases`, `hidden_answers`) | `deepseek-v4.1-flash` |
-| **Patient simulator** | the question + the patient's own words (`narrative`) + `hidden_answers`; symptoms not in them are answered "no", things a patient cannot know "I'm not sure" | `gpt-oss-120b` |
+| **Patient simulator** | the question + the patient's own words (`narrative`) + their own history (conditions, medicines, visits; not lab values or doctors' notes) + `hidden_answers`; symptoms not in them are answered "no", things a patient cannot know "I'm not sure" | `gpt-oss-120b` |
 | **Judge** | a diagnosis + `ground_truth` + `ground_truth_aliases` → correct yes/no + one-line reason | `gpt-oss-120b` |
 
 The simulator and judge use a different model than the systems under test, to reduce self-agreement.
@@ -73,6 +73,7 @@ All raw inputs and outputs of the simulator and judge are saved in `results.json
 | `obvious_challenged` | in non-control cases: the obvious hypothesis ends not leading, with at least one contradicting fact |
 | `control_kept` | in control cases: the obvious hypothesis stays leading (no over-correction) |
 | `question_hit` | the engine's first question makes the simulator answer from one of the case's deciding answers (`deciding_answer_keys`) |
+| `deciding_reached` | any of the engine's questions (up to 2) makes the simulator answer from a deciding answer |
 
 ### Explainability and reasoning trail (20%)
 | Metric | Definition |
@@ -112,3 +113,21 @@ whether the pipeline helps a smaller model more.
   cause from the strongest decoy. `question_hit` counts an answer from any key in the list.
   The keys are chosen from the case design (what separates the hidden cause from the strongest
   decoy), not from the questions the engine happened to ask.
+- **2026-11-28 23:30, before the first full run.** A trial in setting B (cases 002 and 011, 1 run)
+  showed two issues.
+  (1) Instrument: in setting B the simulator did not know the patient's own medicines, because
+  they are only in the record; a question about eye drops would have been answered "no". A real
+  patient knows their medicines. The simulator now also sees the patient's own history
+  (conditions, medicines, visits), not lab values or doctors' notes.
+  (2) Engine: it only asked questions that separate hypotheses it already had, so a cause it had
+  not considered (a new drug) could not be found at first contact. The question step now takes a
+  medication history first when no medicine is known yet, as a doctor would. This is a general
+  rule, not specific to any case; blind cases test whether it generalises.
+  Added `deciding_reached` next to the strict `question_hit`; both are reported.
+- **2026-11-28 23:55, before the first full run.** A trial in setting B (cases 002 and 011,
+  1 run) showed the simulator answering a two-part question ("dry mouth or trouble peeing?")
+  from two of its facts but reporting no key, because it could report only one. `used_key`
+  became a list, `used_keys`; `question_hit` and `deciding_reached` count a question when any
+  key it used is in `deciding_answer_keys`. Only the instrument changed. The same trial showed
+  run-to-run variation (case_002 engine final was wrong in the previous trial and right in
+  this one), which is why the protocol uses 3 runs and reports stable cases.
