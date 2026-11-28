@@ -7,6 +7,9 @@ from fastapi import APIRouter, HTTPException
 
 from app import state
 from app.config import settings
+from app.engine.baseline import run_baseline
+from app.engine.pipeline import run_pipeline
+from app.llm.client import LLMError
 from app.mock import mock_analysis, mock_baseline
 from app.models import (
     Analysis,
@@ -69,35 +72,54 @@ def get_case(case_id: str) -> CasePublic:
     return _get_case(case_id).to_public()
 
 
+def _model_failed(err: LLMError) -> HTTPException:
+    return HTTPException(status_code=502, detail=f"The language model failed: {err}")
+
+
 @router.post("/cases/{case_id}/analyze", response_model=Analysis)
 def analyze(case_id: str) -> Analysis:
     """Run the reasoning engine from scratch (revision 0) and drop previous answers."""
-    _get_case(case_id)
+    case = _get_case(case_id).to_public()
     session = state.reset_session(case_id)
-    if not settings.use_mock:
-        raise HTTPException(status_code=501, detail="Engine not implemented yet")
-    session.analysis = mock_analysis(case_id, revision=0)
+    if settings.use_mock:
+        session.analysis = mock_analysis(case_id, revision=0)
+        return session.analysis
+    try:
+        session.analysis = run_pipeline(case, answers=[], previous=None)
+    except LLMError as err:
+        raise _model_failed(err) from err
     return session.analysis
 
 
 @router.post("/cases/{case_id}/answer", response_model=Analysis)
 def answer(case_id: str, body: AnswerRequest) -> Analysis:
     """Add an answer or a free piece of information and re-run the analysis (revision + 1)."""
-    _get_case(case_id)
+    case = _get_case(case_id).to_public()
     session = state.get_session(case_id)
     if session.analysis is None:
         raise HTTPException(status_code=409, detail="Run /analyze before adding answers")
+    if settings.use_mock:
+        session.answers.append(body)
+        session.analysis = mock_analysis(case_id, revision=len(session.answers))
+        return session.analysis
+    try:
+        session.analysis = run_pipeline(
+            case, answers=[*session.answers, body], previous=session.analysis
+        )
+    except LLMError as err:
+        raise _model_failed(err) from err
+    # Store the answer only after a successful run, so a failure can simply be retried.
     session.answers.append(body)
-    if not settings.use_mock:
-        raise HTTPException(status_code=501, detail="Engine not implemented yet")
-    session.analysis = mock_analysis(case_id, revision=len(session.answers))
     return session.analysis
 
 
 @router.post("/cases/{case_id}/baseline", response_model=BaselineResult)
 def baseline(case_id: str) -> BaselineResult:
     """What a single plain LLM prompt concludes, for comparison."""
-    _get_case(case_id)
-    if not settings.use_mock:
-        raise HTTPException(status_code=501, detail="Baseline not implemented yet")
-    return mock_baseline(case_id)
+    case = _get_case(case_id).to_public()
+    if settings.use_mock:
+        return mock_baseline(case_id)
+    try:
+        return run_baseline(case)
+    except LLMError as err:
+        raise _model_failed(err) from err
