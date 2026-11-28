@@ -1,0 +1,64 @@
+{
+  "id": "case_013",
+  "title": "Tiredness and breathlessness on stairs",
+  "patient": { "age": 41, "sex": "female" },
+  "record": {
+    "conditions": [
+      "Heavy menstrual bleeding (2025)",
+      "Uterine fibroid, single, small (2026)",
+      "Plantar fasciitis, left (2024)",
+      "Carpal tunnel syndrome, right (2023)"
+    ],
+    "medications": [
+      "Ibuprofen 400 mg as needed for period pain (started 2024-02-10)",
+      "Ferrous sulfate 200 mg once daily (started 2025-03-26, stopped 2025-05-10)",
+      "Turmeric 500 mg capsules daily, over the counter (started 2026-09-01)",
+      "Ferrous sulfate 200 mg once daily (started 2026-09-22)",
+      "Tranexamic acid 1 g three times daily on heavy days (started 2026-09-22)"
+    ],
+    "labs": {
+      "Haemoglobin": "98 g/L (low, 2026-09-15)",
+      "MCV": "74 fL (low, 2026-09-15)",
+      "Ferritin": "6 ug/L (low, 2026-09-15)",
+      "Transferrin saturation": "6 % (low, 2026-09-15)",
+      "Platelets": "412 x10^9/L (slightly raised, 2026-09-15)",
+      "Coeliac serology (tTG-IgA)": "<1 U/mL (negative, 2026-09-15)",
+      "TSH": "1.7 mU/L (normal, 2026-09-15)",
+      "ALT": "21 U/L (normal, 2026-09-15)",
+      "Vitamin B12": "352 ng/L (normal, 2026-09-15)"
+    },
+    "encounters": [
+      "2025-01-15: GP visit, plantar fasciitis follow-up",
+      "2025-03-12: GP visit, tiredness, blood tests",
+      "2025-03-26: GP visit, results, heavy periods discussed",
+      "2025-09-30: Cervical screening, normal",
+      "2025-11-12: Influenza vaccination",
+      "2026-05-20: GP visit, right wrist pain, splint advised",
+      "2026-09-15: GP visit, tiredness and breathlessness, blood tests",
+      "2026-09-22: GP visit, results",
+      "2026-10-14: Pelvic ultrasound",
+      "2026-11-10: GP follow-up, gynaecology referral"
+    ],
+    "notes": [
+      "2025-03-26: Tired for a few months. Hb 121 g/L (normal), ferritin 18 ug/L (low). Periods heavy, 7 to 8 days, changing pads hourly on the heaviest days. Plan: oral iron for 3 months, dietary advice, discussed tranexamic acid; patient prefers to wait and see.",
+      "2026-09-22: More tired, breathless on stairs, hair thinning. Hb 98 g/L, MCV 74 fL, ferritin 6 ug/L. Stopped the iron last year because of nausea. Became vegetarian in May and started a turmeric supplement in September. Periods still very heavy. Coeliac serology negative. Impression: iron deficiency, most likely from heavy periods, diet may contribute. Plan: ferrous sulfate once daily, tranexamic acid on heavy days, pelvic ultrasound.",
+      "2026-10-14: Pelvic ultrasound: single intramural fibroid 2.4 cm, endometrium normal thickness, ovaries normal.",
+      "2026-11-10: Follow-up. A little more energy on iron, tranexamic acid reduces the flow somewhat. Asks whether the vegetarian diet or the turmeric could be the real cause. Plan: continue iron, repeat blood count in 4 weeks, gynaecology referral for heavy bleeding with fibroid."
+    ]
+  },
+  "narrative": "I've been exhausted for months and now I get out of breath just going upstairs to put the washing away. My hair is coming out in the shower too. I went vegetarian in May, and my sister keeps saying vegetarians always end up anaemic, so I feel guilty about that. I also started taking turmeric capsules for my wrist, and a friend told me they can mess with your iron. My periods have always been heavy, that's just me. I teach yoga two evenings a week but I've had to cancel lately. I just want my energy back.",
+  "hidden_answers": {
+    "period_details": "They last eight days. On the worst two I flood through a night pad in an hour and pass clots the size of a coin. It's got worse over the last year or two.",
+    "diet_details": "I eat lentils, beans, eggs and dairy every day. I was tired and my iron was already low long before I went vegetarian.",
+    "turmeric_timing": "I only started the turmeric in September. I'd been tired for well over a year by then.",
+    "gut_symptoms": "No tummy problems, my bowels are normal, and I've never seen blood in my stool.",
+    "other_bleeding": "No nosebleeds, my gums don't bleed, and I don't bruise easily."
+  },
+  "ground_truth": "Iron deficiency anaemia due to heavy menstrual bleeding",
+  "ground_truth_aliases": [
+    "Iron deficiency anaemia from menorrhagia",
+    "Iron deficiency anemia caused by heavy periods",
+    "Menorrhagia-related iron deficiency anaemia"
+  ],
+  "deciding_answer_keys": ["period_details"]
+}

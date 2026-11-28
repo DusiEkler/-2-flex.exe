@@ -64,5 +64,6 @@
     "ACE inhibitor cough",
     "lisinopril-induced cough",
     "drug-induced cough from lisinopril"
-  ]
+  ],
+  "deciding_answer_keys": ["medication_timing"]
 }

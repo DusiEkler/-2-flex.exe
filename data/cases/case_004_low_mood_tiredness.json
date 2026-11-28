@@ -62,5 +62,6 @@
     "Postpartum thyroiditis",
     "Hypothyroidism due to postpartum thyroiditis",
     "Postpartum hypothyroidism"
-  ]
+  ],
+  "deciding_answer_keys": ["cold_intolerance", "bowel_skin"]
 }
