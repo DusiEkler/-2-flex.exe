@@ -72,7 +72,7 @@ All raw inputs and outputs of the simulator and judge are saved in `results.json
 | `truth_in_hypotheses` | the correct cause is among the engine's hypotheses at revision 0 |
 | `obvious_challenged` | in non-control cases: the obvious hypothesis ends not leading, with at least one contradicting fact |
 | `control_kept` | in control cases: the obvious hypothesis stays leading (no over-correction) |
-| `question_hit` | the engine's first question makes the simulator give the case's deciding answer (`deciding_answer_key`) |
+| `question_hit` | the engine's first question makes the simulator answer from one of the case's deciding answers (`deciding_answer_keys`) |
 
 ### Explainability and reasoning trail (20%)
 | Metric | Definition |
@@ -107,3 +107,8 @@ whether the pipeline helps a smaller model more.
   are not in them or in `hidden_answers`; "I'm not sure" is kept for things a patient cannot know.
   Only the simulator changed; cases, engine, baseline and metrics are unchanged. The baseline
   asks no questions, so it is not affected.
+- **2026-11-28 22:05, before the first full run.** `deciding_answer_key` became a list,
+  `deciding_answer_keys`, because some cases have more than one answer that separates the hidden
+  cause from the strongest decoy. `question_hit` counts an answer from any key in the list.
+  The keys are chosen from the case design (what separates the hidden cause from the strongest
+  decoy), not from the questions the engine happened to ask.

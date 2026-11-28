@@ -177,7 +177,7 @@ def process_metrics(result: RunResult, analysis: Analysis) -> None:
 
 def run_engine(case: Case, setting: str, result: RunResult) -> None:
     public = public_view(case, setting)
-    deciding = getattr(case, "deciding_answer_key", None)
+    deciding = set(getattr(case, "deciding_answer_keys", []) or [])
 
     start = time.perf_counter()
     analysis = run_pipeline(public, answers=[], previous=None)
@@ -198,7 +198,7 @@ def run_engine(case: Case, setting: str, result: RunResult) -> None:
             {"question": question, "answer": reply.answer, "used_key": reply.used_key}
         )
         if index == 0 and deciding:
-            result.question_hit = reply.used_key == deciding
+            result.question_hit = reply.used_key in deciding
         answers.append(AnswerRequest(question=question, answer=reply.answer, source="patient"))
         previous = analysis
         start = time.perf_counter()
