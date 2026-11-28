@@ -58,5 +58,6 @@
     "Bacterial pneumonia",
     "Lobar pneumonia of the right lower lobe",
     "Right lower lobe community-acquired pneumonia"
-  ]
+  ],
+  "deciding_answer_keys": ["cough_onset"]
 }

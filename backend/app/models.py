@@ -58,6 +58,8 @@ class Case(CasePublic):
     ground_truth: str | None = None
     # Other acceptable names for the hidden cause, given to the benchmark judge.
     ground_truth_aliases: list[str] = []
+    # Keys in `hidden_answers` that hold a deciding fact (benchmark only).
+    deciding_answer_keys: list[str] = []
 
     def to_public(self) -> CasePublic:
         return CasePublic.model_validate(self.model_dump(include=set(CasePublic.model_fields)))

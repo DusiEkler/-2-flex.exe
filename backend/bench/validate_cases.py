@@ -89,6 +89,11 @@ def check_case(path: Path) -> tuple[list[str], list[str]]:
         errors.append(f"narrative: {words} words, at least {MIN_NARRATIVE_WORDS} required.")
     if not case.ground_truth:
         errors.append("ground_truth is empty.")
+    if not case.deciding_answer_keys:
+        errors.append("deciding_answer_keys is empty.")
+    for key in case.deciding_answer_keys:
+        if key not in case.hidden_answers:
+            errors.append(f"deciding_answer_keys: '{key}' is not a key of hidden_answers.")
 
     # Date formats.
     for med in r.medications:

@@ -59,5 +59,6 @@
     "Carbon monoxide poisoning",
     "Chronic carbon monoxide exposure",
     "CO poisoning from the home heating boiler"
-  ]
+  ],
+  "deciding_answer_keys": ["household_symptoms", "away_from_home"]
 }

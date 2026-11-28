@@ -59,5 +59,6 @@
     "Iron deficiency anaemia from menorrhagia",
     "Iron deficiency anemia caused by heavy periods",
     "Menorrhagia-related iron deficiency anaemia"
-  ]
+  ],
+  "deciding_answer_keys": ["period_details"]
 }
