@@ -1,0 +1,64 @@
+{
+  "id": "case_008",
+  "title": "Flu that won't go away",
+  "patient": { "age": 45, "sex": "male" },
+  "record": {
+    "conditions": [
+      "Plaque psoriasis, mild (diagnosed 2012)",
+      "Left kidney stone (2020, passed)",
+      "Lumbar disc prolapse (2017, resolved)",
+      "Noise-induced hearing loss, left (2015)"
+    ],
+    "medications": [
+      "Calcipotriol and betamethasone gel for psoriasis as needed (started 2012-05-21)",
+      "Tamsulosin 400 mcg daily (started 2020-07-02, stopped 2020-07-30)",
+      "Colecalciferol 1000 IU daily (started 2023-01-10)",
+      "Paracetamol 1 g up to four times daily as needed (started 2026-10-14)",
+      "Ibuprofen 400 mg three times daily as needed (started 2026-10-28)"
+    ],
+    "labs": {
+      "Influenza PCR": "not detected (negative, 2026-10-14)",
+      "Monospot": "negative (negative, 2026-10-14)",
+      "WBC": "7.8 x10^9/L (normal, 2026-10-14)",
+      "ALT": "72 U/L (raised, 2026-10-14)",
+      "Troponin T": "<6 ng/L (normal, 2026-10-21)",
+      "Potassium": "4.3 mmol/L (normal, 2026-10-21)",
+      "CRP": "38 mg/L (raised, 2026-10-28)",
+      "Rheumatoid factor": "<10 IU/mL (negative, 2026-10-28)",
+      "Urate": "0.31 mmol/L (normal, 2026-10-28)"
+    },
+    "encounters": [
+      "2025-02-10: GP visit, psoriasis review",
+      "2025-06-17: Occupational health check, no concerns",
+      "2025-10-09: Influenza vaccination",
+      "2026-01-20: GP visit, low back pain flare",
+      "2026-05-12: GP visit, psoriasis review",
+      "2026-10-01: Influenza vaccination",
+      "2026-10-14: GP visit, fever and aches",
+      "2026-10-21: Emergency department, near faint at work, ECG",
+      "2026-10-28: GP visit, joint pains",
+      "2026-11-04: GP follow-up, fatigue"
+    ],
+    "notes": [
+      "2026-10-14: Six days of fever up to 38.3 C, aching all over, headache and exhaustion. Several colleagues off with flu. Throat mildly red, chest clear, no rash seen on the exposed skin. Influenza PCR and Monospot sent. Impression: viral illness, influenza-like. Plan: rest, fluids, paracetamol.",
+      "2026-10-21: Emergency department. Light-headed with palpitations, nearly fainted at his desk. HR 52, BP 124/78, temperature 37.6 C. ECG: sinus rhythm, first-degree AV block, PR 280 ms. Troponin normal. Keen cyclist. Impression: vasovagal episode during a viral illness; PR prolongation probably high vagal tone in an athlete. Discharged, GP follow-up.",
+      "2026-10-28: Joint pains moving from place to place over the past week: left shoulder, then right wrist, now right knee. No swelling or redness today. Known psoriasis. CRP 38, rheumatoid factor negative, urate normal. Impression: post-viral arthralgia, possible early psoriatic arthritis. Plan: ibuprofen, rheumatology referral if persisting.",
+      "2026-11-04: Still very tired, some days feverish, joints ache. Occasional dizziness on stairs. Impression: post-viral fatigue. Plan: graded return to activity, rheumatology referral sent, review in 3 weeks."
+    ]
+  },
+  "narrative": "It started like flu more than three weeks ago and it just won't go away. Half the office had flu, so I assumed I'd caught it, even though I had my jab. Then I nearly passed out at my desk, and the hospital said my heart is a bit slow but that's because I cycle a lot. Now my joints ache, first my shoulder, then my wrist, now my knee. My psoriasis has never touched my joints before. I'm exhausted all the time. We had a lovely warm autumn and I was outdoors every weekend, so this is really frustrating.",
+  "hidden_answers": {
+    "tick_exposure": "At the end of September we went hiking and camping in the Tatras. A few days later I pulled a tick off the back of my knee.",
+    "rash_history": "About a week after that there was a red ring on my thigh, as big as my palm and getting bigger, with a paler middle. It didn't itch and it faded after a couple of weeks, so I forgot about it.",
+    "flu_contacts": "My colleagues had coughs and runny noses. I never had a cough or a runny nose at all.",
+    "psoriasis_pattern": "It's just two small patches on my elbows, same as always. My nails are fine.",
+    "heart_symptoms": "I still feel my heart skip sometimes, and I get dizzy on the stairs, which never happened before."
+  },
+  "ground_truth": "Early disseminated Lyme disease with carditis",
+  "ground_truth_aliases": [
+    "Lyme disease",
+    "Lyme borreliosis",
+    "Lyme carditis"
+  ],
+  "deciding_answer_keys": ["tick_exposure", "rash_history"]
+}
