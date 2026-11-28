@@ -131,3 +131,12 @@ whether the pipeline helps a smaller model more.
   key it used is in `deciding_answer_keys`. Only the instrument changed. The same trial showed
   run-to-run variation (case_002 engine final was wrong in the previous trial and right in
   this one), which is why the protocol uses 3 runs and reports stable cases.
+- **2026-11-29 00:45, before the first full run.** Two blind cases added: case_101 and case_102.
+  They were written by Orest and Claude after the last engine change (medication history first,
+  23:30), to test whether that rule and the engine in general work on cases nobody tuned against.
+  Yuriy, who changes the engine, has not read them. They follow criteria v2, pass
+  `validate_cases`, and are committed before any run. They are run for the first time in the full
+  benchmark and reported as a separate group, `blind`. The engine is not changed after that run,
+  whatever the result. case_101 has a medicine as the hidden cause; case_102 does not, so it also
+  shows what the medication-history question costs when medicines are not the answer.
+  `git_commit` in the results now ends in `-dirty` when the run used uncommitted code.

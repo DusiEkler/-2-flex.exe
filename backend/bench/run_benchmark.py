@@ -32,6 +32,9 @@ from app.models import Analysis, AnswerRequest, Case, CasePublic, MedicalRecord
 AUX_MODEL = "gpt-oss-120b"  # patient simulator and judge: a different model than the one tested
 MAX_QUESTIONS = 2
 DEFAULT_CONTROLS = ["case_012", "case_013"]
+# Written after the engine changes, never run before the full benchmark (see BENCHMARK.md).
+DEFAULT_BLIND = ["case_101", "case_102"]
+GROUPS = ("main", "blind", "control")
 RESULTS_PATH = Path(__file__).parent / "results.json"
 
 logger = logging.getLogger("bench")
@@ -132,7 +135,7 @@ def truth_in_hypotheses(case: Case, analysis: Analysis) -> bool:
 @dataclass
 class RunResult:
     case_id: str
-    group: str  # "main" or "control"
+    group: str  # "main", "blind" or "control"
     setting: str  # "A" (full record) or "B" (first contact)
     system: str  # "baseline" or "engine"
     run: int
@@ -285,7 +288,7 @@ def summarize(results: list[RunResult]) -> dict:
     summary: dict = {}
     for setting in sorted({r.setting for r in results}):
         block: dict = {}
-        for group in ("main", "control"):
+        for group in GROUPS:
             rows = [r for r in results if r.setting == setting and r.group == group and r.ok]
             if not rows:
                 continue
@@ -334,7 +337,7 @@ def print_summary(summary: dict) -> None:
     names = {"A": "A. Full record", "B": "B. First contact"}
     for setting, block in summary.items():
         print(f"\n=== {names.get(setting, setting)}  (failures: {block['failures']}) ===")
-        for group in ("main", "control"):
+        for group in GROUPS:
             if group not in block:
                 continue
             print(f"  [{group}, {block[group]['cases']} cases]")
@@ -352,11 +355,19 @@ def print_summary(summary: dict) -> None:
 
 def git_commit() -> str:
     try:
-        return subprocess.run(
+        commit = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+        changes = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
+    # "-dirty" means the run used code that differs from the commit.
+    return f"{commit}-dirty" if changes else commit
 
 
 def load_cases(wanted: list[str] | None) -> list[Case]:
@@ -376,14 +387,21 @@ def main() -> None:
     parser.add_argument("--settings", nargs="+", default=["A", "B"], choices=["A", "B"])
     parser.add_argument("--cases", nargs="+", help="case IDs to run (default: all)")
     parser.add_argument("--controls", nargs="*", default=DEFAULT_CONTROLS, help="control case IDs")
+    parser.add_argument("--blind", nargs="*", default=DEFAULT_BLIND, help="blind case IDs")
     parser.add_argument("--workers", type=int, default=4, help="parallel runs (PERUN allows 4)")
     parser.add_argument("--out", type=Path, default=RESULTS_PATH)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
 
     cases = load_cases(args.cases)
+
+    def group_of(case: Case) -> str:
+        if case.id in args.controls:
+            return "control"
+        return "blind" if case.id in args.blind else "main"
+
     jobs = [
-        (case, "control" if case.id in args.controls else "main", setting, system, run)
+        (case, group_of(case), setting, system, run)
         for case in cases
         for setting in args.settings
         for system in ("baseline", "engine")
@@ -398,6 +416,7 @@ def main() -> None:
         "settings": args.settings,
         "cases": [c.id for c in cases],
         "controls": [c.id for c in cases if c.id in args.controls],
+        "blind": [c.id for c in cases if c.id in args.blind],
         "max_questions": MAX_QUESTIONS,
     }
     print(
