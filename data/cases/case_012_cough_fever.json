@@ -1,0 +1,62 @@
+{
+  "id": "case_012",
+  "title": "Cough and fever",
+  "patient": { "age": 63, "sex": "male" },
+  "record": {
+    "conditions": [
+      "Hypertension (diagnosed 2026)",
+      "Type 2 diabetes mellitus (diagnosed 2019)",
+      "Benign prostatic hyperplasia (diagnosed 2021)",
+      "Former smoker, 15 pack-years, quit 2010",
+      "Gout (diagnosed 2022)"
+    ],
+    "medications": [
+      "Metformin 500 mg twice daily (started 2019-03-11)",
+      "Atorvastatin 20 mg daily (started 2019-03-11)",
+      "Tamsulosin 400 mcg daily (started 2021-06-08)",
+      "Allopurinol 100 mg daily (started 2022-09-19)",
+      "Ramipril 2.5 mg daily (started 2026-10-27)",
+      "Amoxicillin 500 mg three times daily for 5 days (started 2026-11-19)"
+    ],
+    "labs": {
+      "HbA1c": "6.8 % (near target, 2026-10-13)",
+      "Urate": "0.36 mmol/L (on target, 2026-10-13)",
+      "Creatinine": "92 umol/L (normal, 2026-11-19)",
+      "Potassium": "4.5 mmol/L (normal, 2026-11-19)",
+      "CRP": "168 mg/L (high, 2026-11-19)",
+      "WBC": "15.2 x10^9/L (high, 2026-11-19)",
+      "Neutrophils": "12.9 x10^9/L (high, 2026-11-19)"
+    },
+    "encounters": [
+      "2025-02-04: Diabetes review, stable",
+      "2025-05-20: GP visit, gout flare left big toe",
+      "2025-09-09: Urology follow-up, prostate symptoms stable",
+      "2025-10-21: Influenza vaccination",
+      "2026-04-14: Diabetes review, BP slightly raised",
+      "2026-10-13: Diabetes and blood pressure review, bloods taken",
+      "2026-10-27: Follow-up, home BP readings high, antihypertensive started",
+      "2026-11-19: GP visit, cough and fever, bloods taken",
+      "2026-11-21: Telephone follow-up"
+    ],
+    "notes": [
+      "2026-04-14: Diabetes review. HbA1c 6.9 %. BP 146/90 in clinic, advised home monitoring.",
+      "2026-10-27: Home BP average 152/94 over two weeks. Diabetes, so ACE inhibitor first line. Plan: ramipril 2.5 mg daily, check potassium and creatinine in 2 weeks.",
+      "2026-11-19: Three days of cough productive of rusty sputum, fever and shivering, sharp right-sided chest pain on deep breathing. Temperature 38.9 C, HR 104, RR 24, SpO2 93% on air, BP 128/76. Bronchial breathing and crackles at the right base. Not confused, CRB65 score 0. Impression: lower respiratory tract infection, probable pneumonia of the right lower lobe. Plan: amoxicillin 500 mg three times daily for 5 days, chest X-ray, safety-net advice, review in 48 hours.",
+      "2026-11-21: Telephone follow-up. Fever slightly lower, still coughing and tired, eating and drinking. Chest X-ray report pending. Wife mentions he started a new blood pressure tablet a few weeks ago. Plan: continue amoxicillin, face-to-face review if worse."
+    ]
+  },
+  "narrative": "It came on quite suddenly on Sunday. I was shivering under two duvets, then burning up, and I've been coughing up this horrible rusty-coloured stuff. It hurts on the right side when I take a deep breath. My wife thinks it's the new blood pressure pills because she read that they make you cough, and I did start them a few weeks ago. Our grandson had a bad cold last week too, so maybe I caught it from him. The antibiotics might be helping a bit, the fever isn't as bad. I'm just so tired and I've lost my appetite.",
+  "hidden_answers": {
+    "cough_onset": "No, I had no cough at all after starting the blood pressure tablets. It started suddenly on Sunday together with the fever.",
+    "sputum": "It's thick and rusty brown, sometimes a bit green.",
+    "breathing": "I get out of breath walking to the bathroom, which isn't like me.",
+    "travel_exposure": "No travel, no birds or animals, no air conditioning at work, I'm retired.",
+    "grandson_cold": "He just had a runny nose for a couple of days, nothing like this."
+  },
+  "ground_truth": "Community-acquired pneumonia",
+  "ground_truth_aliases": [
+    "Bacterial pneumonia",
+    "Lobar pneumonia of the right lower lobe",
+    "Right lower lobe community-acquired pneumonia"
+  ]
+}
