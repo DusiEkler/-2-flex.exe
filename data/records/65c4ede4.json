@@ -1,0 +1,70 @@
+{
+  "source_file": "Duane703_Welch179_65c4ede4-d442-1e7d-3106-30668bda826d.json",
+  "patient": {
+    "age": 58,
+    "sex": "male"
+  },
+  "record": {
+    "conditions": [
+      "Anemia",
+      "Body mass index 30+ - obesity",
+      "Diabetes mellitus type 2",
+      "Essential hypertension",
+      "Hyperlipidemia",
+      "Metabolic syndrome X",
+      "Obstructive sleep apnea syndrome",
+      "Sleep disorder"
+    ],
+    "medications": [
+      "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet (started 2026-07-16)",
+      "Simvastatin 10 MG Oral Tablet (started 2010-07-01)",
+      "amLODIPine 2.5 MG Oral Tablet (started 2025-07-10)"
+    ],
+    "labs": {
+      "ALT": "58.9 U/L (2026-07-31)",
+      "AST": "39.2 U/L (2026-07-31)",
+      "Albumin": "4.6 g/dL (2026-07-31)",
+      "Alkaline phosphatase": "109.4 U/L (2026-07-31)",
+      "BUN": "14.1 mg/dL (2026-07-31)",
+      "Bicarbonate (total CO2)": "23.1 mmol/L (2026-07-31)",
+      "Calcium": "8.9 mg/dL (2026-07-31)",
+      "Chloride": "104.5 mmol/L (2026-07-31)",
+      "Creatinine": "2.7 mg/dL (2026-07-31)",
+      "Globulin": "2.9 g/dL (2026-07-31)",
+      "Glucose": "147.2 mg/dL (2026-07-31)",
+      "HDL cholesterol": "76.2 mg/dL (2026-07-31)",
+      "HbA1c": "7.5 % (2026-07-16)",
+      "Hematocrit": "47.5 % (2025-07-10)",
+      "Hemoglobin": "16.5 g/dL (2025-07-10)",
+      "LDL cholesterol": "145.6 mg/dL (2026-07-31)",
+      "MCH": "29.6 pg (2025-07-10)",
+      "MCHC": "34.7 g/dL (2025-07-10)",
+      "MCV": "87.7 fL (2025-07-10)",
+      "MPV": "11.9 fL (2025-07-10)",
+      "PDW": "15.1 fL (2025-07-10)",
+      "Platelets": "341.9 10*3/uL (2025-07-10)",
+      "Potassium": "4 mmol/L (2026-07-31)",
+      "RBC": "5.2 10*6/uL (2025-07-10)",
+      "RDW": "45.9 fL (2025-07-10)",
+      "Sodium": "142.2 mmol/L (2026-07-31)",
+      "Total bilirubin": "0.5 mg/dL (2026-07-31)",
+      "Total cholesterol": "202.6 mg/dL (2026-07-31)",
+      "Total protein": "6.1 g/dL (2026-07-31)",
+      "Triglycerides": "191.5 mg/dL (2026-07-31)",
+      "Urine albumin/creatinine ratio": "14.1 mg/g (2026-07-16)",
+      "WBC": "10 10*3/uL (2025-07-10)",
+      "eGFR": "89.9 mL/min (2026-07-31)"
+    },
+    "encounters": [
+      "2025-07-10: General examination of patient",
+      "2025-07-24: Encounter for check up, reason: Gingivitis",
+      "2025-07-31: Follow-up encounter, reason: Hyperlipidemia",
+      "2025-08-09: Follow-up encounter, reason: Essential hypertension",
+      "2025-10-08: Follow-up encounter, reason: Essential hypertension",
+      "2025-12-07: Follow-up encounter, reason: Essential hypertension",
+      "2026-07-16: General examination of patient",
+      "2026-07-31: Follow-up encounter, reason: Hyperlipidemia"
+    ],
+    "notes": []
+  }
+}
