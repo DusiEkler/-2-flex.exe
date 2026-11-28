@@ -1,122 +1,139 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Main screen: case selector, patient card, hypotheses, reasoning trail,
+// the ask-the-patient panel and the baseline comparison.
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useEffect, useState } from "react";
+import { api } from "./api";
+import { AskPatient } from "./components/AskPatient";
+import { BaselineCompare } from "./components/BaselineCompare";
+import { EvidenceTrail } from "./components/EvidenceTrail";
+import { HypothesisList } from "./components/HypothesisList";
+import { LoadingSteps } from "./components/LoadingSteps";
+import { PatientCard } from "./components/PatientCard";
+import type { Analysis, AnswerRequest, BaselineResult, CasePublic, CaseSummary } from "./types";
+
+type Busy = "analyze" | "answer" | null;
+
+export default function App() {
+  const [cases, setCases] = useState<CaseSummary[]>([]);
+  const [caseId, setCaseId] = useState<string>("");
+  const [caseData, setCaseData] = useState<CasePublic | null>(null);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [baseline, setBaseline] = useState<BaselineResult | null>(null);
+  const [busy, setBusy] = useState<Busy>(null);
+  const [baselineLoading, setBaselineLoading] = useState(false);
+  const [selectedStep, setSelectedStep] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .listCases()
+      .then((list) => {
+        setCases(list);
+        if (list.length > 0) setCaseId(list[0].id);
+      })
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  useEffect(() => {
+    if (!caseId) return;
+    setAnalysis(null);
+    setBaseline(null);
+    setSelectedStep(null);
+    api.getCase(caseId).then(setCaseData).catch((e: Error) => setError(e.message));
+  }, [caseId]);
+
+  const run = async (kind: Exclude<Busy, null>, call: () => Promise<Analysis>) => {
+    setBusy(kind);
+    setError(null);
+    try {
+      const next = await call();
+      setAnalysis(next);
+      setSelectedStep(null);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const analyze = () => {
+    setBaseline(null);
+    run("analyze", () => api.analyze(caseId));
+  };
+  const answer = (body: AnswerRequest) => run("answer", () => api.answer(caseId, body));
+
+  const runBaseline = async () => {
+    setBaselineLoading(true);
+    try {
+      setBaseline(await api.baseline(caseId));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBaselineLoading(false);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="flex h-screen flex-col bg-slate-50 text-slate-900">
+      <header className="flex items-center gap-4 border-b border-slate-200 bg-white px-6 py-3">
+        <h1 className="text-lg font-bold tracking-tight">
+          flex<span className="text-emerald-600">.exe</span>
+        </h1>
+        <select
+          value={caseId}
+          onChange={(e) => setCaseId(e.target.value)}
+          disabled={busy !== null}
+          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
         >
-          Count is {count}
+          {cases.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.id} · {c.title}
+            </option>
+          ))}
+        </select>
+        <button
+          onClick={analyze}
+          disabled={!caseId || busy !== null}
+          className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-40"
+        >
+          {analysis ? "Restart analysis" : "Analyze"}
         </button>
-      </section>
+        {analysis && <span className="text-xs text-slate-500">Revision {analysis.revision}</span>}
+        <span className="ml-auto text-xs text-slate-400">Research prototype on synthetic data. Not medical advice.</span>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      {error && (
+        <div className="mx-6 mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
+          {error}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <main className="grid min-h-0 flex-1 grid-cols-[minmax(280px,1fr)_2fr_minmax(300px,1fr)] gap-4 p-4">
+        <section className="min-h-0">{caseData && <PatientCard caseData={caseData} analysis={analysis} />}</section>
+        <section className="min-h-0">
+          {busy ? (
+            <LoadingSteps kind={busy} />
+          ) : analysis ? (
+            <HypothesisList analysis={analysis} />
+          ) : (
+            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-slate-300 text-sm text-slate-500">
+              Select a case and press Analyze.
+            </div>
+          )}
+        </section>
+        <section className="min-h-0">
+          {analysis && (
+            <EvidenceTrail analysis={analysis} selectedStep={selectedStep} onSelectStep={setSelectedStep} />
+          )}
+        </section>
+      </main>
+
+      {analysis && (
+        <footer className="grid h-48 shrink-0 grid-cols-2 gap-4 px-4 pb-4">
+          <AskPatient question={analysis.next_question} busy={busy !== null} onSubmit={answer} />
+          <BaselineCompare analysis={analysis} baseline={baseline} loading={baselineLoading} onRun={runBaseline} />
+        </footer>
+      )}
+    </div>
+  );
 }
-
-export default App
