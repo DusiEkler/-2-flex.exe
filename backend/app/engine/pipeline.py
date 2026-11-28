@@ -39,7 +39,9 @@ def run_pipeline(
     )
 
     def build(feedback: list[str] | None = None) -> Analysis:
-        evaluated, trail, conclusion = evaluate(facts, hypotheses, feedback=feedback)
+        evaluated, trail, conclusion = evaluate(
+            facts, hypotheses, feedback=feedback, new_fact_ids=new_fact_ids
+        )
         return Analysis(
             case_id=case.id,
             revision=revision,
