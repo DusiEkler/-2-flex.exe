@@ -3,11 +3,11 @@
 // the fact is explained by (✓) or contradicts (✗) the hypothesis.
 // Column order is fixed at revision 0 and new facts are added on top, so changes
 // between revisions stay visible instead of being lost in a re-ordering.
-// Full-screen mode shows the whole matrix without scrolling inside the column.
+// In full screen the whole matrix is visible without scrolling inside the column.
 
 import { useMemo, useRef } from "react";
 import type { Analysis, Fact, FactKind, Hypothesis } from "../types";
-import { FullscreenButton, FullscreenFrame, useFullscreen } from "./Fullscreen";
+import { FullscreenFrame } from "./Fullscreen";
 
 const KIND_DOT: Record<FactKind, string> = {
   symptom: "bg-rose-400",
@@ -41,10 +41,11 @@ interface Props {
   analysis: Analysis;
   previous: Analysis | null;
   selectedStep: number | null;
+  fullscreen: boolean;
+  onExitFullscreen: () => void;
 }
 
-export function EvidenceMatrix({ analysis, previous, selectedStep }: Props) {
-  const [fullscreen, setFullscreen] = useFullscreen();
+export function EvidenceMatrix({ analysis, previous, selectedStep, fullscreen, onExitFullscreen }: Props) {
   const columnOrder = useRef<string[]>([]);
   const rowOrder = useRef<string[]>([]);
 
@@ -87,15 +88,12 @@ export function EvidenceMatrix({ analysis, previous, selectedStep }: Props) {
   const hidden = analysis.facts.length - rows.length;
 
   return (
-    <FullscreenFrame fullscreen={fullscreen} onClose={() => setFullscreen(false)}>
+    <FullscreenFrame fullscreen={fullscreen} onClose={onExitFullscreen} title="Evidence matrix">
       <div className="h-full overflow-auto">
         <table className="w-full border-separate border-spacing-0 text-xs">
           <thead>
             <tr>
               <th className="sticky left-0 top-0 z-30 min-w-[260px] border-b border-slate-200 bg-white p-3 text-left align-bottom">
-                <div className="mb-2">
-                  <FullscreenButton fullscreen={fullscreen} onToggle={() => setFullscreen(!fullscreen)} />
-                </div>
                 <span className="text-sm font-semibold text-slate-900">Evidence</span>
                 <span className="ml-2 font-normal text-slate-400">✓ explains · ✗ contradicts</span>
               </th>

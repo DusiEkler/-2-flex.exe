@@ -7,6 +7,7 @@ import { AskPatient } from "./components/AskPatient";
 import { BaselineCompare } from "./components/BaselineCompare";
 import { EvidenceMatrix } from "./components/EvidenceMatrix";
 import { EvidenceTrail } from "./components/EvidenceTrail";
+import { useFullscreen } from "./components/Fullscreen";
 import { HypothesisGraph } from "./components/HypothesisGraph";
 import { HypothesisList } from "./components/HypothesisList";
 import { LoadingSteps } from "./components/LoadingSteps";
@@ -22,6 +23,7 @@ export default function App() {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [previous, setPrevious] = useState<Analysis | null>(null); // Drives the graph animation.
   const [view, setView] = useState<"matrix" | "graph" | "cards">("matrix");
+  const [fullscreen, setFullscreen] = useFullscreen();
   const [baseline, setBaseline] = useState<BaselineResult | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [baselineLoading, setBaselineLoading] = useState(false);
@@ -132,23 +134,45 @@ export default function App() {
                   <LoadingSteps kind={busy} />
                 </div>
               )}
-              <div className="flex gap-1 self-end rounded-lg bg-slate-200 p-0.5 text-xs">
-                {(["matrix", "graph", "cards"] as const).map((v) => (
+              <div className="flex items-center justify-end gap-2">
+                {view !== "cards" && (
                   <button
-                    key={v}
-                    onClick={() => setView(v)}
-                    className={`rounded-md px-3 py-1 capitalize ${view === v ? "bg-white shadow-sm" : "text-slate-600"}`}
+                    onClick={() => setFullscreen(true)}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
                   >
-                    {v}
+                    ⤢ Full screen
                   </button>
-                ))}
+                )}
+                <div className="flex gap-1 rounded-lg bg-slate-200 p-0.5 text-xs">
+                  {(["matrix", "graph", "cards"] as const).map((v) => (
+                    <button
+                      key={v}
+                      onClick={() => setView(v)}
+                      className={`rounded-md px-3 py-1 capitalize ${view === v ? "bg-white shadow-sm" : "text-slate-600"}`}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="min-h-0 flex-1">
                 {view === "matrix" && (
-                  <EvidenceMatrix analysis={analysis} previous={previous} selectedStep={selectedStep} />
+                  <EvidenceMatrix
+                    analysis={analysis}
+                    previous={previous}
+                    selectedStep={selectedStep}
+                    fullscreen={fullscreen}
+                    onExitFullscreen={() => setFullscreen(false)}
+                  />
                 )}
                 {view === "graph" && (
-                  <HypothesisGraph analysis={analysis} previous={previous} selectedStep={selectedStep} />
+                  <HypothesisGraph
+                    analysis={analysis}
+                    previous={previous}
+                    selectedStep={selectedStep}
+                    fullscreen={fullscreen}
+                    onExitFullscreen={() => setFullscreen(false)}
+                  />
                 )}
                 {view === "cards" && <HypothesisList analysis={analysis} />}
               </div>

@@ -2,7 +2,7 @@
 // Green edge = the fact is explained by the hypothesis, red dashed = it contradicts it.
 // Click nodes to pin the focus on them (several at once), Reset to clear. Hover does not
 // change the focus, so moving the mouse across the graph does not make it flicker.
-// A selected trail step highlights its facts and hypotheses. Full-screen mode for exploring.
+// A selected trail step highlights its facts and hypotheses.
 // Between revisions node positions are kept, new facts pop in and new links animate.
 
 import {
@@ -19,7 +19,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Analysis, Fact, FactKind, Hypothesis } from "../types";
-import { FullscreenButton, FullscreenFrame, useFullscreen } from "./Fullscreen";
+import { FullscreenFrame } from "./Fullscreen";
 
 const FACT_X = 0;
 const HYP_X = 470;
@@ -126,12 +126,13 @@ interface Props {
   analysis: Analysis;
   previous: Analysis | null;
   selectedStep: number | null;
+  fullscreen: boolean;
+  onExitFullscreen: () => void;
 }
 
 interface GraphProps extends Props {
   pinned: Set<string>;
   onTogglePin: (id: string) => void;
-  fullscreen: boolean;
 }
 
 function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscreen }: GraphProps) {
@@ -251,7 +252,7 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
   // Re-fit when the set of nodes changes (new revision or new case).
   const nodeCount = nodes.length;
   useEffect(() => {
-    const timer = setTimeout(() => fitView({ padding: 0.12, duration: 500 }), 50);
+    const timer = setTimeout(() => fitView({ padding: 0.12, duration: 500, maxZoom: 1.2 }), 50);
     return () => clearTimeout(timer);
   }, [nodeCount, analysis.case_id, fullscreen, fitView]);
 
@@ -267,6 +268,7 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
       elementsSelectable={false}
       fitView
       minZoom={0.2}
+      maxZoom={1.2}
     >
       <Background gap={24} color="#e2e8f0" />
     </ReactFlow>
@@ -275,7 +277,6 @@ function Graph({ analysis, previous, selectedStep, pinned, onTogglePin, fullscre
 
 export function HypothesisGraph(props: Props) {
   const [pinned, setPinned] = useState<Set<string>>(new Set());
-  const [fullscreen, setFullscreen] = useFullscreen();
 
   const togglePin = (id: string) =>
     setPinned((current) => {
@@ -292,7 +293,7 @@ export function HypothesisGraph(props: Props) {
   }, [caseId, revision]);
 
   return (
-    <FullscreenFrame fullscreen={fullscreen} onClose={() => setFullscreen(false)}>
+    <FullscreenFrame fullscreen={props.fullscreen} onClose={props.onExitFullscreen} title="Hypothesis graph">
       <div className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-lg bg-white/90 px-2 py-1 text-[10px] text-slate-500 shadow-sm">
         <span className="flex items-center gap-1">
           <span className="h-0.5 w-4 bg-emerald-500" /> explains
@@ -302,19 +303,16 @@ export function HypothesisGraph(props: Props) {
         </span>
         <span>{pinned.size > 0 ? `${pinned.size} pinned` : "click nodes to pin the focus"}</span>
       </div>
-      <div className="absolute right-3 top-3 z-10 flex gap-2">
-        {pinned.size > 0 && (
-          <button
-            onClick={() => setPinned(new Set())}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
-          >
-            Reset focus
-          </button>
-        )}
-        <FullscreenButton fullscreen={fullscreen} onToggle={() => setFullscreen(!fullscreen)} />
-      </div>
+      {pinned.size > 0 && (
+        <button
+          onClick={() => setPinned(new Set())}
+          className="absolute right-3 top-3 z-10 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 shadow-sm hover:bg-slate-50"
+        >
+          Reset focus
+        </button>
+      )}
       <ReactFlowProvider>
-        <Graph {...props} pinned={pinned} onTogglePin={togglePin} fullscreen={fullscreen} />
+        <Graph {...props} pinned={pinned} onTogglePin={togglePin} />
       </ReactFlowProvider>
     </FullscreenFrame>
   );
