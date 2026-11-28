@@ -3,6 +3,7 @@
 Criterion: explainability. Every later conclusion points back to these facts.
 """
 
+import logging
 import re
 
 from pydantic import BaseModel
@@ -11,6 +12,8 @@ from app.engine.ids import next_ids
 from app.engine.render import render_case, render_facts
 from app.llm.client import complete_json
 from app.models import AnswerRequest, CasePublic, Fact, FactKind
+
+logger = logging.getLogger(__name__)
 
 CASE_SYSTEM = """You are a meticulous clinical documentation analyst.
 Extract every clinically meaningful fact from the case as a list of atomic facts.
@@ -38,8 +41,11 @@ Rules:
 - One fact = one statement. Do not diagnose or interpret.
 - Skip anything already covered by the existing facts.
 - Negative answers are facts too (e.g. "Renovation finished in September, no ongoing dust").
-- quote: copy the exact words from the new information as a verbatim substring,
-  at most 20 words, or null."""
+- Extract facts only from what was said in the new information. The question is context
+  only: never turn the question into a fact. If the answer does not address the question,
+  do not record an answer to it.
+- quote: required. Copy the exact words from the new information that state the fact,
+  as a verbatim substring, at most 20 words."""
 
 
 class ExtractedFact(BaseModel):
@@ -60,7 +66,7 @@ class ExtractedAnswerFact(BaseModel):
 
     text: str
     kind: FactKind
-    quote: str | None = None
+    quote: str
 
 
 class ExtractedAnswerFacts(BaseModel):
@@ -112,17 +118,28 @@ def _from_answer(answer: AnswerRequest, known: list[Fact], revision: int) -> lis
         f"## New information from the {answer.source}\n{asked}{answer.answer}"
     )
     result = complete_json(ANSWER_SYSTEM, user, ExtractedAnswerFacts)
-    ids = next_ids("f", [f.id for f in known], len(result.facts))
+
+    # A fact from an answer must be backed by the answer's own words. This drops facts
+    # the model derived from the question instead of from what was actually said.
+    grounded = []
+    for item in result.facts:
+        quote = _verified_quote(item.quote, answer.answer)
+        if quote is None:
+            logger.info("Dropped a fact not backed by the answer text: %r", item.text)
+            continue
+        grounded.append((item, quote))
+
+    ids = next_ids("f", [f.id for f in known], len(grounded))
     return [
         Fact(
             id=fact_id,
             text=item.text,
             kind=item.kind,
             source=f"answer.{answer.source}",
-            quote=_verified_quote(item.quote, answer.answer),
+            quote=quote,
             added_in=revision,
         )
-        for fact_id, item in zip(ids, result.facts, strict=True)
+        for fact_id, (item, quote) in zip(ids, grounded, strict=True)
     ]
 
 
