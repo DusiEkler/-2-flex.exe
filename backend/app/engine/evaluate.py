@@ -10,13 +10,19 @@ from app.engine.render import render_facts, render_hypotheses
 from app.llm.client import complete_json
 from app.models import Fact, Hypothesis, HypothesisStatus, Step
 
+# Upper bound for explains/contradicts per hypothesis; keeps the graph readable.
+MAX_LINKS = 6
+
 SYSTEM = """You are an experienced diagnostician reviewing a case for a colleague.
 Test every hypothesis against the facts. Be sceptical of the obvious hypothesis.
 
 For each hypothesis:
-- explains: IDs of facts it accounts for.
+- explains: IDs of the key facts it actively accounts for (symptoms, their timing,
+  telling findings), most important first, at most 6. Not every fact that merely fits.
 - contradicts: IDs of facts that argue against it (e.g. a normal lab where the cause
-  predicts an abnormal one, no response to a treatment that should work, wrong timing).
+  predicts an abnormal one, no response to a treatment that should work, wrong timing),
+  most important first, at most 6.
+- A fact never appears in both lists of the same hypothesis.
 - status:
   - "leading": the single hypothesis that explains the key facts best, including their
     timing, and is not contradicted by any symptom or lab fact. At most one.
@@ -54,9 +60,9 @@ class Evaluation(BaseModel):
     conclusion: str
 
 
-def _known(ids: list[str], valid: set[str]) -> list[str]:
-    """Keep only IDs that exist, in order and without duplicates."""
-    return list(dict.fromkeys(i for i in ids if i in valid))
+def _known(ids: list[str], valid: set[str], limit: int | None = None) -> list[str]:
+    """Keep only IDs that exist, in order and without duplicates, up to `limit`."""
+    return list(dict.fromkeys(i for i in ids if i in valid))[:limit]
 
 
 def evaluate(
@@ -85,8 +91,8 @@ def evaluate(
         updated = hypothesis.model_copy(deep=True)
         assessment = assessments.get(hypothesis.id)
         if assessment is not None:
-            updated.explains = _known(assessment.explains, fact_ids)
-            updated.contradicts = _known(assessment.contradicts, fact_ids)
+            updated.explains = _known(assessment.explains, fact_ids, MAX_LINKS)
+            updated.contradicts = _known(assessment.contradicts, fact_ids, MAX_LINKS)
             updated.status = assessment.status
             updated.reasoning = assessment.reasoning
         evaluated.append(updated)
