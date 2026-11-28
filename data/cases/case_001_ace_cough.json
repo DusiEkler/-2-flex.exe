@@ -1,0 +1,20 @@
+{
+  "id": "case_001",
+  "title": "Persistent dry cough",
+  "patient": { "age": 61, "sex": "male" },
+  "record": {
+    "conditions": ["Hypertension"],
+    "medications": ["Lisinopril 10 mg daily (started 2026-09-02)"],
+    "labs": { "CRP": "3 mg/L (normal)", "WBC": "6.8 x10^9/L (normal)" },
+    "encounters": [
+      "2026-10-01: GP visit, dry cough, diagnosed acute bronchitis, prescribed amoxicillin",
+      "2026-10-20: GP visit, cough persists, no improvement on antibiotics"
+    ]
+  },
+  "narrative": "I've had this dry, tickly cough for about seven weeks now. No fever, I feel fine otherwise. The antibiotics did nothing. It's worse at night. We redid our bathroom in September, there was dust everywhere for a couple of weeks, so maybe that's it?",
+  "hidden_answers": {
+    "medication_timing": "Yes, now that you mention it, the cough started maybe two or three weeks after I began the new blood pressure tablets.",
+    "dust_exposure_ongoing": "No, the renovation finished at the end of September."
+  },
+  "ground_truth": "ACE inhibitor induced cough (lisinopril)"
+}
