@@ -413,6 +413,7 @@ def main() -> None:
             "summary": summarize(results),
             "runs": [asdict(r) for r in results],
         }
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
