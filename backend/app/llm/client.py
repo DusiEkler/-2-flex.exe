@@ -6,8 +6,10 @@ only requires changing LLM_BASE_URL, LLM_API_KEY and LLM_MODEL in `.env`.
 
 import json
 import re
+import time
 from typing import TypeVar
 
+import httpx
 from openai import APIError, OpenAI
 from pydantic import BaseModel, ValidationError
 
@@ -15,14 +17,17 @@ from app.config import settings
 
 T = TypeVar("T", bound=BaseModel)
 
-# A stuck request must fail instead of blocking a run or the UI: wait at most this long per
-# attempt (reasoning models on long cases can take a minute), with two automatic retries.
-REQUEST_TIMEOUT_S = 180
+# Replies are streamed, so a slow but working model is never cut off: the read timeout is the
+# longest silence allowed between two chunks, not the length of the whole reply. A connection
+# that goes silent fails and is retried; a reply that keeps going is capped at MAX_REPLY_S.
+SILENCE_TIMEOUT_S = 180
+MAX_REPLY_S = 900
+NETWORK_ATTEMPTS = 3
 
 _client = OpenAI(
     base_url=settings.llm_base_url,
     api_key=settings.llm_api_key,
-    timeout=REQUEST_TIMEOUT_S,
+    timeout=httpx.Timeout(SILENCE_TIMEOUT_S, connect=20),
     max_retries=2,
 )
 
@@ -33,7 +38,31 @@ _JSON_OBJECT = re.compile(r"\{.*\}", re.DOTALL)
 
 
 class LLMError(RuntimeError):
-    """Raised when the model does not return valid JSON for the requested schema."""
+    """Raised when the model API fails or does not return valid JSON for the requested schema."""
+
+
+def _stream_text(model: str, messages: list[dict]) -> str:
+    """Stream one completion and return its text, retrying network failures."""
+    for attempt in range(1, NETWORK_ATTEMPTS + 1):
+        try:
+            started = time.monotonic()
+            parts: list[str] = []
+            stream = _client.chat.completions.create(
+                model=model, messages=messages, temperature=0, stream=True
+            )
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    parts.append(chunk.choices[0].delta.content)
+                if time.monotonic() - started > MAX_REPLY_S:
+                    stream.close()
+                    raise LLMError(f"Model reply took longer than {MAX_REPLY_S} s")
+            return "".join(parts)
+        # API errors (HTTP status, connection, timeout before the stream) and network errors
+        # while reading the stream, which the SDK does not wrap.
+        except (APIError, httpx.HTTPError) as err:
+            if attempt == NETWORK_ATTEMPTS:
+                raise LLMError(f"Model API error after {attempt} attempts: {err}") from err
+    raise LLMError("Unreachable")
 
 
 def _extract_json(text: str) -> str:
@@ -65,15 +94,7 @@ def complete_json(
     ]
 
     for attempt in range(retries + 1):
-        try:
-            reply = _client.chat.completions.create(
-                model=model or settings.llm_model,
-                messages=messages,
-                temperature=0,
-            )
-        except APIError as err:  # Timeouts, connection errors and HTTP errors from the API.
-            raise LLMError(f"Model API error: {err}") from err
-        text = reply.choices[0].message.content or ""
+        text = _stream_text(model or settings.llm_model, messages)
         try:
             return schema.model_validate_json(_extract_json(text))
         except (ValueError, ValidationError) as err:
