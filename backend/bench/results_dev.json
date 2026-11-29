@@ -1,0 +1,2216 @@
+{
+  "meta": {
+    "started_at": "2026-11-29T02:35:41+01:00",
+    "git_commit": "5379ec5",
+    "model_under_test": "deepseek-v4.1-flash",
+    "simulator_and_judge_model": "gpt-oss-120b",
+    "runs": 3,
+    "settings": [
+      "A",
+      "B"
+    ],
+    "cases": [
+      "case_001",
+      "case_002",
+      "case_003",
+      "case_004",
+      "case_011"
+    ],
+    "controls": [],
+    "blind": [],
+    "max_questions": 2,
+    "finished_at": "2026-11-29T02:55:04+01:00",
+    "complete": true
+  },
+  "summary": {
+    "A": {
+      "main": {
+        "cases": 5,
+        "accuracy": {
+          "baseline": 1.0,
+          "engine_rev0": 1.0,
+          "engine_final": 1.0,
+          "stable_cases_baseline": 5,
+          "stable_cases_engine_final": 5
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 1.0,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.733,
+          "deciding_reached": 0.867
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 68.6,
+          "latency_answer_engine_s": 21.6,
+          "latency_baseline_s": 2.0
+        }
+      },
+      "failures": 0
+    },
+    "B": {
+      "main": {
+        "cases": 5,
+        "accuracy": {
+          "baseline": 0.6,
+          "engine_rev0": 0.6,
+          "engine_final": 0.6,
+          "stable_cases_baseline": 3,
+          "stable_cases_engine_final": 3
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 0.867,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.4,
+          "deciding_reached": 0.667
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 51.7,
+          "latency_answer_engine_s": 27.1,
+          "latency_baseline_s": 3.9
+        }
+      },
+      "failures": 0
+    }
+  },
+  "runs": [
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "ACE inhibitor-induced cough (lisinopril)",
+      "correct_rev0": true,
+      "diagnosis_final": "ACE inhibitor-induced cough (lisinopril)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference ACE inhibitor-induced cough from lisinopril."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.425199125194922,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "ACE inhibitor-induced cough due to lisinopril",
+      "correct_rev0": true,
+      "diagnosis_final": "ACE inhibitor-induced cough due to lisinopril",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference cause (ACE inhibitor-induced cough from lisinopril)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.4877127499785274,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "ACE inhibitor-induced cough (lisinopril)",
+      "correct_rev0": true,
+      "diagnosis_final": "ACE inhibitor-induced cough (lisinopril)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference ACE inhibitor-induced cough from lisinopril."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.563198666088283,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Upper airway cough syndrome (postnasal drip) due to allergic rhinitis",
+      "correct_rev0": false,
+      "diagnosis_final": "Upper airway cough syndrome (postnasal drip) due to allergic rhinitis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the cough to postnasal drip from allergic rhinitis, not to the ACE inhibitor lisinopril."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 4.932836625026539,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Upper airway cough syndrome (postnasal drip) due to allergic rhinitis",
+      "correct_rev0": false,
+      "diagnosis_final": "Upper airway cough syndrome (postnasal drip) due to allergic rhinitis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the cough to postnasal drip from allergic rhinitis, not to the ACE inhibitor lisinopril."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 5.422337542055175,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Cough-variant asthma",
+      "correct_rev0": false,
+      "diagnosis_final": "Cough-variant asthma",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis (cough-variant asthma) is a different underlying cause than ACE inhibitor–induced cough."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 5.269029667135328,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lisinopril-induced dry cough",
+      "correct_rev0": true,
+      "diagnosis_final": "Lisinopril-induced dry cough",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly identifies lisinopril as the cause, matching the reference ACE inhibitor-induced cough.",
+        "Proposed diagnosis directly identifies lisinopril as the cause, matching the reference ACE inhibitor-induced cough."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you had any heartburn, sour taste in your mouth, or coughing worse after meals or bending over?",
+          "answer": "No, I haven't had heartburn or a sour taste, and I haven't noticed my cough getting worse after meals or when I bend over.",
+          "used_keys": [
+            "reflux_symptoms"
+          ]
+        },
+        {
+          "question": "Does your cough get better when you’re away from the house for a while, such as on a day out or staying elsewhere?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 48.389808082953095,
+      "latency_answers": [
+        22.96091066603549,
+        17.1741374169942
+      ]
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lisinopril-induced ACE inhibitor cough",
+      "correct_rev0": true,
+      "diagnosis_final": "Lisinopril-induced ACE inhibitor cough",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis correctly identifies the same cause—cough induced by lisinopril, an ACE inhibitor.",
+        "The proposed diagnosis correctly identifies the same cause—cough induced by lisinopril, an ACE inhibitor."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Do you get heartburn or a sour taste in your mouth, especially after meals or when lying down?",
+          "answer": "No, I don't have heartburn or a sour taste in my mouth.",
+          "used_keys": [
+            "reflux_symptoms"
+          ]
+        },
+        {
+          "question": "Does your cough get better when you’re away from the house for a while, such as out for the day or on a trip?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 63.10349137498997,
+      "latency_answers": [
+        21.442769333021715,
+        20.494287666864693
+      ]
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lisinopril-induced dry cough",
+      "correct_rev0": true,
+      "diagnosis_final": "Lisinopril-induced dry cough",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches an accepted synonym (lisinopril-induced cough) of the reference cause.",
+        "Proposed diagnosis directly matches an accepted synonym (lisinopril-induced cough) of the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Did your cough begin soon after you started the lisinopril in early September?",
+          "answer": "Yes, it started a week or two after I began the new blood pressure pill.",
+          "used_keys": [
+            "medication_timing"
+          ]
+        },
+        {
+          "question": "Does the cough get better when you’re away from home for a day or more, and worse again when you’re back around the renovation dust?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 69.90118179190904,
+      "latency_answers": [
+        16.672358791111037,
+        21.693076791940257
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 4.460822707973421,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the same carbon monoxide poisoning cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.0199677089694887,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the same carbon monoxide poisoning cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 14.069501833058894,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide exposure from old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide exposure from old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposal identifies carbon monoxide exposure as the cause, matching the reference's CO poisoning from a faulty boiler.",
+        "The proposal identifies carbon monoxide exposure as the cause, matching the reference's CO poisoning from a faulty boiler."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your headaches and morning grogginess get better when you’re away from the house, such as at work or staying somewhere else?",
+          "answer": "Yes, they improve when I'm away; at school the headache usually wears off by midday and I felt fine during a weekend at my sister's.",
+          "used_keys": [
+            "away_from_home"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 74.41525075002573,
+      "latency_answers": [
+        29.25346958404407
+      ]
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Cough-variant asthma",
+      "correct_rev0": false,
+      "diagnosis_final": "Gastroesophageal reflux disease-induced chronic cough",
+      "correct_final": false,
+      "judge_reasons": [
+        "Cough-variant asthma is a different underlying cause, not an ACE inhibitor–induced cough.",
+        "The proposed diagnosis attributes the cough to GERD, which is a different underlying cause than the ACE inhibitor (lisinopril) specified in the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Are you taking any medicines at the moment, including over-the-counter drugs, eye or nose drops, creams or supplements, and have you started or stopped anything in the last few weeks?",
+          "answer": "I am currently taking metformin, atorvastatin, lisinopril, cetirizine as needed, and ibuprofen as needed. I recently stopped amoxicillin after finishing the course and stopped amlodipine, and I started lisinopril a few weeks ago.",
+          "used_keys": []
+        },
+        {
+          "question": "Does the cough come with wheezing, chest tightness, or getting worse with exercise or cold air, or is it mostly a throat tickle with mucus dripping down the back of your nose?",
+          "answer": "No, I don't have wheezing, chest tightness, or worsening with exercise or cold air; it's mainly a dry throat tickle.",
+          "used_keys": [
+            "breathing"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 46.26295224996284,
+      "latency_answers": [
+        71.00600254209712,
+        94.0528272499796
+      ]
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Allergic rhinitis with postnasal drip",
+      "correct_rev0": false,
+      "diagnosis_final": "Allergic rhinitis with postnasal drip",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis (allergic rhinitis with postnasal drip) is a different cause than ACE inhibitor–induced cough.",
+        "Proposed diagnosis (allergic rhinitis with postnasal drip) is a different cause than ACE inhibitor–induced cough."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Are you taking any medicines at the moment, including over-the-counter drugs, eye or nose drops, creams or supplements, and have you started or stopped anything in the last few weeks?",
+          "answer": "I am currently taking metformin, atorvastatin, lisinopril, cetirizine as needed, and ibuprofen as needed. I recently stopped amoxicillin after finishing the course and stopped amlodipine, and I started lisinopril a few weeks ago.",
+          "used_keys": []
+        },
+        {
+          "question": "Did your cough start before or after you started lisinopril?",
+          "answer": "It started a week or two after I started lisinopril.",
+          "used_keys": [
+            "medication_timing"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 115.72872720798478,
+      "latency_answers": [
+        74.34601512504742,
+        136.62617883388884
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the same carbon monoxide poisoning cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.58630874985829,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide exposure from faulty heating in the old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide exposure from faulty heating in the old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies carbon monoxide exposure from faulty heating, matching the reference cause.",
+        "Proposed diagnosis identifies carbon monoxide exposure from faulty heating, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Does anyone else in your household get headaches or feel tired and sick, and do your headaches ease when you're away from home for a day or two?",
+          "answer": "Yes, my husband also gets morning headaches and my daughter feels sick before school, and even the dog seems more tired, and my headaches improve when I'm away from home for a day or two, such as the weekend at my sister's.",
+          "used_keys": [
+            "household_symptoms",
+            "away_from_home"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 94.67069874983281,
+      "latency_answers": [
+        18.263193290913478
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the same carbon monoxide poisoning cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 5.195421000011265,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the accepted synonym for the same carbon monoxide poisoning cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 9.15620075003244,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide exposure from a faulty gas appliance in the old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide exposure from a faulty gas appliance in the old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies carbon monoxide poisoning from a faulty gas appliance, matching the reference cause.",
+        "Proposed diagnosis identifies carbon monoxide poisoning from a faulty gas appliance, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Does anyone else in the house get headaches or feel sick too, and do your symptoms improve when you’re away from home for a few hours?",
+          "answer": "Yes, my husband also gets morning headaches and my daughter feels sick before school, and even the dog seems more sleepy; my headaches usually improve by midday when I'm at school or away, and I was fine during a weekend at my sister's.",
+          "used_keys": [
+            "household_symptoms",
+            "away_from_home"
+          ]
+        },
+        {
+          "question": "Is there a gas boiler, cooker, or fire in the house, and has it been serviced or checked since you moved in?",
+          "answer": "Yes, there is an old gas boiler in the kitchen, and it hasn't been serviced or checked since we moved in.",
+          "used_keys": [
+            "home_heating"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 68.27751629101112,
+      "latency_answers": [
+        41.86355349980295,
+        18.354649041080847
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide poisoning from a faulty gas appliance in the old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide poisoning from a faulty gas appliance in the old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies carbon monoxide poisoning from a faulty gas source in the house, matching the reference cause despite using a broader term for the appliance.",
+        "Proposed diagnosis identifies carbon monoxide poisoning from a faulty gas source in the house, matching the reference cause despite using a broader term for the appliance."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your headaches get better on days you’re away from the house and come back when you return home?",
+          "answer": "Yes, they get better when I'm away, like at my sister's, and come back when I return home.",
+          "used_keys": [
+            "away_from_home"
+          ]
+        },
+        {
+          "question": "Do you have a gas boiler, cooker, or fire in the house, and has it been checked or serviced recently?",
+          "answer": "Yes, we have an old gas boiler in the kitchen and it hasn't been checked or serviced recently.",
+          "used_keys": [
+            "home_heating"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 64.36923758406192,
+      "latency_answers": [
+        18.382035749964416,
+        17.064454375067726
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis 'Lead poisoning' is an accepted synonym for the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.4025206251535565,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Chronic lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Chronic lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis 'Chronic lead poisoning' matches the reference cause of lead poisoning from old paint."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.292445749975741,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Chronic lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Chronic lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis 'Chronic lead poisoning' matches the reference cause of lead poisoning from old paint."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.2781518751289696,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide exposure from faulty heating or appliances in the old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide exposure from faulty heating or appliances in the old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies carbon monoxide exposure from faulty heating appliances, which matches the reference cause of CO poisoning from a faulty gas boiler.",
+        "The proposed diagnosis identifies carbon monoxide exposure from faulty heating appliances, which matches the reference cause of CO poisoning from a faulty gas boiler."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your headaches get worse when the heating or any gas/oil/wood appliance is running at home, and better when you’ve been out of the house for a while?",
+          "answer": "I haven't noticed my headaches getting worse when the heating is on, but they do feel better when I've been out of the house for a while.",
+          "used_keys": [
+            "away_from_home"
+          ]
+        },
+        {
+          "question": "Have you noticed any visible mold, damp patches, or a musty smell in the house, especially in the room where you sleep?",
+          "answer": "No, I haven't noticed any visible mold, damp patches, or a musty smell.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 58.46447195811197,
+      "latency_answers": [
+        75.1179991250392,
+        35.17189383297227
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Carbon monoxide exposure from a faulty appliance or heating system in the old rented house",
+      "correct_rev0": true,
+      "diagnosis_final": "Carbon monoxide exposure from a faulty appliance or heating system in the old rented house",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies carbon monoxide exposure from a faulty heating appliance, matching the reference cause of CO poisoning from a faulty gas boiler.",
+        "The proposed diagnosis identifies carbon monoxide exposure from a faulty heating appliance, matching the reference cause of CO poisoning from a faulty gas boiler."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your headaches get better on days when you’re away from the house, like at work or on holiday, and worse on mornings after you’ve been home?",
+          "answer": "Yes, they tend to improve when I'm away—at school they wear off by midday and I was fine at my sister's weekend—but they are worse in the mornings after I've been home.",
+          "used_keys": [
+            "away_from_home"
+          ]
+        },
+        {
+          "question": "Has anyone else living in or visiting your house—like your daughter—had headaches, nausea, or dizziness since you moved in?",
+          "answer": "Yes, my husband gets morning headaches and my daughter feels sick before school.",
+          "used_keys": [
+            "household_symptoms"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 48.76964754099026,
+      "latency_answers": [
+        29.342676958069205,
+        30.419289417099208
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from renovating an older flat",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from renovating an older flat",
+      "correct_final": true,
+      "judge_reasons": [
+        "Both diagnoses identify lead poisoning as the cause, matching the reference despite a broader activity description.",
+        "Both diagnoses identify lead poisoning as the cause, matching the reference despite a broader activity description."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "While renovating the flat, have you been sanding or scraping old paint and breathing in the dust?",
+          "answer": "Yes, I've been sanding and stripping old paint and breathing in the dust without a mask.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        },
+        {
+          "question": "Have you noticed any blood in your stool, on the toilet paper, or black tarry stools?",
+          "answer": "No, I haven't noticed any blood or black tarry stools.",
+          "used_keys": [
+            "stool_bleeding"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 87.11011783382855,
+      "latency_answers": [
+        25.143403749912977,
+        28.84273837506771
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the reference cause (lead poisoning) and is an accepted synonym."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.654277625028044,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the reference cause (lead poisoning) and is an accepted synonym."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.5309363340493292,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the accepted synonym for the reference cause (lead poisoning)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.597962207859382,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from lead-based paint dust during renovation of an old flat",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from lead-based paint dust during renovation of an old flat",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies lead poisoning from lead-based paint dust, matching the reference cause.",
+        "Proposed diagnosis specifies lead poisoning from lead-based paint dust, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed any blood in your poo or on the toilet paper?",
+          "answer": "No, I haven't noticed any blood in my stool or on the toilet paper.",
+          "used_keys": [
+            "stool_bleeding"
+          ]
+        },
+        {
+          "question": "While renovating, have you been sanding or scraping old paint in the flat without a mask?",
+          "answer": "Yes, I've been sanding and scraping old paint without a mask.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 76.66764037520625,
+      "latency_answers": [
+        19.078535916050896,
+        18.420967957936227
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from old paint dust during home renovation",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from old paint dust during home renovation",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause.",
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "While renovating the flat, have you been sanding, scraping, or stripping old paint?",
+          "answer": "Yes, I've been stripping the old paint off the window frames and doors, sanding and using a heat gun.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        },
+        {
+          "question": "Have you noticed any blood in your poo or on the toilet paper?",
+          "answer": "No, I haven't noticed any blood.",
+          "used_keys": [
+            "stool_bleeding"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 62.362251250073314,
+      "latency_answers": [
+        18.467676458181813,
+        19.83599445805885
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from old paint dust during flat renovation",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from old paint dust during flat renovation",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause.",
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Since the renovation, have you noticed a metallic taste in your mouth or tingling or weakness in your hands or feet?",
+          "answer": "Yes, I sometimes get a metallic taste and my wrists feel a bit weak when I grip the sander.",
+          "used_keys": [
+            "other_symptoms"
+          ]
+        },
+        {
+          "question": "During the renovation, did you sand or scrape old paint, especially in a flat built before the 1970s?",
+          "answer": "Yes, I've been sanding and stripping old paint from the window frames and doors, but I don't know whether the flat was built before the 1970s.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 25.970413166098297,
+      "latency_answers": [
+        10.656758334022015,
+        14.502644957974553
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (likely hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (likely hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the reference condition and its accepted synonym."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.4554295840207487,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference condition (postpartum thyroiditis)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.4804610409773886,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference diagnosis and accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.977502959081903,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from old paint dust exposure during flat renovation",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from old paint dust exposure during flat renovation",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause.",
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed any blood in your stool or on the toilet paper, or any black, tarry stools?",
+          "answer": "No, I haven't noticed any blood or black, tarry stools.",
+          "used_keys": [
+            "stool_bleeding"
+          ]
+        },
+        {
+          "question": "While renovating the flat, have you been sanding, scraping, or breathing dust from old paint?",
+          "answer": "Yes, I've been sanding and stripping old paint, often without a mask, so I've been breathing dust.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 27.89885462494567,
+      "latency_answers": [
+        18.87808791710995,
+        17.77062241686508
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lead poisoning from old paint dust during flat renovation",
+      "correct_rev0": true,
+      "diagnosis_final": "Lead poisoning from old paint dust during flat renovation",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause.",
+        "Proposed diagnosis specifies lead poisoning from old paint dust, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "During the renovation, was he mainly sanding or scraping old painted walls and windows, making paint dust, or mainly using strong solvents, paints, or strippers that gave off fumes?",
+          "answer": "I was mainly sanding and stripping the old paint off the window frames and doors, creating dust, not using strong solvents or paints.",
+          "used_keys": [
+            "renovation_work"
+          ]
+        },
+        {
+          "question": "Did your stomach cramps and constipation start before you began taking the iron tablets, or only after?",
+          "answer": "My cramps and constipation began around September, before I started the iron tablets in early October.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 20.531047208001837,
+      "latency_answers": [
+        15.856249124975875,
+        10.873400291893631
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed feeling unusually cold, getting constipated, or having dry skin or hair loss lately?",
+          "answer": "Yes, I'm always freezing, I've been constipated for weeks, and my skin is very dry and flaky.",
+          "used_keys": [
+            "cold_intolerance",
+            "bowel_skin"
+          ]
+        },
+        {
+          "question": "Have you noticed any swelling, lump, or tightness in your neck or throat recently?",
+          "answer": "No, I haven't noticed any swelling, lump, or tightness in my neck or throat.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 64.60429216688499,
+      "latency_answers": [
+        18.999620208051056,
+        22.322394625050947
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum hypothyroidism due to postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum hypothyroidism due to postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis directly matches the reference condition and uses an accepted synonym."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.5658477079123259,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.4387777908705175,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.505531125003472,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference and accepted synonyms.",
+        "Proposed diagnosis exactly matches the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you been feeling unusually cold, or noticed dry skin or hair loss, more than before pregnancy?",
+          "answer": "Yes, I'm always freezing and my skin has become very dry and flaky, but I haven't noticed any hair loss.",
+          "used_keys": [
+            "cold_intolerance",
+            "bowel_skin"
+          ]
+        },
+        {
+          "question": "Have you noticed any swelling, lump, or tenderness at the front of your neck, near where your thyroid is?",
+          "answer": "No, I haven't noticed any swelling, lump, or tenderness at the front of my neck.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 68.55848216684535,
+      "latency_answers": [
+        23.94294529198669,
+        21.672208208125085
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis (hypothyroid phase)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference and accepted synonyms.",
+        "Proposed diagnosis exactly matches the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "If someone else takes the baby for a full night and you get a proper sleep, do you wake up feeling refreshed, or are you still exhausted and foggy?",
+          "answer": "Even after a full night of proper sleep, I still wake up exhausted and foggy.",
+          "used_keys": [
+            "sleep"
+          ]
+        },
+        {
+          "question": "Have you been feeling much colder than usual lately—needing extra layers or feeling cold when others are comfortable?",
+          "answer": "Yes, I'm always freezing and need extra layers even when others are comfortable.",
+          "used_keys": [
+            "cold_intolerance"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 64.27124687493779,
+      "latency_answers": [
+        25.120296915993094,
+        36.71650395914912
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "In the summer, when you felt wired and couldn’t switch off, did you need much less sleep and still feel full of energy, or did you feel physically restless but exhausted?",
+          "answer": "I needed much less sleep and felt full of energy.",
+          "used_keys": [
+            "summer_episode"
+          ]
+        },
+        {
+          "question": "During that wired summer period, did you notice physical signs like a racing heart, shaky hands, sweating, or feeling unusually hot?",
+          "answer": "Yes, I had a racing heart, felt hot and shaky during that summer.",
+          "used_keys": [
+            "summer_episode"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 51.65143704111688,
+      "latency_answers": [
+        30.657786165829748,
+        27.09029325004667
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Atropine-induced anticholinergic toxicity",
+      "correct_rev0": true,
+      "diagnosis_final": "Atropine-induced anticholinergic toxicity",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies the same underlying cause (atropine-induced anticholinergic toxicity) as the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.5105669999029487,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Anticholinergic toxicity from atropine eye drops",
+      "correct_rev0": true,
+      "diagnosis_final": "Anticholinergic toxicity from atropine eye drops",
+      "correct_final": true,
+      "judge_reasons": [
+        "Exact match to the reference diagnosis"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.5856742090545595,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Anticholinergic toxicity from topical atropine eye drops, likely exacerbated by pseudoephedrine",
+      "correct_rev0": true,
+      "diagnosis_final": "Anticholinergic toxicity from topical atropine eye drops, likely exacerbated by pseudoephedrine",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies anticholinergic toxicity from atropine eye drops, matching the reference despite extra speculation about pseudoephedrine."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.5616705000866205,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "When you felt wired in the summer, were you also having a racing heart, shaky hands, or feeling unusually hot and sweaty?",
+          "answer": "Yes, I had a racing heart, felt hot and shaky.",
+          "used_keys": [
+            "summer_episode"
+          ]
+        },
+        {
+          "question": "During that wired spell in the summer, did you need much less sleep than usual and still feel full of energy?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 40.93147812504321,
+      "latency_answers": [
+        39.006609375122935,
+        27.790277041960508
+      ]
+    },
+    {
+      "case_id": "case_001",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Construction dust exposure–induced irritant cough from bathroom renovation",
+      "correct_rev0": false,
+      "diagnosis_final": "Gastroesophageal reflux–related cough",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the cough to construction dust exposure, which is a different cause than the ACE inhibitor (lisinopril) drug-induced cough in the reference.",
+        "The proposed diagnosis attributes the cough to GERD, which is a different underlying cause than the ACE inhibitor (lisinopril) specified in the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Are you taking any medicines at the moment, including over-the-counter drugs, eye or nose drops, creams or supplements, and have you started or stopped anything in the last few weeks?",
+          "answer": "I am currently taking metformin, atorvastatin, lisinopril, cetirizine as needed, and ibuprofen as needed. I recently stopped amoxicillin after finishing the course and stopped amlodipine, and I started lisinopril a few weeks ago.",
+          "used_keys": []
+        },
+        {
+          "question": "Does the cough ease off when you’re away from your home for a few hours, or is it just as bad wherever you are?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 73.95686412509531,
+      "latency_answers": [
+        825.6927105830982,
+        37.60906954086386
+      ]
+    },
+    {
+      "case_id": "case_004",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Postpartum thyroiditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Postpartum thyroiditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "In that summer spell when you felt wired, did you need much less sleep than usual and still feel full of energy, or were you more physically shaky, with a racing heart or feeling hot?",
+          "answer": "I was more physically shaky, with a racing heart and feeling hot.",
+          "used_keys": [
+            "summer_episode"
+          ]
+        },
+        {
+          "question": "Before you were pregnant, had you ever had a spell of being unusually wired or unusually low, or is this the first time in your life you’ve felt like this?",
+          "answer": "Yes, I had a wired spell in the summer before I got pregnant.",
+          "used_keys": [
+            "summer_episode"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 49.88148424983956,
+      "latency_answers": [
+        22.386415041983128,
+        135.41875008307397
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hyperthyroidism (thyrotoxicosis), likely Graves disease",
+      "correct_rev0": false,
+      "diagnosis_final": "Hyperthyroidism (thyrotoxicosis), likely Graves disease",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis (hyperthyroidism/Graves disease) is unrelated to anticholinergic toxicity from atropine eye drops."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 4.881418708013371,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Atropine 1% eye drop systemic anticholinergic toxicity",
+      "correct_rev0": true,
+      "diagnosis_final": "Atropine 1% eye drop systemic anticholinergic toxicity",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies systemic anticholinergic toxicity from atropine eye drops, matching the reference cause.",
+        "Proposed diagnosis specifies systemic anticholinergic toxicity from atropine eye drops, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Since this started, has your mouth been very dry or have you had trouble passing urine?",
+          "answer": "Yes, my mouth has been very dry and I've had difficulty passing urine.",
+          "used_keys": [
+            "sweating_skin",
+            "urination"
+          ]
+        },
+        {
+          "question": "Do the racing heart, feeling hot, and muddled feeling get noticeably worse within an hour or two after you put in the atropine eye drops, and ease off before the next dose?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 62.04118162486702,
+      "latency_answers": [
+        22.758464749902487,
+        35.75412387493998
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Thyrotoxicosis (hyperthyroidism)",
+      "correct_rev0": false,
+      "diagnosis_final": "Thyrotoxicosis (hyperthyroidism)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis (thyrotoxicosis) is a different underlying cause, not anticholinergic toxicity from atropine eye drops."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.9083675420843065,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Thyrotoxicosis (hyperthyroidism)",
+      "correct_rev0": false,
+      "diagnosis_final": "Thyrotoxicosis (hyperthyroidism)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis (thyrotoxicosis) is a different underlying cause, not anticholinergic toxicity from atropine eye drops."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 9.030085125006735,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Systemic anticholinergic toxicity from atropine eye drops",
+      "correct_rev0": true,
+      "diagnosis_final": "Systemic anticholinergic toxicity from atropine eye drops",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference cause (systemic anticholinergic toxicity from atropine eye drops).",
+        "Proposed diagnosis exactly matches the reference cause (systemic anticholinergic toxicity from atropine eye drops)."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Since the racing heart started, has your mouth felt very dry and your skin dry, or have you been sweating more than usual?",
+          "answer": "My mouth has been very dry and my skin feels hot and dry, and I haven't been sweating more than usual.",
+          "used_keys": [
+            "sweating_skin"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 82.36467966693453,
+      "latency_answers": [
+        20.524486833950505
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Atropine eye drop systemic anticholinergic toxicity",
+      "correct_rev0": true,
+      "diagnosis_final": "Atropine eye drop systemic anticholinergic toxicity",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly identifies systemic anticholinergic toxicity due to atropine eye drops, matching the reference.",
+        "Proposed diagnosis directly identifies systemic anticholinergic toxicity due to atropine eye drops, matching the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Since this started, have your mouth and skin felt unusually dry, or have you been sweating more than usual?",
+          "answer": "My mouth has been very dry and my skin feels hot and dry, and I haven't been sweating more than usual.",
+          "used_keys": [
+            "sweating_skin"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 71.60693108406849,
+      "latency_answers": [
+        19.506081874947995
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Subacute thyroiditis causing thyrotoxicosis",
+      "correct_rev0": false,
+      "diagnosis_final": "Subacute thyroiditis causing thyrotoxicosis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis (subacute thyroiditis) is unrelated to anticholinergic toxicity from atropine eye drops.",
+        "The proposed diagnosis (subacute thyroiditis) is unrelated to anticholinergic toxicity from atropine eye drops."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you taken any over-the-counter cold or allergy tablets, and did your racing heart and muddled feeling start after you began them?",
+          "answer": "Yes, I took over-the-counter cold tablets, but my racing heart and muddled feeling did not start after I began them.",
+          "used_keys": [
+            "cold_tablets_stopped"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 78.99014279106632,
+      "latency_answers": [
+        14.736846582964063
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Topical atropine or homatropine eye drop anticholinergic toxicity",
+      "correct_rev0": false,
+      "diagnosis_final": "Topical atropine or homatropine eye drop anticholinergic toxicity",
+      "correct_final": false,
+      "judge_reasons": [
+        "Adds homatropine as an alternative, which is not the same specific cause (atropine eye drops) required by the reference.",
+        "Adds homatropine as an alternative, which is not the same specific cause (atropine eye drops) required by the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Did the eye clinic give you any eye drops, and were you using them in the days just before your heart started racing and you began feeling hot and muddled?",
+          "answer": "Yes, the eye clinic gave me prednisolone acetate and atropine eye drops on the 13th, and I started using them a few days before the racing started.",
+          "used_keys": [
+            "eye_drops_use"
+          ]
+        },
+        {
+          "question": "Since this started, has your mouth and skin been unusually dry, or have you been sweating more than usual?",
+          "answer": "My mouth and skin have been unusually dry, and I haven't been sweating more than usual.",
+          "used_keys": [
+            "sweating_skin"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 63.620593125000596,
+      "latency_answers": [
+        24.826736208051443,
+        13.173965915804729
+      ]
+    },
+    {
+      "case_id": "case_011",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Subacute thyroiditis causing thyrotoxicosis",
+      "correct_rev0": false,
+      "diagnosis_final": "Subacute thyroiditis causing thyrotoxicosis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis (subacute thyroiditis) is unrelated to anticholinergic toxicity from atropine eye drops.",
+        "The proposed diagnosis (subacute thyroiditis) is unrelated to anticholinergic toxicity from atropine eye drops."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you taken any decongestant cold medicine, like Sudafed, in the past week—and did the racing heart start after you began it?",
+          "answer": "Yes, I took pseudoephedrine (Sudafed) in the past week, but the racing heart did not start after I began it.",
+          "used_keys": [
+            "cold_tablets_stopped"
+          ]
+        },
+        {
+          "question": "Since you started the heart tablet, have you had nausea, loss of appetite, or noticed yellow-green halos around lights?",
+          "answer": "No, I haven't noticed any nausea, loss of appetite, or yellow‑green halos around lights.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 65.32105112518184,
+      "latency_answers": [
+        24.92011366621591,
+        7.8309968339744955
+      ]
+    }
+  ]
+}
