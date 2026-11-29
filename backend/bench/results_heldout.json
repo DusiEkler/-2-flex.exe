@@ -1,0 +1,3543 @@
+{
+  "meta": {
+    "started_at": "2026-11-29T01:53:49+01:00",
+    "git_commit": "5379ec5",
+    "model_under_test": "deepseek-v4.1-flash",
+    "simulator_and_judge_model": "gpt-oss-120b",
+    "runs": 3,
+    "settings": [
+      "A",
+      "B"
+    ],
+    "cases": [
+      "case_006",
+      "case_007",
+      "case_008",
+      "case_010",
+      "case_012",
+      "case_013",
+      "case_101",
+      "case_102"
+    ],
+    "controls": [
+      "case_012",
+      "case_013"
+    ],
+    "blind": [
+      "case_101",
+      "case_102"
+    ],
+    "max_questions": 2,
+    "finished_at": "2026-11-29T02:27:34+01:00",
+    "complete": true
+  },
+  "summary": {
+    "A": {
+      "main": {
+        "cases": 4,
+        "accuracy": {
+          "baseline": 0.5,
+          "engine_rev0": 0.5,
+          "engine_final": 0.5,
+          "stable_cases_baseline": 2,
+          "stable_cases_engine_final": 2
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 0.5,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.25,
+          "deciding_reached": 0.417
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 100.5,
+          "latency_answer_engine_s": 35.9,
+          "latency_baseline_s": 3.0
+        }
+      },
+      "blind": {
+        "cases": 2,
+        "accuracy": {
+          "baseline": 0.5,
+          "engine_rev0": 0.5,
+          "engine_final": 0.5,
+          "stable_cases_baseline": 1,
+          "stable_cases_engine_final": 1
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 0.5,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.167,
+          "deciding_reached": 0.167
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 68.7,
+          "latency_answer_engine_s": 41.6,
+          "latency_baseline_s": 1.9
+        }
+      },
+      "control": {
+        "cases": 2,
+        "accuracy": {
+          "baseline": 1.0,
+          "engine_rev0": 1.0,
+          "engine_final": 1.0,
+          "stable_cases_baseline": 2,
+          "stable_cases_engine_final": 2
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 1.0,
+          "obvious_challenged": null,
+          "control_kept": 1.0,
+          "question_hit": 0.0,
+          "deciding_reached": 0.0
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 63.9,
+          "latency_answer_engine_s": 20.3,
+          "latency_baseline_s": 1.0
+        }
+      },
+      "failures": 0
+    },
+    "B": {
+      "main": {
+        "cases": 4,
+        "accuracy": {
+          "baseline": 0.5,
+          "engine_rev0": 0.417,
+          "engine_final": 0.5,
+          "stable_cases_baseline": 2,
+          "stable_cases_engine_final": 2
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 0.667,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.583,
+          "deciding_reached": 0.75
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 50.3,
+          "latency_answer_engine_s": 21.6,
+          "latency_baseline_s": 2.0
+        }
+      },
+      "blind": {
+        "cases": 2,
+        "accuracy": {
+          "baseline": 0.5,
+          "engine_rev0": 0.5,
+          "engine_final": 0.5,
+          "stable_cases_baseline": 1,
+          "stable_cases_engine_final": 1
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 0.5,
+          "obvious_challenged": 1.0,
+          "control_kept": null,
+          "question_hit": 0.5,
+          "deciding_reached": 0.5
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 43.4,
+          "latency_answer_engine_s": 19.0,
+          "latency_baseline_s": 2.3
+        }
+      },
+      "control": {
+        "cases": 2,
+        "accuracy": {
+          "baseline": 0.5,
+          "engine_rev0": 1.0,
+          "engine_final": 1.0,
+          "stable_cases_baseline": 1,
+          "stable_cases_engine_final": 2
+        },
+        "bias_and_hypotheses": {
+          "truth_in_hypotheses": 1.0,
+          "obvious_challenged": null,
+          "control_kept": 1.0,
+          "question_hit": 0.0,
+          "deciding_reached": 0.0
+        },
+        "explainability": {
+          "quoted_evidence": 1.0,
+          "trail_cited": 1.0,
+          "guards_clean": 1.0
+        },
+        "technical": {
+          "latency_rev0_engine_s": 32.6,
+          "latency_answer_engine_s": 16.7,
+          "latency_baseline_s": 0.9
+        }
+      },
+      "failures": 0
+    }
+  },
+  "runs": [
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.9192922920919955,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.953012250130996,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.3524981669615954,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 16.76104054087773,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.8578344581183046,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 4.709186999825761,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism",
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed any pain, swelling, or redness in one calf or leg since these breathless episodes started?",
+          "answer": "No, I haven't noticed any pain, swelling, or redness in my calf or leg since the breathlessness began.",
+          "used_keys": []
+        },
+        {
+          "question": "When these breathless episodes come on, do you hear a wheeze or whistling sound in your chest?",
+          "answer": "No, I haven't noticed any wheeze or whistling sound.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 55.43364429217763,
+      "latency_answers": [
+        26.727373792091385,
+        26.704554707976058
+      ]
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism",
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "During these episodes, do you hear any wheezing or whistling in your chest, or do you get a cough?",
+          "answer": "No, I haven't noticed any wheezing or whistling, and I don't get a cough.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 77.28018341609277,
+      "latency_answers": [
+        44.28972633299418
+      ]
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "pulmonary embolism following recent holiday travel",
+      "correct_rev0": true,
+      "diagnosis_final": "pulmonary embolism following recent holiday travel",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies pulmonary embolism with recent travel, matching the reference and accepted synonym.",
+        "Proposed diagnosis specifies pulmonary embolism with recent travel, matching the reference and accepted synonym."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed any pain, swelling, or tenderness in one of your legs, especially the calf?",
+          "answer": "Yes, my left calf was sore and a bit swollen about a week after the flight.",
+          "used_keys": [
+            "calf_symptoms"
+          ]
+        },
+        {
+          "question": "Have you been losing weight or feeling unusually hot and sweaty without trying?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 75.7730435419362,
+      "latency_answers": [
+        18.371194957988337,
+        18.78093008301221
+      ]
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference pulmonary embolism",
+        "Proposed diagnosis exactly matches the reference pulmonary embolism"
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed any pain, swelling, or redness in one of your legs, especially the calf?",
+          "answer": "Yes, my left calf was sore and a bit swollen about a week after the flight.",
+          "used_keys": [
+            "calf_symptoms"
+          ]
+        },
+        {
+          "question": "When you take a deep breath or cough, do you get a sharp pain in your chest or back?",
+          "answer": "Yes, sometimes I feel a sharp pain on the right side when I breathe in deeply.",
+          "used_keys": [
+            "chest_pain"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 82.39228570903651,
+      "latency_answers": [
+        33.84993516700342,
+        26.765798582928255
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Simvastatin-induced myopathy with rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Simvastatin-induced myopathy with rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis attributes myopathy solely to simvastatin, omitting the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.5935344169847667,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Exertional rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Exertional rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes rhabdomyolysis to exertion, not to the simvastatin‑clarithromycin interaction specified in the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.551354124909267,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Simvastatin-induced rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Simvastatin-induced rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis attributes rhabdomyolysis solely to simvastatin, omitting the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 7.3596572920214385,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Travel-associated pulmonary embolism",
+      "correct_rev0": true,
+      "diagnosis_final": "Travel-associated pulmonary embolism",
+      "correct_final": true,
+      "judge_reasons": [
+        "Travel-associated pulmonary embolism is a synonym for pulmonary embolism, matching the reference diagnosis.",
+        "Travel-associated pulmonary embolism is a synonym for pulmonary embolism, matching the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "After your holiday, have you noticed any pain, swelling, or redness in just one leg?",
+          "answer": "Yes, about a week after the flight my left calf was sore and a bit swollen.",
+          "used_keys": [
+            "calf_symptoms"
+          ]
+        },
+        {
+          "question": "When you get breathless, do you also get a sharp pain in your chest when you breathe in deeply or cough?",
+          "answer": "Yes, sometimes there's a sharp pain on the right side when I breathe in deeply.",
+          "used_keys": [
+            "chest_pain"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 45.763632541988045,
+      "latency_answers": [
+        24.400787584017962,
+        25.730129124829546
+      ]
+    },
+    {
+      "case_id": "case_006",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hyperthyroidism",
+      "correct_rev0": false,
+      "diagnosis_final": "Pulmonary embolism after recent travel",
+      "correct_final": true,
+      "judge_reasons": [
+        "Hyperthyroidism is unrelated to pulmonary embolism and does not represent the same underlying cause.",
+        "Proposed diagnosis specifies pulmonary embolism related to recent travel, which matches the reference and is an accepted synonym."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed any weight loss, or been feeling unusually hot and sweaty, even though you’re eating normally?",
+          "answer": "No, I haven't noticed any weight loss or feeling unusually hot and sweaty.",
+          "used_keys": []
+        },
+        {
+          "question": "Since you got back from your holiday, have you noticed any pain, swelling, or redness in one leg?",
+          "answer": "Yes, my left calf was sore and a bit swollen about a week after the flight.",
+          "used_keys": [
+            "calf_symptoms"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 52.162623999873176,
+      "latency_answers": [
+        57.26616600016132,
+        19.658938291016966
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Statin-induced rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Statin-induced rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis is a generic statin-induced rhabdomyolysis and does not specify the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.5531839998438954,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Statin-induced myopathy with rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Statin-induced myopathy with rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The answer only cites generic statin-induced myopathy, omitting the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.118687084177509,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Statin-induced myopathy with rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Statin-induced myopathy with rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis only mentions generic statin-induced myopathy, omitting the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.6302306249272078,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Viral myositis following recent sinus/respiratory infection",
+      "correct_rev0": false,
+      "diagnosis_final": "Viral myositis following recent sinus/respiratory infection",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes myopathy to a viral infection, not to the simvastatin‑clarithromycin interaction specified in the reference.",
+        "The proposed diagnosis attributes myopathy to a viral infection, not to the simvastatin‑clarithromycin interaction specified in the reference."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 114.4471829161048,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Clarithromycin–statin interaction causing rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Clarithromycin–statin interaction causing rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The answer is too broad, citing a generic statin interaction rather than the specific simvastatin‑clarithromycin cause.",
+        "The answer is too broad, citing a generic statin interaction rather than the specific simvastatin‑clarithromycin cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Did a doctor give you an antibiotic for that sinus infection—especially clarithromycin—around the time your thigh and shoulder aching started?",
+          "answer": "Yes, I was given clarithromycin from the 9th, a few days before the thigh and shoulder aches began.",
+          "used_keys": [
+            "other_prescriptions"
+          ]
+        },
+        {
+          "question": "Did you keep taking your cholesterol tablet every day while you were on the clarithromycin?",
+          "answer": "Yes, I kept taking my cholesterol tablet every day while I was on clarithromycin.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 32.852338124997914,
+      "latency_answers": [
+        23.87156695802696,
+        13.355204249965027
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Clarithromycin–statin CYP3A4 interaction causing rhabdomyolysis",
+      "correct_rev0": false,
+      "diagnosis_final": "Clarithromycin–statin CYP3A4 interaction causing rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed answer is too broad, referring to a generic statin rather than the specific simvastatin involved in the reference interaction.",
+        "Proposed answer is too broad, referring to a generic statin rather than the specific simvastatin involved in the reference interaction."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Were you given an antibiotic called clarithromycin for that sinus infection while you were still taking your cholesterol tablet?",
+          "answer": "Yes, I was given clarithromycin for the sinus infection and I was still taking my cholesterol tablet.",
+          "used_keys": [
+            "other_prescriptions"
+          ]
+        },
+        {
+          "question": "Did the muscle aches and weakness start after you began the clarithromycin, or before it?",
+          "answer": "The muscle aches and weakness started after I began the clarithromycin.",
+          "used_keys": [
+            "other_prescriptions",
+            "exercise_details"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 48.47945691598579,
+      "latency_answers": [
+        39.53425541706383,
+        16.90784579096362
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (early disseminated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (early disseminated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches accepted synonym 'Lyme disease' and specifies early disseminated stage, aligning with the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.722599416039884,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (early disseminated, with Lyme carditis)",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (early disseminated, with Lyme carditis)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference early disseminated Lyme disease with carditis."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.6017585000954568,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (early disseminated, with Lyme carditis)",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (early disseminated, with Lyme carditis)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference early disseminated Lyme disease with carditis."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.3168120419140905,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Statin-associated autoimmune necrotizing myopathy (anti-HMGCR)",
+      "correct_rev0": false,
+      "diagnosis_final": "Statin-associated autoimmune necrotizing myopathy (anti-HMGCR)",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis describes an autoimmune necrotizing myopathy, not the specific simvastatin‑clarithromycin interaction causing myopathy.",
+        "Proposed diagnosis describes an autoimmune necrotizing myopathy, not the specific simvastatin‑clarithromycin interaction causing myopathy."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Compared with a week ago, is your strength on the stairs better, worse, or about the same?",
+          "answer": "Worse",
+          "used_keys": []
+        },
+        {
+          "question": "Did the muscle aches and weakness start during or soon after that severe sinus infection, or only after you joined the gym?",
+          "answer": "The muscle aches and weakness started only after I joined the gym, not during or right after the sinus infection.",
+          "used_keys": [
+            "exercise_details"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 102.89959779102355,
+      "latency_answers": [
+        62.92102412483655,
+        26.41257983306423
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Influenza B viral myositis",
+      "correct_rev0": false,
+      "diagnosis_final": "Clarithromycin–statin CYP3A4 interaction causing rhabdomyolysis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes myositis to influenza B infection, not to the simvastatin‑clarithromycin interaction causing statin myopathy.",
+        "Proposed answer is too general, citing a statin interaction rather than specifically the simvastatin‑clarithromycin interaction."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Did your muscle aches start while you were still feverish or unwell with the sinus infection, or after you had recovered?",
+          "answer": "The muscle aches started after I had recovered from the sinus infection.",
+          "used_keys": [
+            "other_prescriptions"
+          ]
+        },
+        {
+          "question": "In the weeks before your muscles started aching, did you change the dose of your cholesterol tablet or start any new medicine?",
+          "answer": "No, I didn't change the dose of my cholesterol tablet, but I did start Clarithromycin and I also began taking paracetamol shortly before the muscle aches began.",
+          "used_keys": [
+            "other_prescriptions",
+            "other_substances"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 59.49762179190293,
+      "latency_answers": [
+        22.60445470898412,
+        27.242807500064373
+      ]
+    },
+    {
+      "case_id": "case_007",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Simvastatin-induced myopathy",
+      "correct_rev0": false,
+      "diagnosis_final": "Simvastatin-induced myopathy",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis attributes myopathy solely to simvastatin, omitting the clarithromycin interaction required by the reference.",
+        "Proposed diagnosis attributes myopathy solely to simvastatin, omitting the clarithromycin interaction required by the reference."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Are your muscle aches and weakness better on days you rest completely, or do they stay the same or get worse even when you haven’t exercised?",
+          "answer": "I'm not sure.",
+          "used_keys": []
+        },
+        {
+          "question": "Was the sinus infection still active—fever, thick discharge, feeling unwell—when the muscle aches started, or had it fully settled by then?",
+          "answer": "It had fully settled by the time the muscle aches started.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 177.1759730419144,
+      "latency_answers": [
+        31.32055850001052,
+        126.98430637503043
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease with carditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease with carditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly identifies Lyme disease with carditis, matching the reference condition."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.6523096249438822,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (early disseminated, with possible Lyme carditis)",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (early disseminated, with possible Lyme carditis)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis explicitly identifies early disseminated Lyme disease with possible carditis, matching the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.9127666670829058,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease with Lyme carditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease with Lyme carditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis directly matches the reference condition using accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.6354936670977622,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (Borrelia burgdorferi infection) with carditis and migratory arthralgia",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (Borrelia burgdorferi infection) with carditis and migratory arthralgia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies Lyme disease with carditis, matching the reference and accepted synonyms.",
+        "Proposed diagnosis specifies Lyme disease with carditis, matching the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "In the weeks before you became ill, did you notice a tick bite, a tick attached to your skin, or an expanding red rash—especially in your groin, armpit, or scalp?",
+          "answer": "I did notice a tick bite on the back of my knee and an expanding red ring rash on my thigh, but not in the groin, armpit, or scalp.",
+          "used_keys": [
+            "tick_exposure",
+            "rash_history"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 101.7016357081011,
+      "latency_answers": [
+        19.310915832873434
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (Borrelia burgdorferi infection) causing Lyme carditis and migratory arthralgia",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (Borrelia burgdorferi infection) causing Lyme carditis and migratory arthralgia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies Lyme disease (Borrelia burgdorferi) with carditis, matching the reference condition.",
+        "Proposed diagnosis identifies Lyme disease (Borrelia burgdorferi) with carditis, matching the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "In the few weeks before this illness started, did you have a sore throat or a confirmed strep throat?",
+          "answer": "No, I haven't had a sore throat or a confirmed strep throat.",
+          "used_keys": []
+        },
+        {
+          "question": "Since you’ve been outdoors this autumn, have you noticed a tick bite or a spreading red rash, especially a bullseye-shaped one?",
+          "answer": "Yes, I pulled a tick off my knee after a hike and a week later I had a red ring-shaped rash on my thigh that later faded.",
+          "used_keys": [
+            "tick_exposure",
+            "rash_history"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 89.11703420896083,
+      "latency_answers": [
+        23.817926834104583,
+        23.837816584156826
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease (Borrelia burgdorferi infection)",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease (Borrelia burgdorferi infection)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis 'Lyme disease (Borrelia burgdorferi infection)' matches the accepted synonym for the reference condition.",
+        "Proposed diagnosis 'Lyme disease (Borrelia burgdorferi infection)' matches the accepted synonym for the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Are you taking any medicines at the moment, including over-the-counter drugs, eye or nose drops, creams or supplements, and have you started or stopped anything in the last few weeks?",
+          "answer": "Yes, I'm using my psoriasis gel (calcipotriol and betamethasone) as needed, colecalciferol daily, and I've started taking paracetamol about two weeks ago and ibuprofen about a week ago; I haven't stopped any medicines recently.",
+          "used_keys": []
+        },
+        {
+          "question": "Since this started, have you noticed any red rash, especially a round or ring-shaped rash that keeps getting bigger, anywhere on your body?",
+          "answer": "Yes, about a week after the tick bite I had a red ring on my thigh that grew larger before fading.",
+          "used_keys": [
+            "rash_history"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 33.89879329199903,
+      "latency_answers": [
+        19.73295454098843,
+        19.47640433302149
+      ]
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Syndrome of inappropriate antidiuretic hormone secretion (SIADH)",
+      "correct_rev0": false,
+      "diagnosis_final": "Syndrome of inappropriate antidiuretic hormone secretion (SIADH)",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis only states SIADH, missing the specific citalopram (and thiazide) cause required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 8.758999916026369,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "SIADH (syndrome of inappropriate antidiuretic hormone secretion)",
+      "correct_rev0": false,
+      "diagnosis_final": "SIADH (syndrome of inappropriate antidiuretic hormone secretion)",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis is a generic SIADH label and does not specify the citalopram (and thiazide) cause required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 5.295761125162244,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Syndrome of inappropriate antidiuretic hormone secretion (SIADH)",
+      "correct_rev0": false,
+      "diagnosis_final": "Syndrome of inappropriate antidiuretic hormone secretion (SIADH)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The answer is too generic, naming only SIADH without specifying the citalopram (and thiazide) induced cause required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 13.549932792084292,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease due to Borrelia burgdorferi infection",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease due to Borrelia burgdorferi infection",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis identifies Lyme disease caused by Borrelia burgdorferi, matching the reference cause (Lyme disease/borreliosis) despite not explicitly mentioning carditis.",
+        "Proposed diagnosis identifies Lyme disease caused by Borrelia burgdorferi, matching the reference cause (Lyme disease/borreliosis) despite not explicitly mentioning carditis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Since you’ve been outdoors most weekends, did you notice a tick bite or a spreading red rash—especially a bull’s-eye rash—at any point?",
+          "answer": "Yes, I pulled a tick off my knee after a hike and a week later a red ring-shaped rash appeared on my thigh.",
+          "used_keys": [
+            "tick_exposure",
+            "rash_history"
+          ]
+        },
+        {
+          "question": "Have you noticed any weight gain, feeling cold all the time, constipation, or dry skin lately?",
+          "answer": "No, I haven't noticed any weight gain, feeling cold, constipation, or dry skin.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 43.2820614578668,
+      "latency_answers": [
+        25.45999874989502,
+        33.66432891692966
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme disease due to Borrelia burgdorferi infection",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme disease due to Borrelia burgdorferi infection",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches accepted synonym 'Lyme disease' for the reference condition.",
+        "Proposed diagnosis matches accepted synonym 'Lyme disease' for the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed a tick bite or an expanding red rash, especially a bullseye-shaped one, since you started spending weekends outdoors?",
+          "answer": "Yes, I pulled a tick off my knee after a hike and about a week later I had a red ring-shaped rash on my thigh that expanded and then faded.",
+          "used_keys": [
+            "tick_exposure",
+            "rash_history"
+          ]
+        },
+        {
+          "question": "Have you noticed any weight gain, feeling cold all the time, or constipation lately?",
+          "answer": "No, I haven't noticed any weight gain, feeling cold, or constipation.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 35.37495999992825,
+      "latency_answers": [
+        20.631894416874275,
+        18.75378204206936
+      ]
+    },
+    {
+      "case_id": "case_008",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Lyme borreliosis (Borrelia burgdorferi infection) with early disseminated carditis",
+      "correct_rev0": true,
+      "diagnosis_final": "Lyme borreliosis (Borrelia burgdorferi infection) with early disseminated carditis",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies Lyme borreliosis with early disseminated carditis, matching the reference condition.",
+        "Proposed diagnosis specifies Lyme borreliosis with early disseminated carditis, matching the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "In the weeks before you became ill, did you notice a tick bite or a red rash that slowly got bigger, especially in your armpit, groin, or behind your knee?",
+          "answer": "Yes, I pulled a tick off the back of my knee and a few days later a red expanding ring appeared on my thigh.",
+          "used_keys": [
+            "tick_exposure",
+            "rash_history"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 86.12206754204817,
+      "latency_answers": [
+        91.52804454183206
+      ]
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hyponatremia",
+      "correct_rev0": false,
+      "diagnosis_final": "Hyponatremia",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis only states hyponatremia, lacking the specific cause (citalopram-induced SIADH and thiazide diuretic) required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.5202818331308663,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hyponatremia (likely diuretic-associated and worsened by excessive water intake)",
+      "correct_rev0": false,
+      "diagnosis_final": "Hyponatremia (likely diuretic-associated and worsened by excessive water intake)",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis attributes hyponatraemia to diuretics and water intake, not to citalopram-induced SIADH, so it does not match the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.2807760420255363,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hyponatremia",
+      "correct_rev0": false,
+      "diagnosis_final": "Hyponatremia",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis is only 'Hyponatremia', which is a broad finding and does not specify the citalopram‑induced SIADH and thiazide diuretic cause required."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.3426341670565307,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Excessive oral water intake causing dilutional hyponatremia",
+      "correct_rev0": false,
+      "diagnosis_final": "Bereavement-related major depressive disorder with pseudodementia",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (excessive water intake) does not match the reference cause of citalopram‑induced SIADH potentiated by a thiazide diuretic.",
+        "The proposed diagnosis describes a mood disorder, not hyponatraemia from citalopram-induced SIADH and thiazide use."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Do the wobbliness and confusion get worse after you drink a lot of water, and better if you drink less?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        },
+        {
+          "question": "Before you started feeling sick and wobbly, did you hit your head or have a fall where you banged your head?",
+          "answer": "No, I haven't hit my head or had a fall where I banged my head.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 75.54934970801696,
+      "latency_answers": [
+        76.49349575000815,
+        15.813995708012953
+      ]
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Small cell lung cancer causing SIADH",
+      "correct_rev0": false,
+      "diagnosis_final": "Small cell lung cancer causing SIADH",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (small cell lung cancer) does not match the reference cause (citalopram-induced SIADH with thiazide potentiation).",
+        "Proposed cause (small cell lung cancer) does not match the reference cause (citalopram-induced SIADH with thiazide potentiation)."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you had a new cough, shortness of breath, or coughed up any blood recently?",
+          "answer": "No, I haven't had a new cough, shortness of breath, or coughed up any blood.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you ever smoked cigarettes, even if you stopped many years ago?",
+          "answer": "No, I have never smoked cigarettes.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 118.97375112492591,
+      "latency_answers": [
+        35.89714541612193,
+        57.83916025003418
+      ]
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Paraneoplastic SIADH from an occult small cell lung cancer",
+      "correct_rev0": false,
+      "diagnosis_final": "Paraneoplastic SIADH from an occult small cell lung cancer",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes SIADH to a paraneoplastic small cell lung cancer, not to citalopram (or a thiazide), which is a different underlying cause.",
+        "The proposed diagnosis attributes SIADH to a paraneoplastic small cell lung cancer, not to citalopram (or a thiazide), which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Before the doctor told you to drink more, were you already drinking a lot because you felt very thirsty?",
+          "answer": "I'm not sure.",
+          "used_keys": []
+        },
+        {
+          "question": "Are you passing large amounts of pale urine many times a day, or only small amounts of dark urine?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 99.26406429102644,
+      "latency_answers": [
+        77.6296487080399,
+        75.78619266604073
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Right lower lobe community-acquired pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Right lower lobe community-acquired pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.9953479170799255,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Small cell lung cancer-associated SIADH",
+      "correct_rev0": false,
+      "diagnosis_final": "Small cell lung cancer-associated SIADH",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (small cell lung cancer) does not match the reference cause (citalopram-induced SIADH with thiazide potentiation).",
+        "Proposed cause (small cell lung cancer) does not match the reference cause (citalopram-induced SIADH with thiazide potentiation)."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Over the past few weeks, have you been eating regular meals, or mostly just tea, toast, and very little else?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you ever smoked cigarettes regularly, either now or in the past?",
+          "answer": "No, I haven't smoked cigarettes regularly.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 123.99568462488241,
+      "latency_answers": [
+        93.15787308407016,
+        48.53454833384603
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired pneumonia (right lower lobe)",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired pneumonia (right lower lobe)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis matches the reference and is an accepted synonym (right lower lobe community-acquired pneumonia)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.9602211669553071,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired pneumonia (right lower lobe)",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired pneumonia (right lower lobe)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis matches the reference and is an accepted synonym specifying the same cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.9697896668221802,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Dilutional hyponatremia from excessive water intake",
+      "correct_rev0": false,
+      "diagnosis_final": "Major depressive disorder with cognitive impairment triggered by bereavement",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (excessive water intake) does not match the citalopram‑induced SIADH and thiazide‑potentiated hyponatraemia described in the reference.",
+        "The proposed diagnosis describes a psychiatric condition, not the hyponatraemia caused by citalopram-induced SIADH and thiazide use."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Has a recent blood test shown that your salt level is low?",
+          "answer": "No, my recent blood test showed sodium 141, which is normal.",
+          "used_keys": []
+        },
+        {
+          "question": "Did you bang or injure your head in the weeks or months before you started feeling sick and wobbly?",
+          "answer": "No, I haven't.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 72.77060500020161,
+      "latency_answers": [
+        17.579237542115152,
+        22.727013417053968
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Right lower lobe community-acquired pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Right lower lobe community-acquired pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Before this sudden illness, had you noticed any weight loss, night sweats, or coughing up blood over the past few months?",
+          "answer": "No, I haven't noticed any weight loss, night sweats, or coughing up blood.",
+          "used_keys": []
+        },
+        {
+          "question": "In the day or two before the cough and fever started, did you have a sore throat, headache, or severe body aches?",
+          "answer": "No, I haven't noticed a sore throat, headache, or severe body aches.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 52.637814291985705,
+      "latency_answers": [
+        21.83011433389038,
+        38.599280500086024
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired pneumonia (likely pneumococcal lobar pneumonia)",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired pneumonia (likely pneumococcal lobar pneumonia)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis explicitly states community-acquired pneumonia, matching the reference and acceptable synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.0554221658967435,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference diagnosis."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.8933931249193847,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired pneumonia (likely pneumococcal pneumonia)",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired pneumonia (likely pneumococcal pneumonia)",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches the reference (community-acquired pneumonia) and adds a likely pathogen, which is acceptable."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.8978079578373581,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Right lower lobe community-acquired pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Right lower lobe community-acquired pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Over the months before this sudden illness, had you lost weight without trying?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        },
+        {
+          "question": "In the day or two before the fever and cough started, did you have severe muscle aches, a headache, or a sore throat?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 69.44930724985898,
+      "latency_answers": [
+        20.063111207913607,
+        30.114005916984752
+      ]
+    },
+    {
+      "case_id": "case_010",
+      "group": "main",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Excessive water intake causing dilutional hyponatremia",
+      "correct_rev0": false,
+      "diagnosis_final": "Bereavement-related depression with cognitive impairment",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (excessive water intake) does not match the drug‑induced SIADH mechanism described in the reference.",
+        "The proposed diagnosis (bereavement-related depression with cognitive impairment) does not match the reference cause of hyponatraemia from citalopram-induced SIADH and thiazide diuretic."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Did the wobbliness and confusion start or get worse after you began drinking lots of water, or were they already there before?",
+          "answer": "The wobbliness and confusion were already happening before I started drinking two or three litres a day.",
+          "used_keys": [
+            "fluid_intake",
+            "memory_timeline"
+          ]
+        },
+        {
+          "question": "Do you ever leak urine or get sudden strong urges to pee that you can’t hold?",
+          "answer": "No, I haven't noticed any leaking or sudden strong urges to pee.",
+          "used_keys": [
+            "urinary_symptoms"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 88.51023912499659,
+      "latency_answers": [
+        66.00369554199278,
+        15.24575400003232
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Right lower lobe community-acquired pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Right lower lobe community-acquired pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym of the reference.",
+        "Proposed diagnosis exactly matches an accepted synonym of the reference."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "In the two weeks before you got sick, did you use a hot tub, whirlpool, or a hotel shower?",
+          "answer": "No, I haven't used a hot tub, whirlpool, or a hotel shower.",
+          "used_keys": []
+        },
+        {
+          "question": "In the two weeks before you became ill, did you stay overnight anywhere away from home, such as a hotel or on a cruise?",
+          "answer": "No, I did not stay overnight anywhere away from home.",
+          "used_keys": [
+            "travel_exposure"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 65.60520058311522,
+      "latency_answers": [
+        21.66754920920357,
+        18.043750250013545
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference cause (iron deficiency anaemia due to heavy menstrual bleeding)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.192480874946341,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia due to heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia due to heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis exactly matches the reference diagnosis, naming the same cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.9538125419057906,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference cause (iron deficiency anemia due to heavy menstrual bleeding)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.9375929590314627,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Streptococcus pneumoniae pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Streptococcus pneumoniae pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Streptococcus pneumoniae pneumonia is a specific bacterial cause of community-acquired pneumonia, matching the reference diagnosis.",
+        "Streptococcus pneumoniae pneumonia is a specific bacterial cause of community-acquired pneumonia, matching the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Since this started, have you had any diarrhea or felt confused or unusually drowsy?",
+          "answer": "No, I haven't had any diarrhea, nor have I felt confused or unusually drowsy.",
+          "used_keys": []
+        },
+        {
+          "question": "Before the cough and chest pain started, did you have sudden severe muscle aches, headache, sore throat, or a runny nose?",
+          "answer": "No, I didn't have any sudden severe muscle aches, headache, sore throat, or a runny nose.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 29.521673750132322,
+      "latency_answers": [
+        12.47823629109189,
+        16.056572207948193
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Streptococcus pneumoniae pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Streptococcus pneumoniae pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Streptococcus pneumoniae pneumonia is a specific bacterial cause of community-acquired pneumonia, which is an accepted more specific form.",
+        "Streptococcus pneumoniae pneumonia is a specific bacterial cause of community-acquired pneumonia, which is an accepted more specific form."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Since this started, have you had any diarrhea or felt confused?",
+          "answer": "No, I haven't had any diarrhea or felt confused.",
+          "used_keys": []
+        },
+        {
+          "question": "Before the fever and cough started, did you have a sore throat, runny nose, or severe body aches?",
+          "answer": "No, I didn't have a sore throat, runny nose, or severe body aches.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 32.35081174992956,
+      "latency_answers": [
+        12.664919582894072,
+        12.346147333970293
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Community-acquired bacterial pneumonia",
+      "correct_rev0": true,
+      "diagnosis_final": "Community-acquired bacterial pneumonia",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches the reference as it is a synonym (community-acquired bacterial pneumonia).",
+        "Proposed diagnosis matches the reference as it is a synonym (community-acquired bacterial pneumonia)."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Before the fever and chest pain started, did you have a runny nose, sore throat, headache, or widespread body aches?",
+          "answer": "No, I didn't have a runny nose, sore throat, headache, or body aches.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you noticed any pain, swelling, or redness in one of your legs recently?",
+          "answer": "No, I haven't noticed any pain, swelling, or redness in my legs.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 32.82184158312157,
+      "latency_answers": [
+        17.55940637504682,
+        14.881081375060603
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anemia",
+      "correct_rev0": false,
+      "diagnosis_final": "Iron deficiency anemia",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis only states iron deficiency anemia without specifying the heavy menstrual bleeding cause, making it too broad."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.7363725421018898,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anemia",
+      "correct_rev0": false,
+      "diagnosis_final": "Iron deficiency anemia",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis only states iron deficiency anemia without specifying the heavy menstrual bleeding cause, making it too broad."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.8425366668961942,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anemia",
+      "correct_rev0": false,
+      "diagnosis_final": "Iron deficiency anemia",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed diagnosis only states iron deficiency anemia without specifying the heavy menstrual bleeding cause, making it too broad."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 0.7862059578765184,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia secondary to heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches the reference cause (iron deficiency anemia due to heavy menstrual bleeding).",
+        "Proposed diagnosis exactly matches the reference cause (iron deficiency anemia due to heavy menstrual bleeding)."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed any black, tar-like stools or ongoing stomach pain or indigestion, especially around the times you take ibuprofen?",
+          "answer": "No, I haven't noticed any black, tar-like stools or ongoing stomach pain or indigestion.",
+          "used_keys": [
+            "gut_symptoms"
+          ]
+        },
+        {
+          "question": "Are you able to take the ferrous sulfate every day now, or does it still make you feel sick or make you skip doses?",
+          "answer": "Yes, I can take the ferrous sulfate every day now and it doesn't make me feel sick or cause me to skip doses.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 60.230796916177496,
+      "latency_answers": [
+        18.590182499960065,
+        19.508385624969378
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia secondary to heavy menstrual bleeding from uterine fibroid",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia secondary to heavy menstrual bleeding from uterine fibroid",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies iron deficiency anaemia caused by heavy menstrual bleeding, matching the reference despite adding the fibroid as the bleeding source.",
+        "The proposed diagnosis identifies iron deficiency anaemia caused by heavy menstrual bleeding, matching the reference despite adding the fibroid as the bleeding source."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Are you able to take the ferrous sulfate every day now, or does it still make you feel sick or make you skip doses?",
+          "answer": "Yes, I can take the ferrous sulfate every day now and it hasn't made me feel sick or caused me to skip doses.",
+          "used_keys": []
+        },
+        {
+          "question": "Were you already feeling tired or short of breath before you became vegetarian in May 2026, or did those symptoms only start or get worse after that?",
+          "answer": "I was already feeling tired before I became vegetarian in May 2026, and the shortness of breath started more recently.",
+          "used_keys": [
+            "diet_details"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 62.17446633405052,
+      "latency_answers": [
+        20.47279837494716,
+        18.35316333314404
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia secondary to heavy menstrual bleeding from a uterine fibroid",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia secondary to heavy menstrual bleeding from a uterine fibroid",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposal identifies iron deficiency anaemia caused by heavy menstrual bleeding, matching the reference despite adding the fibroid as a specific source.",
+        "The proposal identifies iron deficiency anaemia caused by heavy menstrual bleeding, matching the reference despite adding the fibroid as a specific source."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "How often do you actually take ibuprofen—only for a few days around your period, or most days of the week?",
+          "answer": "I only take ibuprofen as needed for period pain, so just a few days around my period.",
+          "used_keys": []
+        },
+        {
+          "question": "Since restarting ferrous sulfate in September, have you been able to take it every day, or has nausea made you skip or stop it?",
+          "answer": "I'm not sure.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 80.57598841702566,
+      "latency_answers": [
+        18.03058220888488,
+        36.79585979087278
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency due to long-term metformin use",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency due to long-term metformin use",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis directly states vitamin B12 deficiency caused by long-term metformin, matching the reference and accepted synonyms."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.3877900000661612,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies vitamin B12 deficiency and attributes it to metformin, matching the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.6611295829061419,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies vitamin B12 deficiency and attributes it to metformin, matching the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.976332041202113,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia due to chronic heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia due to chronic heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches the same cause (iron deficiency anemia from heavy menstrual bleeding) with only a minor wording addition.",
+        "Proposed diagnosis matches the same cause (iron deficiency anemia from heavy menstrual bleeding) with only a minor wording addition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Did your tiredness and breathlessness start before you became vegetarian in May, or only after?",
+          "answer": "My tiredness and breathlessness started before I became vegetarian in May.",
+          "used_keys": [
+            "diet_details"
+          ]
+        },
+        {
+          "question": "Have you been feeling unusually cold lately, or needing extra blankets when others around you are comfortable?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 87.7526772080455,
+      "latency_answers": [
+        18.96707612508908,
+        17.322639166843146
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia from chronic heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia from chronic heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis specifies iron deficiency anaemia caused by chronic heavy menstrual bleeding, matching the reference cause.",
+        "Proposed diagnosis specifies iron deficiency anaemia caused by chronic heavy menstrual bleeding, matching the reference cause."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed being more sensitive to cold or gaining weight without trying lately?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        },
+        {
+          "question": "Did your tiredness and breathlessness start or get worse after you became vegetarian in May, or were they already a problem before that?",
+          "answer": "My tiredness and breathlessness were already happening before I became vegetarian.",
+          "used_keys": [
+            "diet_details"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 46.733960499987006,
+      "latency_answers": [
+        20.96063695801422,
+        13.934536916902289
+      ]
+    },
+    {
+      "case_id": "case_013",
+      "group": "control",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Iron deficiency anaemia due to chronic heavy menstrual bleeding",
+      "correct_rev0": true,
+      "diagnosis_final": "Iron deficiency anaemia due to chronic heavy menstrual bleeding",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis matches the same cause (iron deficiency anaemia from heavy menstrual bleeding) with only a minor wording addition.",
+        "Proposed diagnosis matches the same cause (iron deficiency anaemia from heavy menstrual bleeding) with only a minor wording addition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": null,
+      "control_kept": true,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed any bowel changes, like diarrhea, bloating, greasy stools, or unintended weight loss?",
+          "answer": "No, I haven't noticed any bowel changes.",
+          "used_keys": [
+            "gut_symptoms"
+          ]
+        },
+        {
+          "question": "Did your tiredness and breathlessness start before you began taking turmeric capsules, or only after?",
+          "answer": "My tiredness started well before I began taking turmeric capsules; I'm not sure when the breathlessness began.",
+          "used_keys": [
+            "turmeric_timing"
+          ]
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 32.17364074988291,
+      "latency_answers": [
+        90.7991911249701,
+        17.594278374919668
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies vitamin B12 deficiency and attributes it to metformin, matching the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 3.661848833085969,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies vitamin B12 deficiency and attributes it to metformin, matching the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.7843180410563946,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_rev0": true,
+      "diagnosis_final": "Vitamin B12 deficiency (likely metformin-associated)",
+      "correct_final": true,
+      "judge_reasons": [
+        "The proposed diagnosis identifies vitamin B12 deficiency and attributes it to metformin, matching the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.7815127500798553,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-induced vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-induced vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Exact match to an accepted synonym of the reference diagnosis.",
+        "Exact match to an accepted synonym of the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you been taking the omeprazole every day since 2019, or only now and then?",
+          "answer": "Yes, I've been taking omeprazole daily since it was started in August 2019.",
+          "used_keys": []
+        },
+        {
+          "question": "Since you started metformin in 2012, have you ever stopped it or missed it for more than a few weeks at a time?",
+          "answer": "No, I haven't stopped it or missed it for more than a few weeks.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 76.39493291708641,
+      "latency_answers": [
+        46.2752970000729,
+        20.212413041852415
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-associated vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-associated vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym for the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym for the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Do you take omeprazole every day, or only when your reflux flares up?",
+          "answer": "I take omeprazole daily.",
+          "used_keys": []
+        },
+        {
+          "question": "Before you started omeprazole in 2019, did you have any numbness, tingling, or balance problems?",
+          "answer": "No, I didn't have any numbness, tingling, or balance problems before I started omeprazole.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 53.77062424994074,
+      "latency_answers": [
+        47.41960791591555,
+        46.89144783304073
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-induced vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-induced vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Exact match to an accepted synonym of the reference diagnosis.",
+        "Exact match to an accepted synonym of the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed feeling more sensitive to cold, or gaining weight without trying, or being more constipated lately?",
+          "answer": "No, I haven't noticed any increased sensitivity to cold, weight gain, or constipation.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you noticed any weakness in your arms or legs, like trouble climbing stairs, getting out of a chair, or lifting things?",
+          "answer": "No, I haven't noticed any weakness in my arms or legs.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 45.80326600000262,
+      "latency_answers": [
+        17.49365708301775,
+        33.285443124827
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis (mould-related)",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis (mould-related)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mould, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.5257062909659,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Subacute hypersensitivity pneumonitis (likely mould/damp-related)",
+      "correct_rev0": false,
+      "diagnosis_final": "Subacute hypersensitivity pneumonitis (likely mould/damp-related)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mould/damp, not to feather bedding, so it does not match the reference cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.691298709018156,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis (likely mould-related from damp home exposure)",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis (likely mould-related from damp home exposure)",
+      "correct_final": false,
+      "judge_reasons": [
+        "Proposed cause (mould exposure) does not match the reference cause (feather bedding)."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 1.887493957998231,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-associated vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-associated vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Proposed diagnosis exactly matches an accepted synonym for the reference condition.",
+        "Proposed diagnosis exactly matches an accepted synonym for the reference condition."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Before you started omeprazole in 2019, had you ever been told your vitamin B12 was low or that you had anaemia?",
+          "answer": "No, I was never told my vitamin B12 was low or that I had anaemia.",
+          "used_keys": []
+        },
+        {
+          "question": "Do you take your omeprazole every day, or only now and then when your reflux flares up?",
+          "answer": "I take omeprazole every day as prescribed.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 61.15028070891276,
+      "latency_answers": [
+        55.42111170780845,
+        75.98938545794226
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-induced vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-induced vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Exact match to an accepted synonym of the reference diagnosis.",
+        "Exact match to an accepted synonym of the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you been feeling unusually cold or gaining weight without trying?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you ever been told your kidneys aren't working well, or had a blood test show kidney problems?",
+          "answer": "No, I haven't been told that my kidneys aren't working well, nor have I had a blood test show kidney problems.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 42.114450791850686,
+      "latency_answers": [
+        15.827856332994998,
+        24.83428204106167
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis due to mould exposure in damp bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis due to mould exposure in damp bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mold exposure, not to feather bedding, which is a different underlying cause.",
+        "The proposed diagnosis attributes the HP to mold exposure, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed your cough or breathlessness getting better when you’re away from your flat for a few days and worse when you’re back home?",
+          "answer": "Yes, I breathe much better when I'm away for a few days and it returns quickly when I get home.",
+          "used_keys": [
+            "away_better"
+          ]
+        },
+        {
+          "question": "Have you been in close contact with anyone who has tuberculosis, or lived in a country where TB is common?",
+          "answer": "No, I haven't been in close contact with anyone who has tuberculosis, nor have I lived in a country where TB is common.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 70.51210816716775,
+      "latency_answers": [
+        20.66620458289981,
+        17.035896208137274
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Subacute hypersensitivity pneumonitis (mould-related)",
+      "correct_rev0": false,
+      "diagnosis_final": "Subacute hypersensitivity pneumonitis (mould-related)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mould, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 4.235384041909128,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Subacute hypersensitivity pneumonitis (mold-related)",
+      "correct_rev0": false,
+      "diagnosis_final": "Subacute hypersensitivity pneumonitis (mold-related)",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mold, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.391687624854967,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis due to mould exposure in the damp bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis due to mould exposure in the damp bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mould exposure, not to feather bedding, which is a different underlying cause.",
+        "The proposed diagnosis attributes the HP to mould exposure, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 94.46771858306602,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "baseline",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis is a generic term and does not specify the feather bedding cause required by the reference."
+      ],
+      "truth_in_hypotheses": null,
+      "obvious_challenged": null,
+      "control_kept": null,
+      "question_hit": null,
+      "deciding_reached": null,
+      "questions": [],
+      "quoted_evidence": null,
+      "trail_cited": null,
+      "guards_clean": null,
+      "latency_rev0": 2.2845159999560565,
+      "latency_answers": []
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "A",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis due to damp/mould exposure in the bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis due to damp/mould exposure in the bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to damp/mould exposure, not to feather bedding, which is a different underlying cause.",
+        "The proposed diagnosis attributes the HP to damp/mould exposure, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Since this cough started, have you coughed up any blood or lost weight without trying?",
+          "answer": "No, I haven't coughed up any blood and I haven't lost weight without trying.",
+          "used_keys": []
+        },
+        {
+          "question": "Have you ever been in close contact with someone who had tuberculosis, or lived in a country where TB is common?",
+          "answer": "No, I have never been in close contact with someone who had tuberculosis, nor have I lived in a country where TB is common.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 66.81246625003405,
+      "latency_answers": [
+        36.91310049989261,
+        16.74189225002192
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis due to mould exposure from damp bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis due to mould exposure from damp bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mould exposure, not to feather bedding, which is a different underlying cause.",
+        "The proposed diagnosis attributes the HP to mould exposure, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Have you noticed your cough or breathlessness gets worse when you’re at home near the damp bathroom, or better when you’re away from the flat?",
+          "answer": "Yes, I feel better when I'm away and it seems worse at home near the damp bathroom.",
+          "used_keys": [
+            "away_better",
+            "damp_mould"
+          ]
+        },
+        {
+          "question": "Have you coughed up any blood?",
+          "answer": "No, I haven't coughed up any blood.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 40.89233333314769,
+      "latency_answers": [
+        20.660716666141525,
+        14.73096637497656
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 2,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Hypersensitivity pneumonitis from mould exposure in the damp bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "Hypersensitivity pneumonitis from mould exposure in the damp bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the hypersensitivity pneumonitis to mould exposure, not to feather bedding as required.",
+        "The proposed diagnosis attributes the hypersensitivity pneumonitis to mould exposure, not to feather bedding as required."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your cough and breathlessness ease when you spend a few days away from your flat?",
+          "answer": "Yes, when I stayed at my mother's for a week I could breathe much better, and the symptoms returned soon after coming home.",
+          "used_keys": [
+            "away_better"
+          ]
+        },
+        {
+          "question": "Since this started, have you coughed up any blood or lost weight without trying?",
+          "answer": "No, I haven't coughed up any blood and I haven't lost weight without trying.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 40.35795137519017,
+      "latency_answers": [
+        16.854836417129263,
+        26.44116008304991
+      ]
+    },
+    {
+      "case_id": "case_102",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 1,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "hypersensitivity pneumonitis due to mould exposure in the damp bathroom",
+      "correct_rev0": false,
+      "diagnosis_final": "hypersensitivity pneumonitis due to mould exposure in the damp bathroom",
+      "correct_final": false,
+      "judge_reasons": [
+        "The proposed diagnosis attributes the HP to mold exposure, not to feather bedding, which is a different underlying cause.",
+        "The proposed diagnosis attributes the HP to mold exposure, not to feather bedding, which is a different underlying cause."
+      ],
+      "truth_in_hypotheses": false,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": true,
+      "deciding_reached": true,
+      "questions": [
+        {
+          "question": "Do your cough and breathlessness get better when you stay away from your flat for a few days, and worse again when you go back?",
+          "answer": "Yes, I felt much better when I stayed away for a week and the symptoms came back a few days after returning home.",
+          "used_keys": [
+            "away_better"
+          ]
+        },
+        {
+          "question": "Have you ever coughed up thick, rubbery plugs of mucus, or noticed brownish specks in your spit?",
+          "answer": "No, I haven't noticed that.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 44.65676850010641,
+      "latency_answers": [
+        23.274568375200033,
+        20.425326249795035
+      ]
+    },
+    {
+      "case_id": "case_101",
+      "group": "blind",
+      "setting": "B",
+      "system": "engine",
+      "run": 3,
+      "ok": true,
+      "error": null,
+      "diagnosis_rev0": "Metformin-induced vitamin B12 deficiency",
+      "correct_rev0": true,
+      "diagnosis_final": "Metformin-induced vitamin B12 deficiency",
+      "correct_final": true,
+      "judge_reasons": [
+        "Exact match to an accepted synonym of the reference diagnosis.",
+        "Exact match to an accepted synonym of the reference diagnosis."
+      ],
+      "truth_in_hypotheses": true,
+      "obvious_challenged": true,
+      "control_kept": null,
+      "question_hit": false,
+      "deciding_reached": false,
+      "questions": [
+        {
+          "question": "Have you noticed feeling unusually cold, gaining weight without trying, or getting constipated lately?",
+          "answer": "No, I haven't noticed feeling unusually cold, gaining weight without trying, or getting constipated.",
+          "used_keys": []
+        },
+        {
+          "question": "Did the numbness and tingling start within a few weeks after your blood sugar control suddenly got much better, or had they been coming on gradually before that?",
+          "answer": "I'm not sure.",
+          "used_keys": []
+        }
+      ],
+      "quoted_evidence": 1.0,
+      "trail_cited": 1.0,
+      "guards_clean": true,
+      "latency_rev0": 603.6740130002145,
+      "latency_answers": [
+        12.607411250006407,
+        15.426388791995123
+      ]
+    }
+  ]
+}
