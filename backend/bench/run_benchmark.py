@@ -390,6 +390,11 @@ def main() -> None:
     parser.add_argument("--blind", nargs="*", default=DEFAULT_BLIND, help="blind case IDs")
     parser.add_argument("--workers", type=int, default=4, help="parallel runs (PERUN allows 4)")
     parser.add_argument("--out", type=Path, default=RESULTS_PATH)
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="keep successful runs already in --out and only run the missing or failed ones",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
 
@@ -424,6 +429,13 @@ def main() -> None:
     )
 
     results: list[RunResult] = []
+    if args.resume and args.out.exists():
+        previous = json.loads(args.out.read_text(encoding="utf-8"))
+        results = [RunResult(**r) for r in previous["runs"] if r["ok"]]
+        done_keys = {(r.case_id, r.setting, r.system, r.run) for r in results}
+        jobs = [j for j in jobs if (j[0].id, j[2], j[3], j[4]) not in done_keys]
+        meta["resumed_from"] = previous["meta"].get("started_at")
+        print(f"Resuming: {len(results)} runs kept, {len(jobs)} to run.")
     lock = threading.Lock()
 
     def save(final: bool = False) -> None:
